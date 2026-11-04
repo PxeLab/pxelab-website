@@ -1,8 +1,8 @@
 {
-  "latest_version": "0.1.0",
-  "release_date": "",
-  "release_notes_url": "https://github.com/PxeLab/pxelab/releases",
-  "download_url": "https://github.com/PxeLab/pxelab/releases",
-  "checksums_url": "https://github.com/PxeLab/pxelab/releases/download/v0.1.0/pxelab_v0.1.0_checksums.txt",
-  "min_upgrade_version": "0.1.0"
+  "latest_version": "0.2.0",
+  "release_date": "2026-09-06T05:05:30Z",
+  "release_notes_url": "https://github.com/PxeLab/pxelab/releases/tag/v0.2.0",
+  "download_url": "https://github.com/PxeLab/pxelab/releases/tag/v0.2.0",
+  "checksums_url": "https://github.com/PxeLab/pxelab/releases/download/v0.2.0/pxelab_0.2.0_checksums.txt",
+  "min_upgrade_version": ""
 }
