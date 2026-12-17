@@ -1,43 +1,37 @@
-<!-- ═══ CAPABILITIES ═══ -->
-<section class="section fade-in" id="features">
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const items = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+---
+
+<section class="section section-sheet" id="features">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.03</span><span class="fig-dash"></span><span data-i18n="feat_label">核心能力</span></div>
-      <h2 data-i18n="feat_title">围绕完整交付链构建</h2>
-      <p data-i18n="feat_desc">从预检、审批到安装和证据核验，覆盖 Windows 与 Linux 交付。</p>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">06</span>
+        <span data-i18n="feat_label">{tr.feat_label}</span>
+      </div>
+      <h2 data-i18n="feat_title">{tr.feat_title}</h2>
+      <p data-i18n="feat_desc">{tr.feat_desc}</p>
     </div>
 
-    <div class="bento">
-      <div class="bento-item span-4">
-        <div class="bento-label">01</div>
-        <h3 data-i18n="feature1_title">单机与批量装机</h3>
-        <p data-i18n="feature1_desc">统一预检、逐台配置、危险操作确认、批次进度、失败原因与重试，单机和批量共用同一个装机向导。</p>
-      </div>
-      <div class="bento-item span-4">
-        <div class="bento-label">02</div>
-        <h3 data-i18n="feature2_title">Windows 无人值守</h3>
-        <p data-i18n="feature2_desc">本地 ISO、WinPE / wimboot、SMB 安装介质、DISM、WIM 索引、驱动交付，以及 ESP 与固件启动证据核验。</p>
-      </div>
-      <div class="bento-item span-4">
-        <div class="bento-label">03</div>
-        <h3 data-i18n="feature3_title">Linux 无人值守</h3>
-        <p data-i18n="feature3_desc">基于本地镜像和应答模板覆盖 Preseed、Kickstart、AutoYaST、Autoinstall 等安装路径。</p>
-      </div>
-      <div class="bento-item span-4">
-        <div class="bento-label">04</div>
-        <h3 data-i18n="feature4_title">磁盘身份</h3>
-        <p data-i18n="feature4_desc">统一 serial、path、WWN、LUN；支持 RAID 多逻辑盘选盘、重复身份拒绝和写盘前身份确认。</p>
-      </div>
-      <div class="bento-item span-4">
-        <div class="bento-label">05</div>
-        <h3 data-i18n="feature5_title">块传输与介质</h3>
-        <p data-i18n="feature5_desc">NBD / iSCSI 只读及 COW 会话、客户端绑定、SMB 安装介质和虚拟介质管理。</p>
-      </div>
-      <div class="bento-item span-4">
-        <div class="bento-label">06</div>
-        <h3 data-i18n="feature6_title">证据、自动化与扩展</h3>
-        <p data-i18n="feature6_desc">任务时间线、启动证据、事件与审计、Web UI、REST API，以及 PxeLab Hub 可导入内容。</p>
-      </div>
+    <div class="table-wrap">
+      <table class="spec-table stack-table">
+        <thead>
+          <tr>
+            <th data-i18n="stack_th_capability">Capability</th>
+            <th data-i18n="stack_th_implementation">Built-in implementation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map(i => (
+            <tr>
+              <td class="stack-key" data-i18n={`feature${i}_title`}>{tr[`feature${i}_title`]}</td>
+              <td data-i18n={`feature${i}_desc`}>{tr[`feature${i}_desc`]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   </div>
 </section>

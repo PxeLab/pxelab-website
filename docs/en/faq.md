@@ -8,9 +8,23 @@
 
 ## Installation & Startup
 
-### Q: What operating systems does PxeLab support?
+## Platform and positioning
 
-**A:** Windows 10+ / Linux / macOS 12+, on amd64 / arm64. Full requirements see [Getting Started: System Requirements](getting-started.md#system-requirements).
+### Q: What is PxeLab?
+
+**A:** PxeLab is an open-source, offline-capable integrated bare-metal provisioning platform. One binary covers PXE / UEFI HTTP Boot / BMC virtual-media remote provisioning, unattended Windows and Linux installation, batch deployment with explicit confirmation, disk identity checks, block transport and virtual media, and install and boot verification, with a Web console, REST API, CLI (`pxelabctl`) and MCP server (stdio / Streamable HTTP).
+
+### Q: How do I migrate from Cobbler, Netboot.xyz or existing answer files?
+
+**A:** Use the migration importer to import Cobbler exports, Netboot.xyz YAML/JSON menus and templates, Preseed / Kickstart / Autounattend answer files and boot templates as candidates. Preview first and confirm after; existing hosts, DHCP reservations, profiles and recipes are never modified silently.
+
+### Q: Can I operate PxeLab with a CLI or AI agent?
+
+**A:** Yes. CLI (`pxelabctl`) and MCP server share the same capability and permission-confirmation model as Web UI and REST API. Read-only queries, plan generation, installation and boot diagnostics can be handed to automation scripts or AI agents, while destructive operations still require explicit confirmation and authorization.
+
+### Q: Which operating systems and client architectures are supported?
+
+**A:** Server release assets cover Linux amd64, Windows amd64 and macOS amd64/arm64. Client boot files and architecture mapping cover x86 BIOS/UEFI, ARM32/ARM64, RISC-V 32/64 and LoongArch64; UEFI x64 and ARM64 provide Secure Boot boot files. Real-hardware acceptance is currently concentrated on x86_64 (Dell R430 BIOS/UEFI and KVM); ARM, RISC-V and LoongArch boot files and mappings exist but still await real-hardware verification. See `docs/support-matrix.md` in the repository for details.
 
 ### Q: What dependencies do I need to install?
 

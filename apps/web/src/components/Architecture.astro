@@ -1,49 +1,38 @@
-<!-- ═══ DELIVERY FLOW ═══ -->
-<section class="section fade-in" id="architecture">
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const nodes = [1, 2, 3, 4, 5, 6];
+const protocols = ['PLAN', 'CONFIRM', 'BOOT', 'VERIFY', 'HANDOFF'];
+---
+
+<section class="section section-alt" id="architecture">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.08</span><span class="fig-dash"></span><span data-i18n="arch_label">完整交付流程</span></div>
-      <h2 data-i18n="arch_title">从准备到证据核验的完整链路。</h2>
-      <p data-i18n="arch_desc">PXE 只是入口；PxeLab 记录计划、确认、安装与启动验证。</p>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">08</span>
+        <span data-i18n="arch_label">{tr.arch_label}</span>
+      </div>
+      <h2 data-i18n="arch_title">{tr.arch_title}</h2>
+      <p data-i18n="arch_desc">{tr.arch_desc}</p>
     </div>
 
     <div class="arch-visual">
-      <div class="arch-flow delivery-flow">
-        <div class="arch-node primary">
-          <div class="arch-node-title" data-i18n="arch_node1_title">镜像与主机</div>
-          <div class="arch-node-sub" data-i18n="arch_node1_sub">镜像 · 模板 · 主机记录</div>
-        </div>
-        <div class="arch-connector"><div class="arch-line"></div><div class="arch-protocol">PLAN</div></div>
-        <div class="arch-node">
-          <div class="arch-node-title" data-i18n="arch_node2_title">计划与预检</div>
-          <div class="arch-node-sub" data-i18n="arch_node2_sub">Plan Hash · 磁盘身份</div>
-        </div>
-        <div class="arch-connector"><div class="arch-line"></div><div class="arch-protocol">CONFIRM</div></div>
-        <div class="arch-node">
-          <div class="arch-node-title" data-i18n="arch_node3_title">显式确认</div>
-          <div class="arch-node-sub" data-i18n="arch_node3_sub">逐台配置 · 审批</div>
-        </div>
-        <div class="arch-connector"><div class="arch-line"></div><div class="arch-protocol">BOOT</div></div>
-        <div class="arch-node primary">
-          <div class="arch-node-title" data-i18n="arch_node4_title">引导与安装</div>
-          <div class="arch-node-sub" data-i18n="arch_node4_sub">PXE / HTTP Boot / BMC</div>
-        </div>
-        <div class="arch-connector"><div class="arch-line"></div><div class="arch-protocol">VERIFY</div></div>
-        <div class="arch-node">
-          <div class="arch-node-title" data-i18n="arch_node5_title">证据核验</div>
-          <div class="arch-node-sub" data-i18n="arch_node5_sub">ESP · 固件目标 · 回网</div>
-        </div>
-        <div class="arch-connector"><div class="arch-line"></div><div class="arch-protocol">HANDOFF</div></div>
-        <div class="arch-node">
-          <div class="arch-node-title" data-i18n="arch_node6_title">交付下游</div>
-          <div class="arch-node-sub" data-i18n="arch_node6_sub">Day 2 配置 / 集群工具</div>
-        </div>
+      <div class="arch-flow">
+        {nodes.map((n, idx) => (
+          <div class="arch-step">
+            {idx > 0 && (
+              <div class="arch-connector" aria-hidden="true">
+                <span class="arch-protocol mono">{protocols[idx - 1]}</span>
+                <span class="arch-line"></span>
+              </div>
+            )}
+            <div class:list={['arch-node', { primary: n === 4 }]}>
+              <div class="arch-node-title" data-i18n={`arch_node${n}_title`}>{tr[`arch_node${n}_title`]}</div>
+              <div class="arch-node-sub mono" data-i18n={`arch_node${n}_sub`}>{tr[`arch_node${n}_sub`]}</div>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </div>
 </section>
-
-<style>
-  .delivery-flow { flex-wrap: wrap; row-gap: 22px; justify-content: center; }
-  .delivery-flow .arch-node { min-width: 150px; }
-</style>

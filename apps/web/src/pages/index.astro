@@ -4,11 +4,12 @@ import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
 import Proof from '../components/Proof.astro';
 import Positioning from '../components/Positioning.astro';
+import Migration from '../components/Migration.astro';
 import UseCases from '../components/UseCases.astro';
-import Workflow from '../components/Workflow.astro';
 import Features from '../components/Features.astro';
 import Platform from '../components/Platform.astro';
 import Architecture from '../components/Architecture.astro';
+import Workflow from '../components/Workflow.astro';
 import Matrix from '../components/Matrix.astro';
 import Boundaries from '../components/Boundaries.astro';
 import Comparison from '../components/Comparison.astro';
@@ -20,19 +21,22 @@ import Footer from '../components/Footer.astro';
 
 <Layout>
   <Nav />
-  <Hero />
-  <Proof />
-  <Positioning />
-  <UseCases />
-  <Workflow />
-  <Features />
-  <Platform />
-  <Architecture />
-  <Matrix />
-  <Boundaries />
-  <Comparison />
-  <QuickStart />
-  <FAQ />
-  <Acknowledgments />
+  <main id="main-content">
+    <Hero />
+    <Proof />
+    <Positioning />
+    <Migration />
+    <UseCases />
+    <Features />
+    <Platform />
+    <Architecture />
+    <Workflow />
+    <Matrix />
+    <Boundaries />
+    <Comparison />
+    <QuickStart />
+    <FAQ />
+    <Acknowledgments />
+  </main>
   <Footer />
 </Layout>

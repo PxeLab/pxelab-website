@@ -1,52 +1,51 @@
 ---
-import { productConfig } from '../data/product-copy.js';
+import { productTranslations, productConfig } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const rows = [1, 2, 3, 4];
 const evidenceUrl = `https://github.com/${productConfig.source_repository}/blob/main/docs/acceptance/2026-12-16-hardware-acceptance-matrix.md`;
 ---
 
-<!-- ═══ PROOF ═══ -->
-<section class="section fade-in" id="proof">
+<section class="section section-dark" id="proof">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.01</span><span class="fig-dash"></span><span data-i18n="proof_label">真实验证证据</span></div>
-      <h2 data-i18n="proof_title">不靠口号，靠可追溯证据</h2>
-      <p data-i18n="proof_desc">以下结论来自真实硬件与软件验收矩阵，完整证据保存在仓库验收文档中。</p>
+    <div class="section-head section-head-dark">
+      <div class="section-meta">
+        <span class="sec-no">02</span>
+        <span data-i18n="proof_label">{tr.proof_label}</span>
+      </div>
+      <h2 data-i18n="proof_title">{tr.proof_title}</h2>
+      <p data-i18n="proof_desc">{tr.proof_desc}</p>
     </div>
 
-    <div class="bento">
-      <div class="bento-item span-4">
-        <div class="bento-label"><span data-i18n="proof1_metric">H3 / H7</span></div>
-        <h3 data-i18n="proof1_title">Dell R430 完整 Windows 交付</h3>
-        <p data-i18n="proof1_desc">从真实磁盘表识别目标 PERC 逻辑盘，完成 Windows 安装，并记录目标 ESP disk 1 / offset 1048576 与 active 固件启动结论。</p>
-      </div>
-      <div class="bento-item span-4">
-        <div class="bento-label"><span data-i18n="proof2_metric">H1 / H2</span></div>
-        <h3 data-i18n="proof2_title">HPE 共享序列号多逻辑盘选盘</h3>
-        <p data-i18n="proof2_desc">两块 RAID 逻辑盘报告相同 serial；LUN 5:0 选中目标盘，错误 LUN、重复 serial、变更身份与空身份在写盘前 fail-closed。</p>
-      </div>
-      <div class="bento-item span-4">
-        <div class="bento-label"><span data-i18n="proof3_metric">H5 / H6</span></div>
-        <h3 data-i18n="proof3_title">块传输与服务影响可验证</h3>
-        <p data-i18n="proof3_desc">真实 NBD / iSCSI initiator 的只读、COW、断连重连与错误客户端拒绝；活跃安装期间停止服务会实际影响任务的预览与结果可核对。</p>
-      </div>
+    <div class="proof-grid">
+      {rows.map(i => (
+        <article class="proof-item">
+          <div class="proof-metric mono" data-i18n={`proof${i}_metric`}>{tr[`proof${i}_metric`]}</div>
+          <h3 data-i18n={`proof${i}_title`}>{tr[`proof${i}_title`]}</h3>
+          <p data-i18n={`proof${i}_desc`}>{tr[`proof${i}_desc`]}</p>
+        </article>
+      ))}
     </div>
 
-    <p class="proof-evidence-link">
-      <a href={evidenceUrl} target="_blank" rel="noopener noreferrer" data-i18n="proof_evidence_link">查看完整硬件验收矩阵与证据记录 →</a>
+    <figure class="fig fig-dark proof-figure">
+      <img
+        src="/images/batch-evidence.png"
+        alt="PxeLab batch evidence view showing a verified boot verdict and evidence timeline"
+        data-i18n-alt="proof_shot_alt"
+        width="1440"
+        height="1003"
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption>
+        <span class="fig-code">FIG. 02</span>
+        <span data-i18n="proof_shot_caption">Real v0.2.3 UI: batch evidence view with Boot verified verdict and evidence timeline (sanitized demo data).</span>
+      </figcaption>
+    </figure>
+
+    <p class="proof-link">
+      <a href={evidenceUrl} target="_blank" rel="noopener noreferrer" data-i18n="proof_evidence_link">
+        View the full hardware acceptance matrix and evidence record ?
+      </a>
     </p>
   </div>
 </section>
-
-<style>
-  .proof-evidence-link {
-    margin: 24px 0 0;
-    text-align: center;
-    font-size: 13px;
-  }
-  .proof-evidence-link a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .proof-evidence-link a:hover {
-    text-decoration: underline;
-  }
-</style>

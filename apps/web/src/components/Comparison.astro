@@ -1,34 +1,40 @@
-<!-- ═══ SCENARIO COMPARISON ═══ -->
-<section class="section fade-in" id="comparison">
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const columns = [1, 2, 3, 4];
+const rows = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+---
+
+<section class="section" id="comparison">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.10</span><span class="fig-dash"></span><span data-i18n="cmp_label">使用场景对比</span></div>
-      <h2 data-i18n="cmp_title">选择适合你的交付方式。</h2>
-      <p data-i18n="cmp_desc">不贬低其他方案，按场景区分职责。</p>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">12</span>
+        <span data-i18n="cmp_label">{tr.cmp_label}</span>
+      </div>
+      <h2 data-i18n="cmp_title">{tr.cmp_title}</h2>
+      <p data-i18n="cmp_desc">{tr.cmp_desc}</p>
     </div>
 
-    <div style="border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;">
-      <table class="matrix-table cmp-table">
+    <div class="table-wrap">
+      <table class="spec-table cmp-table">
         <thead>
           <tr>
-            <th data-i18n="cmp_col1">场景</th>
-            <th class="cmp-pxelab" data-i18n="cmp_col2">PxeLab</th>
-            <th data-i18n="cmp_col3">自建 PXE / Cobbler</th>
-            <th data-i18n="cmp_col4">集群编排工具</th>
+            {columns.map(c => (
+              <th class:list={[{ 'cmp-pxelab': c === 4 }]} data-i18n={`cmp_col${c}`}>{tr[`cmp_col${c}`]}</th>
+            ))}
           </tr>
         </thead>
         <tbody>
-          <tr><td class="arch-name" data-i18n="cmp_row1_col1">Windows + Linux 单节点交付</td><td class="cmp-pxelab" data-i18n="cmp_row1_col2">统一向导与证据核验</td><td data-i18n="cmp_row1_col3">需自行拼接和核对</td><td data-i18n="cmp_row1_col4">通常不聚焦裸机首装</td></tr>
-          <tr><td class="arch-name" data-i18n="cmp_row2_col1">磁盘身份与失败关闭</td><td class="cmp-pxelab" data-i18n="cmp_row2_col2">serial / path / WWN / LUN 内建</td><td data-i18n="cmp_row2_col3">依赖模板与人工检查</td><td data-i18n="cmp_row2_col4">委托驱动或外部方案</td></tr>
-          <tr><td class="arch-name" data-i18n="cmp_row3_col1">离线内网交付</td><td class="cmp-pxelab" data-i18n="cmp_row3_col2">本地镜像、模板、校验后可离线</td><td data-i18n="cmp_row3_col3">取决于各组件</td><td data-i18n="cmp_row3_col4">通常依赖集群网络</td></tr>
-          <tr><td class="arch-name" data-i18n="cmp_row4_col1">Day 2 配置与集群编排</td><td class="cmp-pxelab" data-i18n="cmp_row4_col2">交给下游工具</td><td data-i18n="cmp_row4_col3">通常不覆盖</td><td data-i18n="cmp_row4_col4">核心能力</td></tr>
+          {rows.map(r => (
+            <tr>
+              {columns.map(c => (
+                <td class:list={[{ 'cmp-pxelab': c === 4 }]} data-i18n={`cmp_row${r}_col${c}`}>{tr[`cmp_row${r}_col${c}`]}</td>
+              ))}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
   </div>
 </section>
-
-<style>
-  .cmp-table .cmp-pxelab { color: var(--white); font-weight: 500; background: var(--accent-glow); }
-  .cmp-table th.cmp-pxelab { color: var(--accent); font-weight: 600; }
-</style>

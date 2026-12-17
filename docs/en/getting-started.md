@@ -60,6 +60,8 @@ Open **`http://localhost:8080`**.
 
 HTTP starts by default. Enable DHCP, TFTP, DNS, NFS, SMB, NBD and iSCSI as needed in the Web UI or config. Existing DHCP networks can use ProxyDHCP instead of replacing address allocation.
 
+The same capabilities are also available through the REST API, CLI (`pxelabctl`) and MCP server (stdio / Streamable HTTP). CLI and MCP follow the same permission and explicit-confirmation model and do not bypass dangerous-action confirmation.
+
 ---
 
 ## First delivery

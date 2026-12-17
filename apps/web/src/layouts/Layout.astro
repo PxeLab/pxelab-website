@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = 'PxeLab — 从裸机上电，到系统可信交付',
-  description = '开源、单节点、可离线运行的裸机系统交付平台：网络引导、Windows / Linux 无人值守安装、批量审批、磁盘身份校验和启动证据核验，一个二进制完成。',
+  title = 'PxeLab — 一个二进制，跑通裸机装机全流程',
+  description = '开源、可离线运行的一体化裸机装机平台：一个二进制整合 PXE / HTTP Boot / BMC 远程装机、Windows 与 Linux 无人值守安装、批量部署与审批、磁盘身份校验、块传输与虚拟介质、安装与启动验证，并提供 Web 控制台、REST API、CLI 和 MCP server。',
 } = Astro.props;
 
 const siteUrl = 'https://www.pxelab.com/';
@@ -37,6 +37,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteUrl).href;
     <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to content</a>
     <slot />
     <script>
       import '../scripts/i18n.js';

@@ -1,40 +1,27 @@
-<!-- ═══ FAQ ═══ -->
-<section class="section fade-in" id="faq">
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const items = [1, 2, 3, 4, 5, 6, 7];
+---
+
+<section class="section" id="faq">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.12</span><span class="fig-dash"></span><span data-i18n="faq_label">FAQ</span></div>
-      <h2 data-i18n="faq_title">常见问题。</h2>
-      <p data-i18n="faq_desc">关于离线、磁盘安全、支持边界与当前发布平台。</p>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">14</span>
+        <span data-i18n="faq_label">{tr.faq_label}</span>
+      </div>
+      <h2 data-i18n="faq_title">{tr.faq_title}</h2>
+      <p data-i18n="faq_desc">{tr.faq_desc}</p>
     </div>
+
     <div class="faq-list">
-      <details class="faq-item">
-        <summary data-i18n="faq1_q">PxeLab 真的可以离线运行吗？</summary>
-        <p data-i18n="faq1_a">服务端不需要外部控制面。离线安装前需要先在本地准备操作系统镜像、应答模板、所需 Windows WIM / 驱动或 Debian netboot 材料；Hub 首次获取内容除外。</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq2_q">安装会不会写错盘？</summary>
-        <p data-i18n="faq2_a">PxeLab 使用 serial、path、WWN、LUN 确认目标磁盘身份；身份缺失、冲突或不明确时在分区前停止，不猜测“第一块盘”。安装仍可能清除目标盘数据，确认前请核对预检与最终配置。</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq3_q">任务显示 done 就代表可以交付吗？</summary>
-        <p data-i18n="faq3_a">不只如此。PxeLab 还会检查任务阶段、目标 ESP、固件启动顺序与回网证据；证据不足时明确显示未验证，不会把无法判断写成成功。</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq4_q">可以复用现有 DHCP 服务器吗？</summary>
-        <p data-i18n="faq4_a">可以。ProxyDHCP 模式提供 PXE 启动信息而不替换现有地址分配服务；需要完整管理时可使用 server 模式。</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq5_q">支持哪些操作系统和平台？</summary>
-        <p data-i18n="faq5_a">服务端发布资产当前覆盖 Linux amd64、Windows amd64、macOS amd64/arm64。Linux/Windows 的具体安装组合、固件和硬件验证等级见 docs/support-matrix.md，不把客户端引导架构能力等同于所有 OS 已验证。</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq6_q">PxeLab 能替代 Day 2 配置管理或集群编排吗？</summary>
-        <p data-i18n="faq6_a">不能。PxeLab 聚焦 Day 0/1 裸机系统交付；Slurm、Kubernetes、GPU 软件栈等交给 DeepOps、Kubespray 等下游工具。</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq7_q">PxeLab 的许可证是什么？</summary>
-        <p data-i18n="faq7_a">PxeLab 采用 GNU Affero General Public License v3.0（AGPL-3.0）。第三方引导组件许可见 THIRD-PARTY-LICENSES.md 与 boot/README.md。</p>
-      </details>
+      {items.map(i => (
+        <details class="faq-item">
+          <summary data-i18n={`faq${i}_q`}>{tr[`faq${i}_q`]}</summary>
+          <p data-i18n={`faq${i}_a`}>{tr[`faq${i}_a`]}</p>
+        </details>
+      ))}
     </div>
   </div>
 </section>

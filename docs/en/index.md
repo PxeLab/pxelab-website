@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: PxeLab
-  text: From bare-metal power-on to a verified OS.
-  tagline: One binary, from bare metal to a verifiable system ready state. Open-source, single-node, offline-capable.
+  text: "One binary for the full bare-metal provisioning flow."
+  tagline: "Open-source, offline-capable integrated bare-metal provisioning. PXE / HTTP Boot / BMC remote provisioning, unattended Windows & Linux, batch delivery and verification."
   actions:
     - theme: brand
       text: Getting Started
@@ -14,22 +14,22 @@ hero:
       link: /en/product
 
 features:
-  - title: Never write the wrong disk
-    details: Unified serial, path, WWN and LUN identity; stops before writing when identity is missing, conflicting or ambiguous.
-    link: /en/guides/host-management
-  - title: No black-box installs
-    details: One wizard for single and batch provisioning with preflight, per-machine settings, explicit approval and skipped records.
-    link: /en/guides/install-tasks
-  - title: More than a green task
-    details: Checks target ESP, firmware boot target and online-return evidence; reports unverified when evidence is insufficient.
+  - title: The full provisioning stack in one binary
+    details: "Built-in DHCP/ProxyDHCP, TFTP, HTTP, DNS, NFS, SMB, NBD/iSCSI, iPXE/PXELinux/GRUB2 multi-architecture mapping, Web UI, REST API, CLI and MCP."
     link: /en/features
-  - title: No stack assembly
-    details: One binary bundles network boot, installation, block sessions, BMC virtual media, Web UI and REST API.
-    link: /en/product
-  - title: Block transport and sessions
-    details: Read-only and COW NBD / iSCSI sessions, client binding, and impact preview before service stop or restart.
+  - title: Mixed Windows + Linux batches
+    details: "QuickInstall unified wizard: preflight → per-machine settings → explicit confirmation → execution → verification; batch progress, failure reasons and retry."
+    link: /en/guides/install-tasks
+  - title: Accurate RAID logical-disk selection
+    details: "Full disk identity with serial / path / WWN / LUN; missing or conflicting identity fails closed before writes."
+    link: /en/guides/host-management
+  - title: Boot evidence proven on real hardware
+    details: "Separate install progress and boot verification verdicts; checks ESP, firmware boot target and online-return evidence, and marks insufficient evidence as unverified."
+    link: /en/features
+  - title: Block transport, sessions and service safety
+    details: "Read-only and COW NBD/iSCSI sessions, client binding, virtual media management and impact preview before service stop or restart."
     link: /en/guides/sessions
-  - title: Product boundaries
-    details: Single-node, focused on Day 0/1; scope and verification levels follow real acceptance evidence.
-    link: /en/guides/block-transport
+  - title: Migrate smoothly from existing tools
+    details: "Import Cobbler exports, Netboot.xyz menus and templates, Preseed/Kickstart/Autounattend and boot templates; preview first, confirm after."
+    link: /en/product
 ---

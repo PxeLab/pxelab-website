@@ -1,37 +1,55 @@
 <!-- GENERATED FILE — edit docs/product/content.json and run scripts/render_product_content.py; snapshot: en/product -->
 
-# From bare-metal power-on to a verified OS.
+# One binary for the full bare-metal provisioning flow.
 
-One binary, from bare metal to a verifiable system ready state.
+PXE / HTTP Boot / BMC remote provisioning · Unattended Windows & Linux · Batch delivery · Verifiable
 
-Open-source, single-node, offline-capable bare-metal provisioning with network boot, unattended Windows and Linux installation, batch approval, disk identity checks and boot verification—all in one binary.
+Open-source, offline-capable integrated bare-metal provisioning platform: one binary combines PXE / HTTP Boot / BMC remote provisioning, unattended Windows and Linux installation, batch deployment and approval, disk identity checks, block transport and virtual media, and install and boot verification, with a Web console, REST API, CLI and MCP server.
 
-## Why PxeLab
+## Ready out of the box, with provisioning driven by process
 
-### Never write the wrong disk
+### Ready out of the box, no complex stack first
 
-Describe the target disk with serial, path, WWN and LUN. With RAID logical disks, shared serials or changed enumeration order, PxeLab does not guess “disk 0”; it stops before writing when identity is missing, conflicting or unresolved.
+One binary is the whole provisioning platform, with DHCP/ProxyDHCP, TFTP, HTTP, DNS, NFS, SMB, NBD/iSCSI, Web console, REST API and CLI built in. Download it, start it, open the browser and begin provisioning.
 
-### No black-box installs
+### Everything provisioning needs
 
-Single-machine and batch provisioning share one wizard: preflight, per-machine configuration and explicit approval. Blocked machines get a clear reason and skipped record.
+PXE, UEFI HTTP Boot, out-of-band BMC virtual media, iPXE/PXELinux/GRUB2 boot chains, full unattended Windows and Linux installation, batch deployment, disk identity checks, block transport and remote BMC operations — the everyday provisioning stack in one platform.
 
-### More than a green task
+### Multi-architecture ready
 
-Beyond the task timeline, PxeLab checks the target ESP, firmware boot target and online return evidence. When evidence is insufficient it says “unverified”; Retry never borrows evidence from an earlier attempt.
+One platform serves the matching boot files for each client architecture (x86 BIOS/UEFI, ARM32/ARM64, RISC-V 32/64, LoongArch64); adding an architecture only requires extending the mapping and boot files. See the support matrix for real-hardware verification progress.
 
-### No stack assembly
+### Complete, controlled workflow
 
-One binary bundles the services, Web UI and REST API needed for PXE delivery. Once images, answer templates and install media are local, the whole chain can run in an isolated network.
+From preparing images and preflight to per-machine configuration review, explicit confirmation, execution, batch progress, retry and final verification, single machines and batches follow the same clear workflow.
 
-## How a delivery runs
+### Multiple safeguards against wrong installs
 
-- **Prepare images and hosts**: Prepare local images, answer templates and host records; confirm required offline material is present.
-- **Plan and preflight**: The server builds an install plan and plan hash; client preflight reports blocking reasons.
-- **Review per-machine settings**: Check disk identity, answer template, extra kernel arguments and Windows WIM index for every machine.
-- **Approve dangerous actions explicitly**: The operator confirms the plan per machine; there is no automatic approval path.
-- **Boot and install unattended**: Boot over PXE, HTTP Boot or BMC virtual media, verify disk identity and run the unattended install.
-- **Verify delivery evidence**: Collect target ESP, firmware boot order and online-return evidence before handing off to downstream tools.
+Disk identity is described completely with serial / path / WWN / LUN (LUN selects accurately when RAID logical disks share a serial), and missing or conflicting identity stops before disk writes. Dangerous actions require explicit confirmation. After installation PxeLab checks ESP, firmware boot target and online-return evidence, and marks insufficient evidence as “unverified”.
+
+### Built for automation and AI agents
+
+Web UI, REST API, CLI and MCP share one interface and model; CI scripts, automation platforms and AI agents can query hosts, build plans, run installs and diagnose boot, while writes remain subject to explicit confirmation and permission checks.
+
+## Migrate smoothly from existing tools
+
+No rip-and-replace: import as candidates, preview and confirm before enabling; existing configuration and scripts are never modified silently.
+
+- **Cobbler users**: Import a Cobbler export to generate candidate hosts and configuration, then preview and confirm before enabling; existing configuration is not changed directly.
+- **Netboot.xyz users**: Import Netboot.xyz YAML/JSON menus and templates, or connect Netboot.xyz as an external boot source and use it directly from the PxeLab boot menu.
+- **Existing Preseed / Kickstart / Autounattend and boot templates**: Import them as candidate content through the migration importer and switch gradually; existing scripts do not need to be rewritten at once.
+- **Preview first, confirm after**: Imports are previewed and confirmed before activation; existing hosts, DHCP reservations, profiles and recipes are never modified silently.
+
+## Seven stages for one provisioning run
+
+- **Prepare images and hosts**: Prepare images, answer templates, boot assets and host records; confirm offline material is present.
+- **Build the plan and preflight**: Build the install plan and plan hash, run preflight and report blocking reasons.
+- **Review disk, template and overrides per machine**: Review each machine's disk identity, answer template, extra kernel arguments and Windows WIM index.
+- **Explicit operator confirmation**: Dangerous operations require explicit operator confirmation; there is no automatic approval path.
+- **Boot via PXE / HTTP Boot / BMC virtual media**: Boot the target through in-band PXE, UEFI HTTP Boot or out-of-band BMC virtual media as fits the site.
+- **Verify identity and run the unattended install**: Verify the target disk identity, then run the unattended Windows or Linux installation.
+- **Collect ESP, firmware boot and online evidence**: Collect target ESP, firmware boot target and online-return evidence; mark insufficient evidence as unverified.
 
 ## What PxeLab does not try to be.
 

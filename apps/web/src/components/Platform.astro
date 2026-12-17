@@ -1,37 +1,38 @@
-<!-- ═══ PLATFORM ═══ -->
-<section class="section fade-in" id="platform">
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const items = [1, 2, 3, 4];
+const icons = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M15 7.5h3M15 16.5h3"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>',
+];
+---
+
+<section class="section" id="platform">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.04</span><span class="fig-dash"></span><span data-i18n="plat_label">底层平台</span></div>
-      <h2 data-i18n="plat_title">完整交付链背后的单节点平台。</h2>
-      <p data-i18n="plat_desc">协议与架构是基础，产品重点是可验证的系统交付。</p>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">07</span>
+        <span data-i18n="plat_label">{tr.plat_label}</span>
+      </div>
+      <h2 data-i18n="plat_title">{tr.plat_title}</h2>
+      <p data-i18n="plat_desc">{tr.plat_desc}</p>
     </div>
 
-    <div class="bento">
-      <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat1_label">网络引导</div>
-        <h3 data-i18n="plat1_title">DHCP / TFTP / HTTP / DNS / NFS</h3>
-        <p data-i18n="plat1_desc">DHCP server / proxy / off、TFTP、HTTP、DNS 与 NFS；支持 BIOS / UEFI 和客户端架构映射。</p>
-        <div class="bento-tags"><span class="bento-tag" data-i18n="plat1_tags">PXE · HTTP Boot · DNS · NFS</span></div>
-      </div>
-      <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat2_label">BMC 与远程交付</div>
-        <h3 data-i18n="plat2_title">虚拟介质与带外操作</h3>
-        <p data-i18n="plat2_desc">BMC / IPMI 电源操作、虚拟介质挂载，以及与主机和安装任务的关联。</p>
-        <div class="bento-tags"><span class="bento-tag" data-i18n="plat2_tags">BMC · IPMI · Virtual Media · WOL</span></div>
-      </div>
-      <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat3_label">会话与服务安全</div>
-        <h3 data-i18n="plat3_title">集中查看会话与影响预览</h3>
-        <p data-i18n="plat3_desc">统一查看块会话和虚拟介质；停止或重启服务前预览受影响任务与会话。</p>
-        <div class="bento-tags"><span class="bento-tag" data-i18n="plat3_tags">NBD · iSCSI · COW · Impact Preview</span></div>
-      </div>
-      <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat4_label">自动化与扩展</div>
-        <h3 data-i18n="plat4_title">Web UI、REST API 与 Hub</h3>
-        <p data-i18n="plat4_desc">完整 REST API、审计与事件记录，以及 PxeLab Hub 可导入的网络启动内容和模板。</p>
-        <div class="bento-tags"><span class="bento-tag" data-i18n="plat4_tags">REST API · Audit · Events · Hub</span></div>
-      </div>
+    <div class="platform-grid">
+      {items.map(i => (
+        <article class="platform-cell">
+          <div class="platform-top">
+            <span class="platform-icon" aria-hidden="true" set:html={icons[i - 1]}></span>
+            <div class="cell-label" data-i18n={`plat${i}_label`}>{tr[`plat${i}_label`]}</div>
+          </div>
+          <h3 data-i18n={`plat${i}_title`}>{tr[`plat${i}_title`]}</h3>
+          <p data-i18n={`plat${i}_desc`}>{tr[`plat${i}_desc`]}</p>
+          <div class="cell-tags mono" data-i18n={`plat${i}_tags`}>{tr[`plat${i}_tags`]}</div>
+        </article>
+      ))}
     </div>
   </div>
 </section>

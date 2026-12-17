@@ -60,6 +60,8 @@ pxelab.exe --mode server
 
 默认启动 HTTP 服务。DHCP、TFTP、DNS、NFS、SMB、NBD、iSCSI 等按实际场景在 Web UI 或配置中启用。已有 DHCP 环境可使用 ProxyDHCP，不必替换现有地址分配服务。
 
+同一套能力还提供 REST API、CLI（`pxelabctl`）与 MCP server（stdio / Streamable HTTP）；CLI 与 MCP 沿用权限和显式确认机制，不会绕过危险操作确认。
+
 ---
 
 ## 第一次交付

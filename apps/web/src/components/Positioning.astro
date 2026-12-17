@@ -1,33 +1,38 @@
-<!-- ═══ VALUE PROPOSITIONS ═══ -->
-<section class="section fade-in" id="positioning">
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const items = [1, 2, 3, 4, 5, 6];
+const icons = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h9"/><circle cx="18" cy="18" r="2"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.7 7.5 9.5 4.5-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.7 12 2.2 2.2 4.4-4.4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M9 12h6M8 4v4M16 4v4"/><circle cx="9" cy="15.5" r=".7" fill="currentColor"/><circle cx="15" cy="15.5" r=".7" fill="currentColor"/></svg>',
+];
+---
+
+<section class="section" id="positioning">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.02</span><span class="fig-dash"></span><span data-i18n="value_label">四个核心价值</span></div>
-      <h2 data-i18n="value_title">为什么是 PxeLab</h2>
-      <p data-i18n="value_desc">按以下顺序理解 PxeLab 的核心承诺：不写错盘、不装黑盒、不只报喜、不拼技术栈。</p>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">03</span>
+        <span data-i18n="value_label">{tr.value_label}</span>
+      </div>
+      <h2 data-i18n="value_title">{tr.value_title}</h2>
+      <p data-i18n="value_desc">{tr.value_desc}</p>
     </div>
 
-    <div class="bento">
-      <div class="bento-item span-3">
-        <div class="bento-label">01</div>
-        <h3 data-i18n="value1_title">不写错盘</h3>
-        <p data-i18n="value1_desc">用 serial、path、WWN、LUN 确认磁盘身份。面对 RAID 多逻辑盘、共享序列号或枚举顺序变化时不猜“第一块盘”；身份缺失、冲突或无法确认时，在写盘前停止。</p>
-      </div>
-      <div class="bento-item span-3">
-        <div class="bento-label">02</div>
-        <h3 data-i18n="value2_title">不装黑盒</h3>
-        <p data-i18n="value2_desc">单机和批量安装统一经过预检、逐台配置和显式确认。被阻止的机器有明确原因和 skipped 记录，不会静默跳过预检进入安装。</p>
-      </div>
-      <div class="bento-item span-3">
-        <div class="bento-label">03</div>
-        <h3 data-i18n="value3_title">不只报喜</h3>
-        <p data-i18n="value3_desc">任务时间线之外还检查目标 ESP、固件启动目标和回网证据。无法判断时明确显示“未验证”，Retry 不借用上一轮证据。</p>
-      </div>
-      <div class="bento-item span-3">
-        <div class="bento-label">04</div>
-        <h3 data-i18n="value4_title">不拼技术栈</h3>
-        <p data-i18n="value4_desc">一个二进制整合 PXE 所需服务、Web UI 和 REST API。镜像、应答模板和安装介质准备好后，整个交付链路可以在隔离网络中运行。</p>
-      </div>
+    <div class="value-list">
+      {items.map(i => (
+        <article class="value-item">
+          <span class="value-icon" aria-hidden="true" set:html={icons[i - 1]}></span>
+          <div>
+            <h3 data-i18n={`value${i}_title`}>{tr[`value${i}_title`]}</h3>
+            <p data-i18n={`value${i}_desc`}>{tr[`value${i}_desc`]}</p>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>

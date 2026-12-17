@@ -1,18 +1,30 @@
-<!-- ═══ WORKFLOW ═══ -->
-<section class="section fade-in" id="workflow">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.06</span><span class="fig-dash"></span><span data-i18n="workflow_label">工作流</span></div>
-      <h2 data-i18n="workflow_title">一次交付怎样完成</h2>
-      <p data-i18n="workflow_desc">每个危险操作都经过预检、逐台核对与显式确认。</p>
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const steps = [1, 2, 3, 4, 5, 6, 7];
+---
+
+<section class="section" id="workflow">
+  <div class="container workflow-layout">
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">09</span>
+        <span data-i18n="workflow_label">{tr.workflow_label}</span>
+      </div>
+      <h2 data-i18n="workflow_title">{tr.workflow_title}</h2>
+      <p data-i18n="workflow_desc">{tr.workflow_desc}</p>
     </div>
-    <div class="bento">
-      <div class="bento-item span-4"><div class="bento-label">01</div><h3 data-i18n="workflow1_title">准备镜像和主机</h3><p data-i18n="workflow1_desc">准备本地镜像、应答模板与主机记录，确认所需离线材料已就位。</p></div>
-      <div class="bento-item span-4"><div class="bento-label">02</div><h3 data-i18n="workflow2_title">生成计划并预检</h3><p data-i18n="workflow2_desc">服务端生成安装计划与 plan hash；客户端预检和展示阻止原因。</p></div>
-      <div class="bento-item span-4"><div class="bento-label">03</div><h3 data-i18n="workflow3_title">逐台核对配置</h3><p data-i18n="workflow3_desc">核对磁盘身份、应答模板、额外内核参数和 Windows WIM 索引。</p></div>
-      <div class="bento-item span-4"><div class="bento-label">04</div><h3 data-i18n="workflow4_title">显式确认危险操作</h3><p data-i18n="workflow4_desc">操作员逐台确认会清除磁盘数据的计划；没有自动批准路径。</p></div>
-      <div class="bento-item span-4"><div class="bento-label">05</div><h3 data-i18n="workflow5_title">引导并无人值守安装</h3><p data-i18n="workflow5_desc">通过 PXE、HTTP Boot 或 BMC 虚拟介质启动，校验磁盘身份后执行安装。</p></div>
-      <div class="bento-item span-4"><div class="bento-label">06</div><h3 data-i18n="workflow6_title">核验交付证据</h3><p data-i18n="workflow6_desc">收集目标 ESP、固件启动顺序与回网证据，再决定交付给下游工具。</p></div>
-    </div>
+
+    <ol class="procedure-list">
+      {steps.map(i => (
+        <li class="procedure-step">
+          <span class="step-no mono">{String(i).padStart(2, '0')}</span>
+          <div>
+            <h3 data-i18n={`workflow${i}_title`}>{tr[`workflow${i}_title`]}</h3>
+            <p data-i18n={`workflow${i}_desc`}>{tr[`workflow${i}_desc`]}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>

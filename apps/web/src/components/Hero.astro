@@ -1,49 +1,45 @@
 ---
 import versionMeta from '../../public/version.json';
 import { releaseLinks } from '../data/release-meta.js';
+import { productTranslations } from '../data/product-copy.js';
 const release = releaseLinks(versionMeta);
+const tr = productTranslations.en as Record<string, string>;
+const specs = [1, 2, 3, 4, 5];
 ---
 
-<!-- ═══ HERO ═══ -->
-<section class="hero">
-  <div class="hero-bg"></div>
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-badge-line">
+        <span class="hero-pill">
+          <span class="tick" aria-hidden="true"></span>
+          <span data-i18n="hero_badge">{tr.hero_badge}</span>
+        </span>
+      </p>
+      <h1 data-i18n="hero_title" set:html={tr.hero_title}></h1>
+      <p class="hero-sub" data-i18n="hero_subtitle" set:html={tr.hero_subtitle}></p>
+      <p class="hero-intro" data-i18n="hero_intro">{tr.hero_intro}</p>
+      <div class="hero-ctas">
+        <a href="#quickstart" class="btn btn-primary">
+          <span data-i18n="hero_cta_primary">{tr.hero_cta_primary}</span>
+          <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href={release.releaseUrl} class="btn btn-secondary" data-release-version={release.version}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+          <span data-i18n="hero_cta_download">{tr.hero_cta_download}</span>
+          <span class="btn-version">v{release.version}</span>
+        </a>
+        <a href="/docs/" class="btn-link" data-i18n="nav_docs">Docs</a>
+      </div>
+    </div>
 
-  <span class="hero-cross tl" aria-hidden="true"></span>
-  <span class="hero-cross tr" aria-hidden="true"></span>
-  <span class="hero-cross bl" aria-hidden="true"></span>
-  <span class="hero-cross br" aria-hidden="true"></span>
-
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      <span data-i18n="hero_badge">开源裸机系统交付平台 · AGPL-3.0</span>
-    </div>
-    <h1><span class="gradient" data-i18n="hero_title">从裸机上电，到系统可信交付。</span></h1>
-    <p class="hero-subtitle" data-i18n="hero_subtitle">一个二进制，把裸机带到可验证的系统就绪。</p>
-    <div class="hero-proof-strip" aria-live="polite">
-      <div class="hero-proof-item">
-        <span class="hero-proof-metric" data-i18n="proof1_metric">H3 / H7</span>
-        <span class="hero-proof-label" data-i18n="proof1_title">Dell R430 完整 Windows 交付</span>
+    <figure class="hero-window">
+      <div class="window-bar" aria-hidden="true">
+        <span class="window-dots"><span></span><span></span><span></span></span>
+        <span class="window-url mono">http://localhost:8080</span>
+        <span class="window-badge mono">PXELAB v{release.version}</span>
       </div>
-      <div class="hero-proof-item">
-        <span class="hero-proof-metric" data-i18n="proof2_metric">H1 / H2</span>
-        <span class="hero-proof-label" data-i18n="proof2_title">HPE 共享序列号多逻辑盘选盘</span>
-      </div>
-      <div class="hero-proof-item">
-        <span class="hero-proof-metric" data-i18n="proof3_metric">H5 / H6</span>
-        <span class="hero-proof-label" data-i18n="proof3_title">块传输与服务影响可验证</span>
-      </div>
-    </div>
-    <div class="hero-ctas">
-      <a href="#quickstart" class="btn btn-primary">
-        <span data-i18n="hero_cta_primary">开始装机</span> →
-      </a>
-      <a href={release.releaseUrl} class="btn btn-secondary" data-release-version={release.version}>
-        <span data-i18n="hero_cta_download">下载 PxeLab</span>
-      </a>
-      <a href="/docs/" class="btn btn-secondary" data-i18n="nav_docs">文档</a>
-    </div>
-    <figure class="hero-shot">
       <img
         src="/images/install-wizard.png"
         alt="PxeLab Quick Install wizard showing per-machine preflight, disk identity fields and explicit confirmation"
@@ -53,63 +49,25 @@ const release = releaseLinks(versionMeta);
         loading="eager"
         decoding="async"
       />
-      <figcaption data-i18n="hero_shot_caption">真实 v0.2.3 界面：快速装机逐台预检、磁盘身份与显式确认（脱敏演示数据）。</figcaption>
+      <figcaption class="hero-window-caption">
+        <span class="fig-code">FIG. 01</span>
+        <span data-i18n="hero_shot_caption">Real v0.2.3 UI: QuickInstall per-machine preflight, disk identity and explicit confirmation (sanitized demo data).</span>
+      </figcaption>
     </figure>
+
+    <div class="hero-specs-grid">
+      <dl class="hero-specs">
+        {specs.map(i => (
+          <div class="hero-spec">
+            <dt data-i18n={`hero_spec${i}_label`}>{tr[`hero_spec${i}_label`]}</dt>
+            <dd data-i18n={`hero_spec${i}_value`}>{tr[`hero_spec${i}_value`]}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <p class="protocol-strip mono">
+      <span>DHCP</span><span>ProxyDHCP</span><span>TFTP</span><span>HTTP</span><span>DNS</span><span>NFS</span><span>SMB</span><span>NBD</span><span>iSCSI</span>
+    </p>
   </div>
 </section>
-
-<style>
-  .hero-proof-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin: 28px auto 0;
-    max-width: 820px;
-  }
-  .hero-proof-item {
-    text-align: left;
-    padding: 12px 14px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--bg-card);
-  }
-  .hero-proof-metric {
-    display: block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-  .hero-proof-label {
-    display: block;
-    font-size: 12px;
-    line-height: 1.45;
-    color: var(--text-secondary);
-  }
-  .hero-shot {
-    margin: 48px auto 0;
-    max-width: 980px;
-    text-align: left;
-  }
-  .hero-shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--bg-card);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03);
-  }
-  .hero-shot figcaption {
-    margin-top: 12px;
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--text-muted);
-    text-align: center;
-  }
-  @media (max-width: 760px) {
-    .hero-proof-strip { grid-template-columns: 1fr; }
-    .hero-shot { margin-top: 28px; }
-    .hero-shot img { border-radius: 10px; }
-  }
-</style>

@@ -1,32 +1,48 @@
-<!-- ═══ CLIENT BOOT MATRIX ═══ -->
-<section class="section fade-in" id="matrix">
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const columns = [1, 2, 3, 4];
+const rows = [1, 2, 3, 4, 5, 6, 7, 8];
+---
+
+<section class="section section-sheet" id="matrix">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.09</span><span class="fig-dash"></span><span data-i18n="matrix_label">客户端引导能力</span></div>
-      <h2 data-i18n="matrix_title">客户端架构映射不等于操作系统已验证。</h2>
-      <p data-i18n="matrix_desc">下表仅说明客户端引导文件映射与 Secure Boot 能力，不代表该架构上的所有 OS 组合均已完成真机验证。</p>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">10</span>
+        <span data-i18n="matrix_label">{tr.matrix_label}</span>
+      </div>
+      <h2 data-i18n="matrix_title">{tr.matrix_title}</h2>
+      <p data-i18n="matrix_desc">{tr.matrix_desc}</p>
     </div>
 
-    <div style="border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;">
-      <table class="matrix-table">
+    <div class="table-wrap">
+      <table class="spec-table matrix-table">
         <thead>
           <tr>
-            <th data-i18n="matrix_col1">客户端架构</th>
-            <th data-i18n="matrix_col2">固件</th>
-            <th data-i18n="matrix_col3">引导文件</th>
-            <th data-i18n="matrix_col4">Secure Boot</th>
+            {columns.map(c => (
+              <th data-i18n={`matrix_col${c}`}>{tr[`matrix_col${c}`]}</th>
+            ))}
           </tr>
         </thead>
         <tbody>
-          <tr><td class="arch-name">BIOS x86</td><td>Legacy</td><td class="arch-binary">undionly.kpxe</td><td data-i18n="matrix_row1_col4">—</td></tr>
-          <tr><td class="arch-name">UEFI IA32</td><td>EFI</td><td class="arch-binary">ipxe32.efi</td><td data-i18n="matrix_row2_col4">—</td></tr>
-          <tr><td class="arch-name">UEFI x64</td><td>EFI</td><td class="arch-binary">ipxe.efi</td><td data-i18n="matrix_row3_col4">支持</td></tr>
-          <tr><td class="arch-name">UEFI ARM64</td><td>EFI</td><td class="arch-binary">ipxe-arm64.efi</td><td data-i18n="matrix_row4_col4">支持</td></tr>
-          <tr><td class="arch-name">RISC-V 64</td><td>EFI</td><td class="arch-binary">ipxe-riscv64.efi</td><td data-i18n="matrix_row5_col4">—</td></tr>
-          <tr><td class="arch-name">LoongArch64</td><td>EFI</td><td class="arch-binary">ipxe-loongarch64.efi</td><td data-i18n="matrix_row6_col4">—</td></tr>
+          {rows.map(r => (
+            <tr>
+              {columns.map(c => {
+                const key = `matrix_row${r}_col${c}`;
+                const value = tr[key];
+                if (c === 4) {
+                  const no = String(value).includes('—');
+                  return <td><span class:list={['badge', no ? 'badge-no' : 'badge-yes']} data-i18n={key}>{value}</span></td>;
+                }
+                return <td class:list={[{ mono: c === 1 || c === 3 }]} data-i18n={key}>{value}</td>;
+              })}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
-    <p data-i18n="matrix_note" style="margin-top: 16px; font-size: 13px; color: var(--text-muted); text-align: center;">具体操作系统、固件、硬件和验证等级以 docs/support-matrix.md 为准；客户端引导能力不能推导为任意 OS 组合已验证。</p>
+
+    <p class="matrix-note" data-i18n="matrix_note">{tr.matrix_note}</p>
   </div>
 </section>
