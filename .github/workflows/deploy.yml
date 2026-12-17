@@ -33,9 +33,13 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check generated content and metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node scripts/check-content.mjs
+          node scripts/test-release-fixture.mjs
           node scripts/sync-release-metadata.mjs --check
+          node scripts/sync-release-metadata.mjs --verify-remote
 
       - name: Build website + docs
         run: pnpm build

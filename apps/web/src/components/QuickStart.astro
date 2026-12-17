@@ -1,6 +1,7 @@
 ---
-import { productRelease } from '../data/product-copy.js';
-const rel = productRelease;
+import versionMeta from '../../public/version.json';
+import { releaseLinks } from '../data/release-meta.js';
+const rel = releaseLinks(versionMeta);
 ---
 
 <!-- ═══ QUICK START ═══ -->
@@ -17,8 +18,8 @@ const rel = productRelease;
         <div class="qs-num">01</div>
         <h4 data-i18n="qs_step1_title">下载并校验</h4>
         <p data-i18n="qs_step1_desc">从 Releases 下载对应平台归档与 checksums 文件，并校验 SHA-256。</p>
-        <code>curl -LO "{rel.release_download_base}/pxelab_{rel.version}_linux_amd64.tar.gz"
-curl -LO "{rel.release_download_base}/pxelab_{rel.version}_checksums.txt"
+        <code>curl -LO "{rel.assets.linux_amd64}"
+curl -LO "{rel.checksumsUrl}"
 sha256sum -c "pxelab_{rel.version}_checksums.txt" --ignore-missing
 tar xzf "pxelab_{rel.version}_linux_amd64.tar.gz"</code>
       </div>

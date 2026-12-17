@@ -1,5 +1,7 @@
 ---
-import { productRelease } from '../data/product-copy.js';
+import versionMeta from '../../public/version.json';
+import { releaseLinks } from '../data/release-meta.js';
+const release = releaseLinks(versionMeta);
 ---
 
 <!-- ═══ HERO ═══ -->
@@ -36,11 +38,23 @@ import { productRelease } from '../data/product-copy.js';
       <a href="#quickstart" class="btn btn-primary">
         <span data-i18n="hero_cta_primary">开始装机</span> →
       </a>
-      <a href={productRelease.release_url} class="btn btn-secondary">
+      <a href={release.releaseUrl} class="btn btn-secondary" data-release-version={release.version}>
         <span data-i18n="hero_cta_download">下载 PxeLab</span>
       </a>
       <a href="/docs/" class="btn btn-secondary" data-i18n="nav_docs">文档</a>
     </div>
+    <figure class="hero-shot">
+      <img
+        src="/images/install-wizard.png"
+        alt="PxeLab Quick Install wizard showing per-machine preflight, disk identity fields and explicit confirmation"
+        data-i18n-alt="hero_shot_alt"
+        width="1440"
+        height="1200"
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption data-i18n="hero_shot_caption">真实 v0.2.3 界面：快速装机逐台预检、磁盘身份与显式确认（脱敏演示数据）。</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -72,7 +86,30 @@ import { productRelease } from '../data/product-copy.js';
     line-height: 1.45;
     color: var(--text-secondary);
   }
+  .hero-shot {
+    margin: 48px auto 0;
+    max-width: 980px;
+    text-align: left;
+  }
+  .hero-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-card);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  }
+  .hero-shot figcaption {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    text-align: center;
+  }
   @media (max-width: 760px) {
     .hero-proof-strip { grid-template-columns: 1fr; }
+    .hero-shot { margin-top: 28px; }
+    .hero-shot img { border-radius: 10px; }
   }
 </style>

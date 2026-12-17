@@ -1,3 +1,8 @@
+---
+import { productConfig } from '../data/product-copy.js';
+const evidenceUrl = `https://github.com/${productConfig.source_repository}/blob/main/docs/acceptance/2026-12-16-hardware-acceptance-matrix.md`;
+---
+
 <!-- ═══ PROOF ═══ -->
 <section class="section fade-in" id="proof">
   <div class="container">
@@ -24,5 +29,24 @@
         <p data-i18n="proof3_desc">真实 NBD / iSCSI initiator 的只读、COW、断连重连与错误客户端拒绝；活跃安装期间停止服务会实际影响任务的预览与结果可核对。</p>
       </div>
     </div>
+
+    <p class="proof-evidence-link">
+      <a href={evidenceUrl} target="_blank" rel="noopener noreferrer" data-i18n="proof_evidence_link">查看完整硬件验收矩阵与证据记录 →</a>
+    </p>
   </div>
 </section>
+
+<style>
+  .proof-evidence-link {
+    margin: 24px 0 0;
+    text-align: center;
+    font-size: 13px;
+  }
+  .proof-evidence-link a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .proof-evidence-link a:hover {
+    text-decoration: underline;
+  }
+</style>

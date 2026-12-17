@@ -11,7 +11,9 @@
     "build:web": "pnpm --filter @pxelab/web build",
     "build:docs": "pnpm --filter @pxelab/docs build",
     "check-content": "node scripts/check-content.mjs",
-    "sync-release-metadata": "node scripts/sync-release-metadata.mjs"
+    "test-release-fixture": "node scripts/test-release-fixture.mjs",
+    "sync-release-metadata": "node scripts/sync-release-metadata.mjs",
+    "verify-release": "node scripts/sync-release-metadata.mjs --verify-remote"
   },
   "devDependencies": {
     "pnpm": "^9.0.0"
