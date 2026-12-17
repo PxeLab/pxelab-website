@@ -78,6 +78,13 @@ The site is designed to be deployed as a single Cloudflare Pages project. The ma
 3. Use the following build settings if you connect the repository directly:
    - **Build command:** `pnpm build`
    - **Build output directory:** `apps/web/dist`
+
+> **Release verification guard:** `scripts/build.mjs` detects direct Cloudflare Pages builds
+> via `CF_PAGES*` environment variables and runs
+> `node scripts/sync-release-metadata.mjs --verify-remote` before building. A Cloudflare
+> direct Git integration build therefore fails closed when `version.json` points at a
+> missing or incomplete GitHub Release, even if the GitHub Actions deploy workflow did not
+> run or failed. The GitHub Actions workflow runs the same verification explicitly.
 4. Add the required environment variables in the Pages project settings:
    - `NODE_VERSION`: `20`
    - `PNPM_VERSION`: `9`

@@ -147,6 +147,18 @@ const layoutPath = path.join(root, 'apps/web/src/layouts/Layout.astro')
 if (!existsSync(layoutPath)) fail('missing apps/web/src/layouts/Layout.astro')
 else if (!readFileSync(layoutPath, 'utf8').includes('/og.png')) fail('Layout.astro should reference /og.png')
 
+const syncWorkflowPath = path.join(root, '.github/workflows/sync-release-metadata.yml')
+if (existsSync(syncWorkflowPath) && /^\s*RELEASE_REPOSITORY\s*:/m.test(readFileSync(syncWorkflowPath, 'utf8'))) {
+  fail('sync-release-metadata.yml must not hardcode RELEASE_REPOSITORY; scripts read the generated product-copy config')
+}
+const buildScriptPath = path.join(root, 'scripts/build.mjs')
+if (existsSync(buildScriptPath)) {
+  const buildScript = readFileSync(buildScriptPath, 'utf8')
+  if (!buildScript.includes('CF_PAGES') || !buildScript.includes('--verify-remote')) {
+    fail('scripts/build.mjs must run --verify-remote on direct Cloudflare Pages builds (CF_PAGES*)')
+  }
+}
+
 if (failures.length) {
   console.error('Website content check failed:')
   for (const f of failures) console.error(' - ' + f)

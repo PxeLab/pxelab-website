@@ -32,7 +32,6 @@ jobs:
       - name: Sync apps/web/public/version.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_REPOSITORY: PxeLab/pxelab
         run: |
           if [ -n "${{ inputs.tag }}" ]; then
             node scripts/sync-release-metadata.mjs --tag "${{ inputs.tag }}"
@@ -43,7 +42,6 @@ jobs:
       - name: Validate generated content
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_REPOSITORY: PxeLab/pxelab
         run: |
           node scripts/check-content.mjs
           node scripts/test-release-fixture.mjs

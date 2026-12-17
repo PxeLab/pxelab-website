@@ -21,7 +21,7 @@ function run(cmd, args, options = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, args, {
       stdio: 'inherit',
-      shell: process.platform === 'win32',
+      shell: options.shell ?? process.platform === 'win32',
       env: { ...process.env, ...options.env },
       cwd: options.cwd || root,
     })
@@ -33,6 +33,17 @@ function run(cmd, args, options = {}) {
 }
 
 async function main() {
+  // Cloudflare Pages direct Git integration builds do not go through deploy.yml.
+  // When Cloudflare invokes `pnpm build` directly, enforce the same remote Release
+  // verification before producing any deployment output (preview or production).
+  const cloudflareBuild = process.env.CF_PAGES === '1'
+    || Boolean(process.env.CF_PAGES_BRANCH)
+    || Boolean(process.env.CF_PAGES_COMMIT_SHA)
+  if (cloudflareBuild) {
+    console.log('Cloudflare Pages build detected: verifying release metadata before build')
+    await run(process.execPath, [path.join(root, 'scripts', 'sync-release-metadata.mjs'), '--verify-remote'], { shell: false })
+  }
+
   // 1. Clean previous outputs
   await rm(webDist, { recursive: true, force: true })
   await rm(docsDist, { recursive: true, force: true })
