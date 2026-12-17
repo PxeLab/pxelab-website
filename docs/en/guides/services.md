@@ -1,18 +1,19 @@
-# Service Config
+# Service Config & Infrastructure
 
-> One place to manage the six network services: DHCP, DNS, NFS, TFTP, Boot Options, OS Install Catalog. Almost every network behavior is configured here.
+> Manage network services, block transport, sessions and out-of-band capabilities under the Infrastructure navigation. Service health and impact previews are available from the topbar service dropdown.
 
-**Docs**: [DHCP Config](dhcp.md) | [UI Overview](web-ui.md) | [Deployment](deployment.md)
+**Related docs**: [DHCP Config](dhcp.md) | [UI Overview](web-ui.md) | [Block Transport](block-transport.md) | [Sessions](sessions.md) | [Deployment](deployment.md)
 
 ---
 
-## When to Use
+## When to use
 
-- Clients **can't get an IP / can't boot** → check DHCP and Boot Options here
-- Tuning **DNS resolution, file sharing, boot files** → all in this group
-- Entry: **Basic Config → Service Config** (the six sub-pages are in the nested sub-nav)
+- Clients **can't get an IP / can't boot** → check DHCP, TFTP, Boot Options and boot files
+- Tuning **DNS, file sharing, SMB install media or the install catalog** → configure the matching service
+- Enabling **NBD / iSCSI block transport** or inspecting **Sessions** → open Block Transport settings and Sessions
+- Entry: **Infrastructure → Service Config / Block Transport / Sessions**
 
-## Sub-Page Cheat Sheet
+## Service Config sub-pages
 
 ### DHCP (/services/dhcp)
 
@@ -32,28 +33,49 @@ Network file sharing: multiple mount points (label, export path, local dir, read
 
 See [NFS Service Reference](../reference/nfs.md).
 
+### SMB (/services/smb)
+
+Windows install media sharing: configure the SMB install source and credentials used by Windows install plans, WinPE boot and answer-file delivery.
+
 ### TFTP (/services/tftp)
 
-Boot file service: port and timeout settings, root directory, pxelinux/grub config file paths. Boot file upload, delete and browsing live in [File Manager](files.md); client architecture → boot file mapping lives in **Boot Options (/boot-settings)**.
+Boot file service: port and timeout settings, root directory, pxelinux/grub config paths. Boot file upload, delete and browsing live in [File Manager](files.md); client architecture → boot file mapping lives in **Boot Options (/boot-settings)**.
 
 See [TFTP Service Reference](../reference/tftp.md).
 
+### Baseline Hooks & Webhooks (/services/baseline-hooks, /services/webhooks)
+
+Trigger baseline init scripts before/after installs or task transitions, and send outbound webhook notifications. Webhooks can be created, updated, deleted and tested.
+
 ### Boot Options (/boot-settings)
 
-Architecture mapping management: client architecture → boot file mapping table (with Secure Boot support status), boot file health check, NBP type switching, iPXE script settings.
+Architecture mapping: client architecture → boot file mapping table (with Secure Boot support status), boot file health check, NBP type switching and iPXE script settings.
 
 See [Architecture Mapping & Secure Boot](../reference/boot-settings.md).
 
 ### OS Install Catalog (/netboot-catalog)
 
-Built-in distribution install menu: distro enable/disable, overlay config, per-version local file status; group titles and ordering are configured via `catalog_display.groups` in `config.yaml`. Local cache stats (file count / disk usage) are shown in **Settings → Netboot → Local Cache**.
+Built-in distro install menu: distro enable/disable, overlay config and per-version local file status; group titles and ordering are configurable in settings. Local cache stats (file count / disk usage) are shown under Netboot local cache in settings.
 
 See [Netboot Catalog](netboot.md).
 
-## Service Status & Start/Stop
+### Block Transport (/services/block)
 
-The **service status bar** at the top shows all six services' run states and ports:
+Configure the NBD / iSCSI master switch, per-protocol switches, listen addresses, session TTL and max sessions. Address or switch changes report `restart_required`; TTL and quota changes affect only new sessions.
 
-- Start / stop / restart each service individually, or all at once
-- HTTP is the core service and cannot be stopped
-- After config changes that require a restart, just restart the service from the bar
+See [Block Transport](block-transport.md).
+
+### Sessions (/sessions)
+
+Inspect block sessions (NBD / iSCSI) and BMC virtual-media sessions in one page, filter by state, protocol, access mode or media mode, and associate them with hosts and install tasks.
+
+See [Sessions](sessions.md).
+
+## Service status and lifecycle
+
+The topbar **service status dropdown** (and service pages) show each service's state and port:
+
+- Start / stop / restart each service individually, or operate on all services at once
+- The core HTTP service is protected and cannot be stopped
+- If a config change reports `restart_required`, restart from the status dropdown or settings
+- Before stop/restart, PxeLab queries affected active install tasks and sessions; confirmation stays disabled with Retry while the query is loading, failed or incomplete so operators never confirm blindly

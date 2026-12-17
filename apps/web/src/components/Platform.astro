@@ -1,56 +1,36 @@
-
-<!-- ═══ PLATFORM FEATURES ═══ -->
+<!-- ═══ PLATFORM ═══ -->
 <section class="section fade-in" id="platform">
   <div class="container">
     <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.03</span><span class="fig-dash"></span><span data-i18n="plat_label">Platform</span></div>
-      <h2 data-i18n="plat_title">More than network services.</h2>
-      <p data-i18n="plat_desc">From bare-metal power control to automated OS deployment, PxeLab covers the full PXE workflow.</p>
+      <div class="section-label"><span class="fig-no">FIG.04</span><span class="fig-dash"></span><span data-i18n="plat_label">底层平台</span></div>
+      <h2 data-i18n="plat_title">完整交付链背后的单节点平台。</h2>
+      <p data-i18n="plat_desc">协议与架构是基础，产品重点是可验证的系统交付。</p>
     </div>
 
     <div class="bento">
       <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat_host_label">Host & Power</div>
-        <h3 data-i18n="plat_host_title">Manage hosts and power</h3>
-        <p data-i18n="plat_host_desc">Host inventory with MAC/IP grouping, Wake-on-LAN with scheduled tasks, and BMC/IPMI out-of-band power control with CSV bulk import.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">WOL</span>
-          <span class="bento-tag">IPMI</span>
-          <span class="bento-tag">CSV Import</span>
-        </div>
+        <div class="bento-label" data-i18n="plat1_label">网络引导</div>
+        <h3 data-i18n="plat1_title">DHCP / TFTP / HTTP / DNS / NFS</h3>
+        <p data-i18n="plat1_desc">DHCP server / proxy / off、TFTP、HTTP、DNS 与 NFS；支持 BIOS / UEFI 和客户端架构映射。</p>
+        <div class="bento-tags"><span class="bento-tag" data-i18n="plat1_tags">PXE · HTTP Boot · DNS · NFS</span></div>
       </div>
-
       <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat_os_label">OS Deployment</div>
-        <h3 data-i18n="plat_os_title">Automated installation</h3>
-        <p data-i18n="plat_os_desc">Upload and mount ISOs, manage OS image library, use answer file templates, and track install tasks from start to finish.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">ISO Upload</span>
-          <span class="bento-tag">Answer Files</span>
-          <span class="bento-tag">Tasks</span>
-        </div>
+        <div class="bento-label" data-i18n="plat2_label">BMC 与远程交付</div>
+        <h3 data-i18n="plat2_title">虚拟介质与带外操作</h3>
+        <p data-i18n="plat2_desc">BMC / IPMI 电源操作、虚拟介质挂载，以及与主机和安装任务的关联。</p>
+        <div class="bento-tags"><span class="bento-tag" data-i18n="plat2_tags">BMC · IPMI · Virtual Media · WOL</span></div>
       </div>
-
       <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat_profile_label">Profiles</div>
-        <h3 data-i18n="plat_profile_title">Version-controlled boot configs</h3>
-        <p data-i18n="plat_profile_desc">Define boot profiles for direct kernel, chain, WDS, sanboot, or local disk. Review diffs, roll back, and bind profiles to hosts or groups.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">Diff</span>
-          <span class="bento-tag">Rollback</span>
-          <span class="bento-tag">Bindings</span>
-        </div>
+        <div class="bento-label" data-i18n="plat3_label">会话与服务安全</div>
+        <h3 data-i18n="plat3_title">集中查看会话与影响预览</h3>
+        <p data-i18n="plat3_desc">统一查看块会话和虚拟介质；停止或重启服务前预览受影响任务与会话。</p>
+        <div class="bento-tags"><span class="bento-tag" data-i18n="plat3_tags">NBD · iSCSI · COW · Impact Preview</span></div>
       </div>
-
       <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat_ops_label">Operations</div>
-        <h3 data-i18n="plat_ops_title">Observable and secure</h3>
-        <p data-i18n="plat_ops_desc">Real-time SSE log streams, audit logs for every config change, MAC whitelist/blacklist access control, and Prometheus metrics endpoint.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">SSE Logs</span>
-          <span class="bento-tag">Audit</span>
-          <span class="bento-tag">Prometheus</span>
-        </div>
+        <div class="bento-label" data-i18n="plat4_label">自动化与扩展</div>
+        <h3 data-i18n="plat4_title">Web UI、REST API 与 Hub</h3>
+        <p data-i18n="plat4_desc">完整 REST API、审计与事件记录，以及 PxeLab Hub 可导入的网络启动内容和模板。</p>
+        <div class="bento-tags"><span class="bento-tag" data-i18n="plat4_tags">REST API · Audit · Events · Hub</span></div>
       </div>
     </div>
   </div>

@@ -1,112 +1,75 @@
 # Getting Started
 
-> Goal: from downloading PxeLab to your first network install in 15 minutes.
+> Goal: download, verify and complete the first verifiable system delivery.
 
-**Docs**: [Product Overview](product.md) | [Glossary](glossary.md) | [Tutorial 1: Install Ubuntu via the Native Netboot Boot Menu](tutorials/install-ubuntu.md) | [Troubleshooting](troubleshooting.md)
+**Related docs**: [Product Overview](product.md) | [Features](features.md) | [Install Tasks](guides/install-tasks.md) | [Hosts & Disk Identity](guides/host-management.md)
 
 ---
 
-## System Requirements
+## Requirements
 
 | Item | Requirement |
 |------|-------------|
-| **OS** | Windows 10+ / Linux / macOS 12+ |
-| **Architecture** | amd64 / arm64 |
-| **RAM / Disk** | ≥ 512 MB / ≥ 1 GB |
-| **Network** | Admin/root rights needed to run DHCP (port 67) |
+| Server platforms | Linux amd64, Windows amd64, macOS amd64 / arm64 (check actual Release assets) |
+| Memory / disk | At least 512 MB / 1 GB recommended; images and install media are additional |
+| Network | DHCP server mode needs admin/root and UDP 67; ProxyDHCP can coexist with existing DHCP |
 
-No other dependencies — one file, download and run.
+Prepare local images, answer templates and required offline material before a disconnected install.
 
 ---
 
-## Download & Install
+## Download and install
 
-### Option 1: Download a Release (recommended)
+The example below uses Linux amd64 and `v0.2.3`. Download the matching asset for other platforms from [Releases](https://github.com/PxeLab/pxelab/releases).
 
-Grab the binary for your platform from GitHub Releases (asset names include the version — `v0.1.0` used below as an example):
+> **Precondition**: Links on this page target `v0.2.3` in `PxeLab/pxelab`. If that repository's latest Release has not been synced to `v0.2.3` yet, the download assets may be temporarily unavailable; use the version and assets shown on the [Releases](https://github.com/PxeLab/pxelab/releases) page as the source of truth.
 
 ```bash
-# Linux amd64
-wget https://github.com/PxeLab/pxelab/releases/download/v0.1.0/pxelab_v0.1.0_linux_amd64.tar.gz
-tar xzf pxelab_v0.1.0_linux_amd64.tar.gz
-
-# macOS arm64
-wget https://github.com/PxeLab/pxelab/releases/download/v0.1.0/pxelab_v0.1.0_darwin_arm64.tar.gz
-tar xzf pxelab_v0.1.0_darwin_arm64.tar.gz
+VERSION=0.2.3
+curl -LO "https://github.com/PxeLab/pxelab/releases/download/v${VERSION}/pxelab_${VERSION}_linux_amd64.tar.gz"
+curl -LO "https://github.com/PxeLab/pxelab/releases/download/v${VERSION}/pxelab_${VERSION}_checksums.txt"
+sha256sum -c "pxelab_${VERSION}_checksums.txt" --ignore-missing
+tar xzf "pxelab_${VERSION}_linux_amd64.tar.gz"
 ```
 
-Windows: download `pxelab_v0.1.0_windows_amd64.zip` and extract `pxelab.exe`.
+On Windows download `pxelab_<version>_windows_amd64.zip` and extract `pxelab.exe`; on macOS use the matching `darwin_amd64` or `darwin_arm64` `.tar.gz`.
 
-> Release assets follow the naming pattern `pxelab_<version>_<os>_<arch>` (zip on Windows, tar.gz elsewhere). Check the [Releases](https://github.com/PxeLab/pxelab/releases) page for the latest version and replace `v0.1.0` in the example URLs accordingly.
+> Release assets use `pxelab_<version>_<os>_<arch>` (`.zip` on Windows, `.tar.gz` elsewhere) with `pxelab_<version>_checksums.txt`.
 
-### Option 2: Build from Source
+### Build from source
 
 ```bash
 git clone https://github.com/PxeLab/pxelab.git
 cd pxelab
-make build          # produces bin/pxelab
+make build
 ```
-
-> deb / rpm packages, Homebrew and Docker images are on the roadmap — not available yet.
 
 ---
 
-## First Launch
-
-PxeLab has two run modes with different launch commands:
-
-**Server mode (default)** — runs in the foreground, logs to the terminal:
+## Start the service
 
 ```bash
-# Linux / macOS (DHCP port 67 needs root)
+# Linux / macOS
 sudo ./pxelab
 
-# Windows (run as administrator)
+# Windows (Administrator)
 pxelab.exe --mode server
 ```
 
-**App mode** — starts and opens the browser automatically:
+Open **`http://localhost:8080`**.
 
-```bash
-./pxelab --mode app
-```
-
-> **Windows**: double-clicking `pxelab.exe` (no arguments) runs in **system tray mode** — the tray icon offers open browser, open data directory, and quit; `--mode server` / `--mode app` run in the foreground with a console window. See [Deployment](guides/deployment.md) for more options.
-
-Once started, open **`http://localhost:8080`** in a browser — you'll see the dashboard:
-
-![PxeLab dashboard](/screenshots/dashboard.png)
-
-The **service status bar** at the top shows each service's state: **only the HTTP service starts by default**; DHCP / ProxyDHCP / TFTP / DNS / NFS are stopped by default — start them manually (or enable auto-start on the interface for DHCP).
+HTTP starts by default. Enable DHCP, TFTP, DNS, NFS, SMB, NBD and iSCSI as needed in the Web UI or config. Existing DHCP networks can use ProxyDHCP instead of replacing address allocation.
 
 ---
 
-## Your First Network Install (5 Steps)
+## First delivery
 
-Get a computer that supports network boot (bare metal or an existing machine — either works) and follow along:
+1. **Prepare the network**: configure the provisioning subnet, DHCP mode and required boot services.
+2. **Prepare images and templates**: import local images and choose matching answer templates; Windows installs also need SMB install media or a local source.
+3. **Register hosts**: record MAC and disk identity (serial / path / WWN / LUN). Add distinguishing identity for RAID logical disks or shared serials.
+4. **Open Quick Install**: choose hosts, image and template; review preflight, disk identity, template and overrides per machine, then confirm explicitly.
+5. **Boot and verify**: boot over PXE, HTTP Boot or BMC virtual media and follow batch and task details for progress, failure reasons and final evidence.
 
-**Step 1: Create an interface and subnet**
-Go to **Basic Config → Service Config → DHCP**, click **Add Interface**, set the network (`192.168.50.0/24`), address pool, gateway, DNS — keep the DHCP mode at **server**. Save, then start the DHCP service.
+> An install can erase the target disk. Review preflight and final settings per machine before confirming.
 
-**Step 2: Enable the OS Install Catalog (Netboot)**
-Go to **Basic Config → Service Config → OS Install Catalog** and turn the "enabled" toggle on (**off by default** — must be enabled manually). This adds the **[OS] Netboot OS Install Catalog** entry to the client's boot menu.
-
-**Step 3: Boot the client and enter network boot**
-Power the client on and enter its boot menu (common keys: F12 / F11 / Esc — varies by vendor), then choose **network boot (PXE Boot / Network Boot)**.
-
-**Step 4: Pick a system in the boot menu**
-Choose **[OS] Netboot OS Install Catalog** → Ubuntu → pick a version → start the install.
-
-**Step 5: Verify**
-Back on the dashboard: the new host shows up in the "Online hosts" list; **Management → Install Tasks** shows the install record for this machine.
-
-> Want every detail? See [Tutorial 1: Install Ubuntu via the Native Netboot Boot Menu](tutorials/install-ubuntu.md).
-
----
-
-## Next Steps
-
-- **Tutorials**: [Install Ubuntu via the Native Netboot Boot Menu](tutorials/install-ubuntu.md) · [Layer PXE onto an Existing DHCP Network](tutorials/add-pxe-to-existing-dhcp.md) · [Build a Diskless Workstation](tutorials/diskless-workstation.md)
-- **Guides**: go deep per feature ([DHCP Config](guides/dhcp.md), [Boot Menu Config](guides/boot-config.md), [Host Management](guides/host-management.md)…)
-- **API automation**: [REST API Quick Start](development/api-quickstart.md) · [Automation & CI Integration](development/automation.md)
-- **Stuck?**: [Troubleshooting](troubleshooting.md) · [FAQ](faq.md)
+See [Install Tasks](guides/install-tasks.md), [Hosts & Disk Identity](guides/host-management.md), [Block Transport](guides/block-transport.md) and [Sessions](guides/sessions.md).

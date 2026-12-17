@@ -1,44 +1,49 @@
-
-<!-- ═══ ARCHITECTURE DETAIL ═══ -->
+<!-- ═══ DELIVERY FLOW ═══ -->
 <section class="section fade-in" id="architecture">
   <div class="container">
     <div class="section-header">
-      <div class="section-label" data-i18n="arch_label">How It Works</div>
-      <h2 data-i18n="arch_title">Two-stage network boot.</h2>
-      <p data-i18n="arch_desc">PXE ROM loads iPXE via TFTP, then iPXE fetches the full boot menu over HTTP.</p>
+      <div class="section-label"><span class="fig-no">FIG.08</span><span class="fig-dash"></span><span data-i18n="arch_label">完整交付流程</span></div>
+      <h2 data-i18n="arch_title">从准备到证据核验的完整链路。</h2>
+      <p data-i18n="arch_desc">PXE 只是入口；PxeLab 记录计划、确认、安装与启动验证。</p>
     </div>
 
     <div class="arch-visual">
-      <div class="arch-flow">
-        <div class="arch-node">
-          <div class="arch-node-title">PXE ROM</div>
-          <div class="arch-node-sub" data-i18n="arch_pxe_sub">Client firmware</div>
-        </div>
-        <div class="arch-connector">
-          <div class="arch-line"></div>
-          <div class="arch-protocol">TFTP</div>
-        </div>
+      <div class="arch-flow delivery-flow">
         <div class="arch-node primary">
-          <div class="arch-node-title">iPXE</div>
-          <div class="arch-node-sub" data-i18n="arch_ipxe_sub">Custom build</div>
+          <div class="arch-node-title" data-i18n="arch_node1_title">镜像与主机</div>
+          <div class="arch-node-sub" data-i18n="arch_node1_sub">镜像 · 模板 · 主机记录</div>
         </div>
-        <div class="arch-connector">
-          <div class="arch-line"></div>
-          <div class="arch-protocol">HTTP</div>
-        </div>
+        <div class="arch-connector"><div class="arch-line"></div><div class="arch-protocol">PLAN</div></div>
         <div class="arch-node">
-          <div class="arch-node-title">Boot Menu</div>
-          <div class="arch-node-sub" data-i18n="arch_boot_sub">Kernel / WIM / Chain</div>
+          <div class="arch-node-title" data-i18n="arch_node2_title">计划与预检</div>
+          <div class="arch-node-sub" data-i18n="arch_node2_sub">Plan Hash · 磁盘身份</div>
         </div>
-        <div class="arch-connector">
-          <div class="arch-line"></div>
-          <div class="arch-protocol">NFS</div>
-        </div>
+        <div class="arch-connector"><div class="arch-line"></div><div class="arch-protocol">CONFIRM</div></div>
         <div class="arch-node">
-          <div class="arch-node-title" data-i18n="arch_os_title">OS Image</div>
-          <div class="arch-node-sub" data-i18n="arch_os_sub">Mounted share</div>
+          <div class="arch-node-title" data-i18n="arch_node3_title">显式确认</div>
+          <div class="arch-node-sub" data-i18n="arch_node3_sub">逐台配置 · 审批</div>
+        </div>
+        <div class="arch-connector"><div class="arch-line"></div><div class="arch-protocol">BOOT</div></div>
+        <div class="arch-node primary">
+          <div class="arch-node-title" data-i18n="arch_node4_title">引导与安装</div>
+          <div class="arch-node-sub" data-i18n="arch_node4_sub">PXE / HTTP Boot / BMC</div>
+        </div>
+        <div class="arch-connector"><div class="arch-line"></div><div class="arch-protocol">VERIFY</div></div>
+        <div class="arch-node">
+          <div class="arch-node-title" data-i18n="arch_node5_title">证据核验</div>
+          <div class="arch-node-sub" data-i18n="arch_node5_sub">ESP · 固件目标 · 回网</div>
+        </div>
+        <div class="arch-connector"><div class="arch-line"></div><div class="arch-protocol">HANDOFF</div></div>
+        <div class="arch-node">
+          <div class="arch-node-title" data-i18n="arch_node6_title">交付下游</div>
+          <div class="arch-node-sub" data-i18n="arch_node6_sub">Day 2 配置 / 集群工具</div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .delivery-flow { flex-wrap: wrap; row-gap: 22px; justify-content: center; }
+  .delivery-flow .arch-node { min-width: 150px; }
+</style>

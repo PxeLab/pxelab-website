@@ -1,143 +1,33 @@
-
-<!-- ═══ POSITIONING ═══ -->
+<!-- ═══ VALUE PROPOSITIONS ═══ -->
 <section class="section fade-in" id="positioning">
   <div class="container">
     <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.05</span><span class="fig-dash"></span><span data-i18n="pos_label">Positioning</span></div>
-      <h2 data-i18n="pos_title">Who it's for. Why it matters.</h2>
-      <p data-i18n="pos_desc">From power-on to a ready OS — built for the people who run fleets of machines.</p>
+      <div class="section-label"><span class="fig-no">FIG.02</span><span class="fig-dash"></span><span data-i18n="value_label">四个核心价值</span></div>
+      <h2 data-i18n="value_title">为什么是 PxeLab</h2>
+      <p data-i18n="value_desc">按以下顺序理解 PxeLab 的核心承诺：不写错盘、不装黑盒、不只报喜、不拼技术栈。</p>
     </div>
 
     <div class="bento">
-      <!-- Target audience -->
-      <div class="pos-group" data-i18n="pos_aud_label">Who it's for</div>
-
-      <div class="pos-grid">
-      <div class="bento-item">
-        <div class="pos-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        </div>
-        <h3 data-i18n="pos_aud1_title">IT Operations Engineers</h3>
-        <p data-i18n="pos_aud1_desc">Batch provisioning and remote maintenance.</p>
-      </div>
-
-      <div class="bento-item">
-        <div class="pos-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-        </div>
-        <h3 data-i18n="pos_aud2_title">IDC & Data Center Engineers</h3>
-        <p data-i18n="pos_aud2_desc">Data center bring-up and diskless workstations.</p>
-      </div>
-
-      <div class="bento-item">
-        <div class="pos-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-        </div>
-        <h3 data-i18n="pos_aud3_title">System Administrators</h3>
-        <p data-i18n="pos_aud3_desc">Day-to-day boot configuration, rescue and maintenance.</p>
-      </div>
-
-      <div class="bento-item">
-        <div class="pos-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </div>
-        <h3 data-i18n="pos_aud4_title">Dev & QA Teams</h3>
-        <p data-i18n="pos_aud4_desc">Spin up environments fast, automate deployments.</p>
-      </div>
-
-      <div class="bento-item">
-        <div class="pos-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        </div>
-        <h3 data-i18n="pos_aud5_title">Education & Training</h3>
-        <p data-i18n="pos_aud5_desc">Teach network booting, run hands-on labs.</p>
-      </div>
-      </div><!-- /.pos-grid -->
-
-      <!-- Core value -->
-      <div class="pos-group" data-i18n="pos_val_label">Core Value</div>
-
-      <div class="pos-grid vals">
-      <div class="bento-item">
+      <div class="bento-item span-3">
         <div class="bento-label">01</div>
-        <h3 data-i18n="pos_val1_title">PXE in minutes</h3>
-        <p data-i18n="pos_val1_desc">One binary — download and run.</p>
+        <h3 data-i18n="value1_title">不写错盘</h3>
+        <p data-i18n="value1_desc">用 serial、path、WWN、LUN 确认磁盘身份。面对 RAID 多逻辑盘、共享序列号或枚举顺序变化时不猜“第一块盘”；身份缺失、冲突或无法确认时，在写盘前停止。</p>
       </div>
-
-      <div class="bento-item">
+      <div class="bento-item span-3">
         <div class="bento-label">02</div>
-        <h3 data-i18n="pos_val2_title">Every architecture</h3>
-        <p data-i18n="pos_val2_desc">11 boot architectures, Secure Boot included.</p>
+        <h3 data-i18n="value2_title">不装黑盒</h3>
+        <p data-i18n="value2_desc">单机和批量安装统一经过预检、逐台配置和显式确认。被阻止的机器有明确原因和 skipped 记录，不会静默跳过预检进入安装。</p>
       </div>
-
-      <div class="bento-item">
+      <div class="bento-item span-3">
         <div class="bento-label">03</div>
-        <h3 data-i18n="pos_val3_title">Automated installs</h3>
-        <p data-i18n="pos_val3_desc">64+ distro catalog with answer-file templates — every task tracked end to end.</p>
+        <h3 data-i18n="value3_title">不只报喜</h3>
+        <p data-i18n="value3_desc">任务时间线之外还检查目标 ESP、固件启动目标和回网证据。无法判断时明确显示“未验证”，Retry 不借用上一轮证据。</p>
       </div>
-
-      <div class="bento-item">
+      <div class="bento-item span-3">
         <div class="bento-label">04</div>
-        <h3 data-i18n="pos_val4_title">Programmable</h3>
-        <p data-i18n="pos_val4_desc">REST API covers every management operation.</p>
+        <h3 data-i18n="value4_title">不拼技术栈</h3>
+        <p data-i18n="value4_desc">一个二进制整合 PXE 所需服务、Web UI 和 REST API。镜像、应答模板和安装介质准备好后，整个交付链路可以在隔离网络中运行。</p>
       </div>
-      </div><!-- /.pos-grid.vals -->
+    </div>
   </div>
 </section>
-
-<style>
-  .pos-group {
-    grid-column: span 12;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-top: 12px;
-    text-align: center;
-  }
-
-  .pos-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--accent-glow);
-    border: 1px solid var(--accent-glow-strong);
-    margin-bottom: 16px;
-  }
-
-  /* 目标用户 / 核心价值：单行排布，居中展示 */
-  .pos-grid {
-    grid-column: span 12;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
-    max-width: 1040px;
-    margin: 0 auto;
-  }
-
-  .pos-grid.vals {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .pos-grid .bento-item {
-    padding: 24px;
-  }
-
-  @media (max-width: 960px) {
-    .pos-grid,
-    .pos-grid.vals {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 640px) {
-    .pos-grid,
-    .pos-grid.vals {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

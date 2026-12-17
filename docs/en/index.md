@@ -3,33 +3,33 @@ layout: home
 
 hero:
   name: PxeLab
-  text: PXE in minutes, all-in-one binary.
-  tagline: All-in-one PXE network boot server — built-in DHCP, TFTP, HTTP, DNS, NFS with Web UI and REST API management
+  text: From bare-metal power-on to a verified OS.
+  tagline: One binary, from bare metal to a verifiable system ready state. Open-source, single-node, offline-capable.
   actions:
     - theme: brand
       text: Getting Started
       link: /en/getting-started
     - theme: alt
-      text: 'Tutorial 1: Install Ubuntu via the Native Netboot Boot Menu'
-      link: /en/tutorials/install-ubuntu
+      text: Product Overview
+      link: /en/product
 
 features:
-  - title: Tutorials
-    details: 'Scenario-driven: install Ubuntu via the native Netboot boot menu, layer PXE onto an existing DHCP network, build diskless workstations'
-    link: /en/tutorials/install-ubuntu
-  - title: Guides
-    details: 'Go deep per feature: UI overview, service config, DHCP, boot menu, host management, advanced topics'
-    link: /en/guides/dashboard
-  - title: Development
-    details: REST API quick start, automation & CI integration, custom iPXE builds
-    link: /en/development/api-quickstart
-  - title: Reference
-    details: 'Service and configuration reference: TFTP / DNS / NFS, config file, REST API, environment variables'
-    link: /en/reference/api-reference
-  - title: Glossary
-    details: Stuck on an abbreviation? Explained in one sentence
-    link: /en/glossary
-  - title: Troubleshooting
-    details: Common issue diagnosis, log analysis, and failure-type FAQs
-    link: /en/troubleshooting
+  - title: Never write the wrong disk
+    details: Unified serial, path, WWN and LUN identity; stops before writing when identity is missing, conflicting or ambiguous.
+    link: /en/guides/host-management
+  - title: No black-box installs
+    details: One wizard for single and batch provisioning with preflight, per-machine settings, explicit approval and skipped records.
+    link: /en/guides/install-tasks
+  - title: More than a green task
+    details: Checks target ESP, firmware boot target and online-return evidence; reports unverified when evidence is insufficient.
+    link: /en/features
+  - title: No stack assembly
+    details: One binary bundles network boot, installation, block sessions, BMC virtual media, Web UI and REST API.
+    link: /en/product
+  - title: Block transport and sessions
+    details: Read-only and COW NBD / iSCSI sessions, client binding, and impact preview before service stop or restart.
+    link: /en/guides/sessions
+  - title: Product boundaries
+    details: Single-node, focused on Day 0/1; scope and verification levels follow real acceptance evidence.
+    link: /en/guides/block-transport
 ---

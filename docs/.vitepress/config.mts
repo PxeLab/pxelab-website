@@ -103,6 +103,8 @@ const guidesGroups: SidebarGroupDef[] = [
       { zh: '主机管理', en: 'Host Management', link: '/guides/host-management' },
       { zh: '访问控制', en: 'Access Control', link: '/guides/access-control' },
       { zh: '安装任务', en: 'Install Tasks', link: '/guides/install-tasks' },
+      { zh: '块传输', en: 'Block Transport', link: '/guides/block-transport' },
+      { zh: '会话中心', en: 'Sessions', link: '/guides/sessions' },
       { zh: 'BMC 带外管理', en: 'BMC / IPMI', link: '/guides/bmc' },
       { zh: 'WOL 网络唤醒', en: 'Wake-on-LAN', link: '/guides/wol' },
       { zh: '网络诊断', en: 'Network Diagnostics', link: '/guides/network-diagnostics' },
@@ -189,7 +191,7 @@ const enSidebar = buildSidebar('/en', 'en')
 export default defineConfig({
   base,
   title: 'PxeLab',
-  description: '一个二进制，多种架构，下载即用 — 一体化 PXE 网络引导服务器',
+  description: '开源、单节点、可离线运行的裸机系统交付平台：网络引导、Windows/Linux 无人值守安装、批量审批、磁盘身份校验和启动证据核验。',
   ignoreDeadLinks: false,
   srcExclude: [
     'IMPLEMENTATION_PLAN.md',
@@ -223,7 +225,7 @@ export default defineConfig({
           { icon: 'github', link: 'https://github.com/PxeLab/pxelab' },
         ],
         footer: {
-          message: 'PxeLab - 一体化 PXE 网络引导服务器',
+          message: 'PxeLab - 开源裸机系统交付平台',
           copyright: `Copyright © ${new Date().getFullYear()} PxeLab`,
         },
       },
@@ -232,7 +234,7 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       title: 'PxeLab',
-      description: 'PXE in minutes, all-in-one binary — all-in-one PXE network boot server',
+      description: 'Open-source, single-node, offline-capable bare-metal provisioning: network boot, unattended Windows and Linux install, batch approval, disk identity checks and boot verification.',
       themeConfig: {
         nav: [
           { text: 'Getting Started', link: '/en/product', activeMatch: '/en/product|/en/features|/en/faq|/en/getting-started|/en/tutorials/|/en/reference/|/en/glossary|/en/release-notes|/en/troubleshooting' },
@@ -247,7 +249,7 @@ export default defineConfig({
           { icon: 'github', link: 'https://github.com/PxeLab/pxelab' },
         ],
         footer: {
-          message: 'PxeLab - All-in-one PXE Network Boot Server',
+          message: 'PxeLab - Open-source bare-metal provisioning platform',
           copyright: `Copyright © ${new Date().getFullYear()} PxeLab`,
         },
       },

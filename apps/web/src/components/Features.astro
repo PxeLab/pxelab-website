@@ -1,128 +1,42 @@
-
-<!-- ═══ BENTO FEATURES ═══ -->
+<!-- ═══ CAPABILITIES ═══ -->
 <section class="section fade-in" id="features">
   <div class="container">
     <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.02</span><span class="fig-dash"></span><span data-i18n="feat_label">Core Modules</span></div>
-      <h2 data-i18n="feat_title">Built-in services. Modern control.</h2>
-      <p data-i18n="feat_desc">Every module is configurable through the web UI, REST API, or command line.</p>
+      <div class="section-label"><span class="fig-no">FIG.03</span><span class="fig-dash"></span><span data-i18n="feat_label">核心能力</span></div>
+      <h2 data-i18n="feat_title">围绕完整交付链构建</h2>
+      <p data-i18n="feat_desc">从预检、审批到安装和证据核验，覆盖 Windows 与 Linux 交付。</p>
     </div>
 
     <div class="bento">
-      <!-- Cross-Platform Deployment (wide card) -->
-      <div class="bento-item span-8">
-        <div class="bento-label" data-i18n="feat_deploy_label">Cross-Platform Deployment</div>
-        <h3 data-i18n="feat_deploy_title">Run anywhere. Two modes.</h3>
-        <p data-i18n="feat_deploy_desc">Single binary for Linux, macOS, and Windows.</p>
-        <div style="margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-          <div style="background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 20px;">
-            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-              <h4 style="font-size: 14px; font-weight: 600; color: var(--white); margin: 0;" data-i18n="feat_deploy_server_title">Server Mode</h4>
-            </div>
-            <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.6;" data-i18n="feat_deploy_server_desc">Headless deployment on Linux servers, VMs, and bare metal. Windows service or systemd unit. Runs in background with zero UI.</p>
-          </div>
-          <div style="background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 20px;">
-            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-              <h4 style="font-size: 14px; font-weight: 600; color: var(--white); margin: 0;" data-i18n="feat_deploy_app_title">App Mode</h4>
-            </div>
-            <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.6;" data-i18n="feat_deploy_app_desc">Desktop application with system tray icon on macOS and Windows. One-click start/stop, visual config, tray notifications. Ideal for workstation use.</p>
-          </div>
-        </div>
-        <div class="bento-tags" style="margin-top: 20px;">
-          <span class="bento-tag">Linux</span>
-          <span class="bento-tag">macOS</span>
-          <span class="bento-tag">Windows</span>
-          <span class="bento-tag" data-i18n="feat_deploy_tag_systemd">systemd</span>
-          <span class="bento-tag">Windows Svc</span>
-          <span class="bento-tag">System Tray</span>
-        </div>
-      </div>
-
-      <!-- Multi-arch (wide card) -->
       <div class="bento-item span-4">
-        <div class="bento-label" data-i18n="feat_multiarch_label">Multi-Architecture</div>
-        <h3 data-i18n="feat_multiarch_title">Every platform</h3>
-        <p data-i18n="feat_multiarch_desc">BIOS x86, UEFI x64, ARM64, RISC-V 64, LoongArch64. iPXE, PXELinux, GRUB2. Secure Boot where supported.</p>
-        <div class="bento-tags" style="margin-top: 20px;">
-          <span class="bento-tag">x86</span>
-          <span class="bento-tag">x64</span>
-          <span class="bento-tag">ARM64</span>
-          <span class="bento-tag">RISC-V</span>
-          <span class="bento-tag">LoongArch</span>
-        </div>
+        <div class="bento-label">01</div>
+        <h3 data-i18n="feature1_title">单机与批量装机</h3>
+        <p data-i18n="feature1_desc">统一预检、逐台配置、危险操作确认、批次进度、失败原因与重试，单机和批量共用同一个装机向导。</p>
       </div>
-
-      <!-- DHCP -->
       <div class="bento-item span-4">
-        <div class="bento-icon dhcp">DH</div>
-        <h3>DHCP</h3>
-        <p data-i18n="feat_dhcp_desc">Server, Proxy, and Off modes. Subnet address pools, MAC reservations, conflict detection.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">:67/UDP</span>
-          <span class="bento-tag">ProxyDHCP</span>
-          <span class="bento-tag" data-i18n="feat_dhcp_tag">Whitelist</span>
-        </div>
+        <div class="bento-label">02</div>
+        <h3 data-i18n="feature2_title">Windows 无人值守</h3>
+        <p data-i18n="feature2_desc">本地 ISO、WinPE / wimboot、SMB 安装介质、DISM、WIM 索引、驱动交付，以及 ESP 与固件启动证据核验。</p>
       </div>
-
-      <!-- TFTP -->
       <div class="bento-item span-4">
-        <div class="bento-icon tftp">TF</div>
-        <h3>TFTP</h3>
-        <p data-i18n="feat_tftp_desc">iPXE, PXELinux, GRUB2 boot files. Architecture-aware file mapping with configurable port.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">:69/UDP</span>
-          <span class="bento-tag">PXE</span>
-          <span class="bento-tag">GRUB2</span>
-        </div>
+        <div class="bento-label">03</div>
+        <h3 data-i18n="feature3_title">Linux 无人值守</h3>
+        <p data-i18n="feature3_desc">基于本地镜像和应答模板覆盖 Preseed、Kickstart、AutoYaST、Autoinstall 等安装路径。</p>
       </div>
-
-      <!-- NFS -->
       <div class="bento-item span-4">
-        <div class="bento-icon nfs">NF</div>
-        <h3>NFS</h3>
-        <p data-i18n="feat_nfs_desc">Built-in NFSv3 server. Multi-mount points, IP/CIDR whitelist, read-only exports.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">NFSv3</span>
-          <span class="bento-tag">:2049</span>
-          <span class="bento-tag">CIDR ACL</span>
-        </div>
+        <div class="bento-label">04</div>
+        <h3 data-i18n="feature4_title">磁盘身份</h3>
+        <p data-i18n="feature4_desc">统一 serial、path、WWN、LUN；支持 RAID 多逻辑盘选盘、重复身份拒绝和写盘前身份确认。</p>
       </div>
-
-      <!-- DNS -->
       <div class="bento-item span-4">
-        <div class="bento-icon dns">DN</div>
-        <h3>DNS</h3>
-        <p data-i18n="feat_dns_desc">Upstream forwarding, subnet-aware resolution, auto A-record creation for PXE clients.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">:53/UDP</span>
-          <span class="bento-tag">A/AAAA</span>
-          <span class="bento-tag">CNAME</span>
-        </div>
+        <div class="bento-label">05</div>
+        <h3 data-i18n="feature5_title">块传输与介质</h3>
+        <p data-i18n="feature5_desc">NBD / iSCSI 只读及 COW 会话、客户端绑定、SMB 安装介质和虚拟介质管理。</p>
       </div>
-
-      <!-- Web UI -->
       <div class="bento-item span-4">
-        <div class="bento-icon ui">UI</div>
-        <h3 data-i18n="feat_ui_title">Web UI</h3>
-        <p data-i18n="feat_ui_desc">React SPA with real-time logs, visual boot menu editor, host management, i18n support.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">:8080</span>
-          <span class="bento-tag">React 19</span>
-          <span class="bento-tag">REST API</span>
-        </div>
-      </div>
-
-      <!-- CLI -->
-      <div class="bento-item span-4">
-        <div class="bento-icon cli">CL</div>
-        <h3>CLI</h3>
-        <p data-i18n="feat_cli_desc">Full command-line control. Windows service mode for unattended deployment.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">Cobra</span>
-          <span class="bento-tag" data-i18n="feat_cli_tag">Windows Svc</span>
-        </div>
+        <div class="bento-label">06</div>
+        <h3 data-i18n="feature6_title">证据、自动化与扩展</h3>
+        <p data-i18n="feature6_desc">任务时间线、启动证据、事件与审计、Web UI、REST API，以及 PxeLab Hub 可导入内容。</p>
       </div>
     </div>
   </div>

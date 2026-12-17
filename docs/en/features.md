@@ -1,129 +1,71 @@
-# Features
+<!-- GENERATED FILE — edit docs/product/content.json and run scripts/render_product_content.py; snapshot: en/features -->
 
-> Complete feature list of PxeLab.
+# Built around the full delivery chain
 
-**Docs**: [Product Overview](/en/product) | [Architecture](/en/guides/architecture)
+From preflight and approval to installation and evidence verification for Windows and Linux delivery.
 
----
+## Core capabilities
 
-## Network Services
+### Single and batch provisioning
 
-| Service | Port | Description |
-|---------|------|-------------|
-| **DHCP** | 67 | Supports server / proxy / off modes, per-interface config |
-| **ProxyDHCP** | 4011 | Overlays onto existing DHCP, no client config changes |
-| **TFTP** | 69 | Configurable port and timeout, serves NBP files |
-| **HTTP** | 8080 | Serves boot scripts, Web UI, SPA, boot files |
-| **DNS** | 53 | Local resolution + upstream forwarding, A/AAAA/CNAME records |
-| **NFS** | 2049 | Built-in NFSv3, multiple mount points, IP-based access control |
+Shared preflight, per-machine configuration, explicit dangerous-action confirmation, batch progress, failure reasons and retry in one install wizard.
 
----
+### Unattended Windows
 
-## Boot Capabilities
+Local ISO, WinPE / wimboot, SMB install media, DISM, WIM index, driver delivery and ESP / firmware boot evidence.
 
-### iPXE Support
+### Unattended Linux
 
-- Custom-compiled iPXE with embedded boot scripts
-- 10 bootable client CPU architectures: x86 BIOS, EFI IA32/x86-64, ARM32/64, RISC-V 32/64, LoongArch32/64
-- Secure Boot support (x86_64 and ARM64)
-- Auto architecture detection via DHCP Option 93
+Preseed, Kickstart, AutoYaST and Autoinstall paths built on local images and answer templates.
 
-### Boot Types
+### Disk identity
 
-| Type | Description |
-|------|-------------|
-| **direct** | Directly load kernel + initrd |
-| **chain** | Chain-load to another iPXE script |
-| **wds** | Windows WDS deployment (WIM files) |
-| **sanboot** | iSCSI SAN boot |
-| **local** | Local disk boot |
+Unified serial, path, WWN and LUN with RAID logical-disk selection, duplicate-identity refusal and pre-write verification.
 
-### PXELinux Compatibility
+### Block transport and media
 
-- pxelinux.cfg format parser + AST
-- Auto-generates iPXE scripts
-- Seamless migration to iPXE
+Read-only and COW NBD / iSCSI sessions, client binding, SMB install media and virtual media management.
 
----
+### Evidence, automation and extensibility
 
-## Management Features
+Task timeline, boot evidence, events and audit, Web UI, REST API and importable PxeLab Hub content.
 
-### Web UI
+## The single-node platform behind the delivery chain.
 
-- React 19 SPA, light/dark/system themes with adjustable accent color and corner radius
-- Bilingual (Chinese/English)
-- Real-time data refresh (SSE event stream)
-- Responsive design, mobile-friendly
+Protocols and architectures are the foundation; verifiable system delivery is the product focus.
 
-### REST API
+### DHCP / TFTP / HTTP / DNS / NFS
 
-- v1 with full CRUD operations
-- JSON request/response format
-- Cookie-based session authentication
-- `/api/v1/metrics` metrics snapshot endpoint (JSON)
+DHCP server / proxy / off, TFTP, HTTP, DNS and NFS with BIOS / UEFI and client architecture mapping.
 
-### Host Management
+PXE · HTTP Boot · DNS · NFS
 
-- Host CRUD
-- Profile binding (boot menu), MAC address management
-- Online status tracking, WOL wake, BMC/IPMI power control
+### Virtual media and out-of-band control
 
-### Boot Menu (Profile Management)
+BMC / IPMI power operations, virtual media mounting and association with hosts and install tasks.
 
-- Boot configuration (Profile) with script versioning
-- Diff comparison, rollback
-- Supports menu / direct / chain / wds / sanboot / netboot / local / custom boot types
+BMC · IPMI · Virtual Media · WOL
 
-### Scripts & Template Marketplace
+### One place for sessions and impact preview
 
-- **Init Scripts / Script Management**: custom boot script assets
-- **PxeLab Hub**: community-shared baseline scripts, boot templates, and configs with one-click import
+Inspect block sessions and virtual media together; preview affected tasks and sessions before stopping or restarting a service.
 
-### OS Install Catalog
+NBD · iSCSI · COW · Impact Preview
 
-- 64+ mainstream distros and tools organized into 10 preset groups: Linux / Live / Tools / BSD / Unix / DOS / Windows, etc.
-- Groups sorted by configured order
-- Custom groups and entries
-- Answer file template integration
+### Web UI, REST API and Hub
 
-### Answer File Templates
+Complete REST API, audit and events, plus importable network boot content and templates from PxeLab Hub.
 
-- Preset + custom templates
-- Preview and validation
-- Variable substitution
+REST API · Audit · Events · Hub
 
----
+## Evidence, not slogans
 
-## Hardware Management
+These conclusions come from real hardware and software acceptance matrices; full evidence lives in the repository acceptance docs.
 
-| Feature | Description |
-|---------|-------------|
-| **WOL** | Wake-on-LAN with scheduled tasks |
-| **BMC/IPMI** | Out-of-band power control (on/off/reboot/status) |
-| **CSV Import** | Batch BMC info import |
-| **OS Images** | ISO upload, mount, distro detection, mount tracking |
+- **H3 / H7 Full Windows delivery on Dell R430**: Identified the target PERC logical disk from the real disk table, completed Windows installation and recorded the target ESP disk 1 / offset 1048576 with an active firmware boot verdict.
+- **H1 / H2 Shared-serial RAID selection on HPE**: Two RAID logical disks reported the same serial; LUN 5:0 selected the target disk while a wrong LUN, duplicate serial, changed identity and empty identity failed closed before disk writes.
+- **H5 / H6 Verifiable block transport and service impact**: Real NBD / iSCSI initiators validated read-only, COW, reconnect and wrong-client rejection; during an active install, stopping a service produced a matching impact preview and real task result.
 
----
-
-## Operations Tools
-
-| Tool | Description |
-|------|-------------|
-| **Event Log** | Real-time event stream (DHCP / boot / wake / out-of-band), SSE push |
-| **Audit Log** | Track all configuration changes |
-| **Live Log** | Multi-panel SSE log stream, filter by service |
-| **Access Control** | MAC whitelist/blacklist |
-| **Network Diagnostics** | Ping / Traceroute (streaming output) |
-| **Metrics Snapshot** | Full performance and status metrics (JSON) |
-| **Log Rotation** | Auto-rotation by size/days/backups |
-| **System Tray** | Background mode with tray icon |
-
----
-
-## Deployment Modes
-
-| Mode | Description |
-|------|-------------|
-| **Server** | Standalone server mode, for production |
-| **App** | Application mode, for dev and testing |
-| **systemd** | Linux service mode, auto-start on boot |
+- [Platform / block transport](../guides/block-transport.md)
+- [Sessions](../guides/sessions.md)
+- [Hardware acceptance evidence](https://github.com/PxeLab/pxelab/blob/main/docs/acceptance/2026-12-16-hardware-acceptance-matrix.md)

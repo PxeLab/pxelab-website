@@ -1,0 +1,28 @@
+<!-- ═══ PROOF ═══ -->
+<section class="section fade-in" id="proof">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label"><span class="fig-no">FIG.01</span><span class="fig-dash"></span><span data-i18n="proof_label">真实验证证据</span></div>
+      <h2 data-i18n="proof_title">不靠口号，靠可追溯证据</h2>
+      <p data-i18n="proof_desc">以下结论来自真实硬件与软件验收矩阵，完整证据保存在仓库验收文档中。</p>
+    </div>
+
+    <div class="bento">
+      <div class="bento-item span-4">
+        <div class="bento-label"><span data-i18n="proof1_metric">H3 / H7</span></div>
+        <h3 data-i18n="proof1_title">Dell R430 完整 Windows 交付</h3>
+        <p data-i18n="proof1_desc">从真实磁盘表识别目标 PERC 逻辑盘，完成 Windows 安装，并记录目标 ESP disk 1 / offset 1048576 与 active 固件启动结论。</p>
+      </div>
+      <div class="bento-item span-4">
+        <div class="bento-label"><span data-i18n="proof2_metric">H1 / H2</span></div>
+        <h3 data-i18n="proof2_title">HPE 共享序列号多逻辑盘选盘</h3>
+        <p data-i18n="proof2_desc">两块 RAID 逻辑盘报告相同 serial；LUN 5:0 选中目标盘，错误 LUN、重复 serial、变更身份与空身份在写盘前 fail-closed。</p>
+      </div>
+      <div class="bento-item span-4">
+        <div class="bento-label"><span data-i18n="proof3_metric">H5 / H6</span></div>
+        <h3 data-i18n="proof3_title">块传输与服务影响可验证</h3>
+        <p data-i18n="proof3_desc">真实 NBD / iSCSI initiator 的只读、COW、断连重连与错误客户端拒绝；活跃安装期间停止服务会实际影响任务的预览与结果可核对。</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -7,17 +7,17 @@ interface Props {
 }
 
 const {
-  title = 'PxeLab — PXE in Minutes, All-in-One Binary',
-  description = 'PXE in minutes, all-in-one binary. DHCP, TFTP, HTTP, DNS, NFS — one download, managed from a modern web UI.',
+  title = 'PxeLab — 从裸机上电，到系统可信交付',
+  description = '开源、单节点、可离线运行的裸机系统交付平台：网络引导、Windows / Linux 无人值守安装、批量审批、磁盘身份校验和启动证据核验，一个二进制完成。',
 } = Astro.props;
 
-const siteUrl = 'https://pxelab.com/';
+const siteUrl = 'https://www.pxelab.com/';
 const ogImage = new URL('/og.png', Astro.site ?? siteUrl).href;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteUrl).href;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,6 +26,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteUrl).href;
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PxeLab" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={siteUrl} />

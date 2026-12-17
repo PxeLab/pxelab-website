@@ -130,6 +130,8 @@ Session is maintained via Cookie.
 | PUT | `/settings/netboot` | Update netboot settings |
 | GET | `/settings/logging` | Logging settings |
 | PUT | `/settings/logging` | Update logging settings |
+| GET | `/settings/block` | Block transport settings |
+| PUT | `/settings/block` | Update block transport settings |
 | GET | `/netboot/cache-stats` | Netboot cache statistics |
 
 ### Services
@@ -151,6 +153,28 @@ Session is maintained via Cookie.
 | GET | `/services/archmap/defaults` | Default architecture mapping |
 | GET | `/services/ipxe-script` | iPXE script |
 | PUT | `/services/ipxe-script` | Update iPXE script |
+
+### Batches
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/batches` | Create provisioning batch (plan only, no execution) |
+| GET | `/batches` | Batch list |
+| GET | `/batches/{id}` | Batch detail and per-machine state |
+| POST | `/batches/{id}/confirm` | Explicitly confirm plan |
+| POST | `/batches/{id}/pause` | Pause batch |
+| POST | `/batches/{id}/resume` | Resume batch |
+| POST | `/batches/{id}/machines/{mac}/confirm` | Confirm one machine plan |
+| POST | `/batches/{id}/machines/{mac}/retry` | Retry one machine |
+| GET | `/batches/{id}/report` | Batch report |
+
+### Block Transport & Sessions
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/block/sessions` | Create read-only or COW block session |
+| GET | `/block/sessions` | List live block sessions |
+| DELETE | `/block/sessions/{id}` | Close block session |
 
 ### Service Lifecycle
 
@@ -246,6 +270,20 @@ Session is maintained via Cookie.
 | GET/POST | `/dhcp/reservations` | List / Create |
 | GET/PUT/DELETE | `/dhcp/reservations/{id}` | Single operation |
 
+### Virtual Media
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/bmc/{id}/virtual-media` | Create virtual-media session for a BMC |
+| GET | `/bmc/{id}/virtual-media` | List virtual-media sessions by BMC |
+| GET | `/virtual-media` | Global virtual-media sessions (filters: `bmc_config_id`, `host_id`, `state`, `mode`) |
+| GET | `/virtual-media/{session_id}` | Get virtual-media session |
+| POST | `/virtual-media/{session_id}/mount` | Mount virtual media |
+| POST | `/virtual-media/{session_id}/boot` | Boot from virtual media |
+| POST | `/virtual-media/{session_id}/eject` | Eject virtual media |
+| PUT | `/virtual-media/{session_id}/answer` | Set virtual-media answer file |
+| DELETE | `/virtual-media/{session_id}` | Remove virtual media |
+
 ### Network Diagnostics
 
 | Method | Endpoint | Description |
@@ -321,7 +359,7 @@ Session is maintained via Cookie.
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/store/catalog` | Community template/script catalog |
+| GET | `/store/catalog` | Importable PxeLab Hub content catalog |
 | GET | `/store/items/{type}/{id}` | Catalog item details |
 | POST | `/store/import` | Import catalog item |
 | POST | `/store/import-local` | Import local item |

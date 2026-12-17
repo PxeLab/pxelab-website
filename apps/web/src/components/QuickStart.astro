@@ -1,37 +1,40 @@
+---
+import { productRelease } from '../data/product-copy.js';
+const rel = productRelease;
+---
 
 <!-- ═══ QUICK START ═══ -->
 <section class="section fade-in" id="quickstart">
   <div class="container">
     <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.07</span><span class="fig-dash"></span><span data-i18n="qs_label">Get Started</span></div>
-      <h2 data-i18n="qs_title">Up and running in three steps.</h2>
-      <p data-i18n="qs_desc">Single binary. Zero dependencies. Download, run, open browser.</p>
+      <div class="section-label"><span class="fig-no">FIG.11</span><span class="fig-dash"></span><span data-i18n="qs_label">快速开始</span></div>
+      <h2 data-i18n="qs_title">从下载到第一次可信交付。</h2>
+      <p data-i18n="qs_desc">下载、校验、启动服务，然后完成第一次安装。</p>
     </div>
 
     <div class="qs-grid">
       <div class="qs-step">
         <div class="qs-num">01</div>
-        <h4 data-i18n="qs_step1_title">Download</h4>
-        <p data-i18n="qs_step1_desc">Grab the binary for your platform from GitHub Releases.</p>
-        <code>curl -L -o pxelab.tar.gz \
-  github.com/PxeLab/pxelab/\
-  releases/latest/download/\
-  pxelab_linux_amd64.tar.gz
-
-tar xzf pxelab.tar.gz</code>
+        <h4 data-i18n="qs_step1_title">下载并校验</h4>
+        <p data-i18n="qs_step1_desc">从 Releases 下载对应平台归档与 checksums 文件，并校验 SHA-256。</p>
+        <code>curl -LO "{rel.release_download_base}/pxelab_{rel.version}_linux_amd64.tar.gz"
+curl -LO "{rel.release_download_base}/pxelab_{rel.version}_checksums.txt"
+sha256sum -c "pxelab_{rel.version}_checksums.txt" --ignore-missing
+tar xzf "pxelab_{rel.version}_linux_amd64.tar.gz"</code>
       </div>
       <div class="qs-step">
         <div class="qs-num">02</div>
-        <h4 data-i18n="qs_step2_title">Run</h4>
-        <p data-i18n="qs_step2_desc">Make executable and start. Config is auto-generated on first run.</p>
-        <code>chmod +x pxelab
-./pxelab</code>
+        <h4 data-i18n="qs_step2_title">启动服务</h4>
+        <p data-i18n="qs_step2_desc">Linux 使用 sudo 启动，Windows 以管理员身份运行；默认打开 http://localhost:8080。</p>
+        <code>sudo ./pxelab
+# Windows:
+pxelab.exe --mode server</code>
       </div>
       <div class="qs-step">
         <div class="qs-num">03</div>
-        <h4 data-i18n="qs_step3_title">Manage</h4>
-        <p data-i18n="qs_step3_desc">Open the web UI and configure everything visually.</p>
-        <code>open http://localhost:8080</code>
+        <h4 data-i18n="qs_step3_title">完成第一次安装</h4>
+        <p data-i18n="qs_step3_desc">准备网络、镜像和主机，打开快速装机，核对预检结果并显式确认。</p>
+        <code>http://localhost:8080</code>
       </div>
     </div>
   </div>
