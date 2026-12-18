@@ -67,4 +67,4 @@ No rip-and-replace: import as candidates, preview and confirm before enabling; e
 - [Support matrix](https://github.com/PxeLab/pxelab/blob/main/docs/support-matrix.md)
 - [Release notes](../release-notes.md)
 
-<!-- release: v0.2.3 @ PxeLab/pxelab -->
+<!-- release: v0.2.1 @ PxeLab/pxelab -->

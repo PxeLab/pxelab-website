@@ -179,6 +179,21 @@ function modifyProductCopyRepo(root, repo) {
   writeFileSync(p, next, 'utf8')
 }
 
+// Pin the copied site's version.json for scenarios whose baseline is an older
+// release; the real repository metadata may point at any published version.
+function writeVersionBaseline(root, version, repo = 'PxeLab/pxelab') {
+  const tag = `v${version}`
+  const meta = {
+    latest_version: version,
+    release_date: DATES[version],
+    release_notes_url: `https://github.com/${repo}/releases/tag/${tag}`,
+    download_url: `https://github.com/${repo}/releases/tag/${tag}`,
+    checksums_url: `https://github.com/${repo}/releases/download/${tag}/pxelab_${version}_checksums.txt`,
+    min_upgrade_version: '',
+  }
+  writeFileSync(path.join(root, 'apps/web/public/version.json'), JSON.stringify(meta, null, 2) + '\n', 'utf8')
+}
+
 let failed = false
 try {
   console.log('Fixture A: 0.2.3 -> 0.2.4 sync, checks, PR-ready diff, repeat sync, built homepage links')
@@ -258,6 +273,7 @@ try {
   checksumOmissions = new Map()
   const rootC = prepareRoot('c')
   try {
+    writeVersionBaseline(rootC, '0.2.3')
     const res = await run(['sync-release-metadata.mjs', '--verify-remote'], { root: rootC, expectFail: true })
     if (!/GitHub API 404/.test(res.output)) throw new Error(`expected clear 404 failure, got:\n${res.output}`)
     console.log('PASS Fixture C (remote check correctly failed on missing v0.2.3)')
@@ -270,6 +286,7 @@ try {
   checksumOmissions = new Map([['PxeLab/pxelab@0.2.3', ['pxelab_0.2.3_windows_amd64.zip']]])
   const rootD = prepareRoot('d')
   try {
+    writeVersionBaseline(rootD, '0.2.3')
     const res = await run(['sync-release-metadata.mjs', '--verify-remote'], { root: rootD, expectFail: true })
     if (!/checksums file missing sha256 for pxelab_0\.2\.3_windows_amd64\.zip/.test(res.output)) {
       throw new Error(`expected checksum-missing failure, got:\n${res.output}`)
@@ -284,6 +301,7 @@ try {
   checksumOmissions = new Map()
   const rootE = prepareRoot('e')
   try {
+    writeVersionBaseline(rootE, '0.2.3')
     const sync = await run(['sync-release-metadata.mjs'], { root: rootE })
     if (!sync.output.includes('not published') || !sync.output.includes('updated version.json: v0.2.1')) {
       throw new Error(`expected correction to v0.2.1, got:\n${sync.output}`)

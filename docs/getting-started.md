@@ -20,12 +20,10 @@
 
 ## 下载与安装
 
-以下以 Linux amd64、`v0.2.3` 为例。其他平台请从 [Releases](https://github.com/PxeLab/pxelab/releases) 下载对应资产。
-
-> **前置条件**：本页链接统一指向 `PxeLab/pxelab` 的 `v0.2.3`。若该仓库最新 Release 尚未同步到 `v0.2.3`，对应资产可能暂时无法下载；请以 [Releases](https://github.com/PxeLab/pxelab/releases) 页面实际显示的版本与资产为准。
+以下以 Linux amd64、`v0.2.1` 为例。其他平台请从 [Releases](https://github.com/PxeLab/pxelab/releases) 下载对应资产。
 
 ```bash
-VERSION=0.2.3
+VERSION=0.2.1
 curl -LO "https://github.com/PxeLab/pxelab/releases/download/v${VERSION}/pxelab_${VERSION}_linux_amd64.tar.gz"
 curl -LO "https://github.com/PxeLab/pxelab/releases/download/v${VERSION}/pxelab_${VERSION}_checksums.txt"
 sha256sum -c "pxelab_${VERSION}_checksums.txt" --ignore-missing

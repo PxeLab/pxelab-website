@@ -1,31 +1,31 @@
 // GENERATED FILE — edit docs/product/content.json and run scripts/render_product_content.py
-// Do not hand-edit; source revision: 2026-12-18.1
+// Do not hand-edit; source revision: 2026-12-18.2
 export const productCopy = {
   "generated": true,
-  "contentRevision": "2026-12-18.1",
+  "contentRevision": "2026-12-18.2",
   "config": {
     "website_url": "https://www.pxelab.com",
     "docs_url": "https://www.pxelab.com/docs",
     "hub_url": "https://hub.pxelab.com",
     "source_repository": "PxeLab/pxelab",
     "release_repository": "PxeLab/pxelab",
-    "release_version": "0.2.3"
+    "release_version": "0.2.1"
   },
   "release": {
-    "version": "0.2.3",
-    "tag": "v0.2.3",
+    "version": "0.2.1",
+    "tag": "v0.2.1",
     "repository": "PxeLab/pxelab",
-    "release_url": "https://github.com/PxeLab/pxelab/releases/tag/v0.2.3",
+    "release_url": "https://github.com/PxeLab/pxelab/releases/tag/v0.2.1",
     "download_url": "https://github.com/PxeLab/pxelab/releases",
-    "release_download_base": "https://github.com/PxeLab/pxelab/releases/download/v0.2.3",
-    "checksums_url": "https://github.com/PxeLab/pxelab/releases/download/v0.2.3/pxelab_0.2.3_checksums.txt",
-    "published_at": "2026-12-17T09:51:58Z",
+    "release_download_base": "https://github.com/PxeLab/pxelab/releases/download/v0.2.1",
+    "checksums_url": "https://github.com/PxeLab/pxelab/releases/download/v0.2.1/pxelab_0.2.1_checksums.txt",
+    "published_at": "2026-11-04T07:46:13Z",
     "assets": {
-      "linux_amd64": "pxelab_0.2.3_linux_amd64.tar.gz",
-      "windows_amd64": "pxelab_0.2.3_windows_amd64.zip",
-      "darwin_amd64": "pxelab_0.2.3_darwin_amd64.tar.gz",
-      "darwin_arm64": "pxelab_0.2.3_darwin_arm64.tar.gz",
-      "checksums": "pxelab_0.2.3_checksums.txt"
+      "linux_amd64": "pxelab_0.2.1_linux_amd64.tar.gz",
+      "windows_amd64": "pxelab_0.2.1_windows_amd64.zip",
+      "darwin_amd64": "pxelab_0.2.1_darwin_amd64.tar.gz",
+      "darwin_arm64": "pxelab_0.2.1_darwin_arm64.tar.gz",
+      "checksums": "pxelab_0.2.1_checksums.txt"
     }
   },
   "translations": {

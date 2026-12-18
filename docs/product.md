@@ -67,4 +67,4 @@ Web UI、REST API、CLI 和 MCP 共享同一套接口与模型；CI 脚本、自
 - [支持矩阵](https://github.com/PxeLab/pxelab/blob/main/docs/support-matrix.md)
 - [Release notes](release-notes.md)
 
-<!-- release: v0.2.3 @ PxeLab/pxelab -->
+<!-- release: v0.2.1 @ PxeLab/pxelab -->

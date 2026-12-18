@@ -20,12 +20,10 @@ Prepare local images, answer templates and required offline material before a di
 
 ## Download and install
 
-The example below uses Linux amd64 and `v0.2.3`. Download the matching asset for other platforms from [Releases](https://github.com/PxeLab/pxelab/releases).
-
-> **Precondition**: Links on this page target `v0.2.3` in `PxeLab/pxelab`. If that repository's latest Release has not been synced to `v0.2.3` yet, the download assets may be temporarily unavailable; use the version and assets shown on the [Releases](https://github.com/PxeLab/pxelab/releases) page as the source of truth.
+The example below uses Linux amd64 and `v0.2.1`. Download the matching asset for other platforms from [Releases](https://github.com/PxeLab/pxelab/releases).
 
 ```bash
-VERSION=0.2.3
+VERSION=0.2.1
 curl -LO "https://github.com/PxeLab/pxelab/releases/download/v${VERSION}/pxelab_${VERSION}_linux_amd64.tar.gz"
 curl -LO "https://github.com/PxeLab/pxelab/releases/download/v${VERSION}/pxelab_${VERSION}_checksums.txt"
 sha256sum -c "pxelab_${VERSION}_checksums.txt" --ignore-missing
