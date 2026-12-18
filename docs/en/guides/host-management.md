@@ -1,53 +1,52 @@
-# Host Management
+# Hosts and Disk Identity
 
-> Register the devices on your network (identified by MAC), give each machine its own boot behavior, and track online status.
+> Register hosts and describe the target disk with serial, path, WWN and LUN; stop before writing when identity is unresolved.
 
-**Docs**: [Boot Menu Config](boot-config.md) | [Access Control](access-control.md) | [Wake-on-LAN](wol.md) | [BMC / IPMI](bmc.md)
+**Related docs**: [Install Tasks](install-tasks.md) | [Boot Profiles](boot-config.md) | [Block Transport](block-transport.md) | [REST API](../reference/api-reference.md)
 
 ---
 
-## When to Use
+## Host record
 
-- A machine should **always install a specific system** → register the host + bind a Profile
-- Bulk onboarding in a server room → create via the [Automation API](../development/automation.md)
-- Want **remote wake / out-of-band power control** → register hosts first
-- Want to see **which machines booted recently** → online status and boot counts
+Entry: **Provisioning / Hosts** (`/hosts`).
 
-Entry: **Management → Host Management** (`/hosts`), detail pages at `/hosts/:id`.
+| Field | Description |
+|---|---|
+| Name | Required; identifies the machine in batches and tasks |
+| MAC address | Required; lowercase colon-separated format |
+| IP | Optional; from DHCP lease, BMC or manual entry |
+| Profile | Optional boot profile binding |
+| Disk identity | `disk_serial`, `disk_path`, `disk_wwn`, `disk_lun` |
 
-## Task 1: Create a host
-
-Click **New Host**:
+## Disk identity fields
 
 | Field | Meaning |
-|-------|---------|
-| Name | Required, e.g. `server-01` |
-| MAC address | Required, lowercase hex, colon or dash separated (e.g. `aa:bb:cc:dd:ee:01`) |
-| IP | Optional (fill if known) |
-| Associated config (Profile) | Binds the boot menu that decides how this machine boots |
+|---|---|
+| `disk_serial` | Serial reported by the disk / RAID logical disk |
+| `disk_path` | Install target path or disk number (e.g. `/dev/sda` or Windows disk number) |
+| `disk_wwn` | NAA / WWN identifier when the controller exposes one |
+| `disk_lun` | SCSI `target:lun` (e.g. `0:0`, `5:0`); key discriminator for shared-serial logical disks |
 
-> MAC and name are both unique — duplicates are rejected.
+QuickInstall, Hosts, the batch wizard, BatchDetail, InstallTaskDetail and preflight share this field set and presentation.
 
-There is no built-in CSV import for bulk host registration; create hosts in a loop via the REST API (see [Automation & CI Integration](../development/automation.md)).
+### Fail closed
 
-## Task 2: Bind boot behavior
+- A recorded `disk_serial` that no disk reports fails before partitioning; it never falls back to a bare disk number.
+- A numeric disk number alone must be confirmed as an unambiguous fixed install target; multiple or ambiguous disks are refused.
+- Changing serial does not carry over old WWN/LUN values; update them explicitly when needed.
+- In real HPE dual-logical-disk testing with shared serial, LUN `5:0` selected the target while a wrong LUN, duplicate serial, changed identity and empty identity all failed closed.
 
-- **From the detail page**: open the host → associate a Profile → save. The machine then boots straight into that Profile
-- For batch scenarios, use the API (see [Automation & CI Integration](../development/automation.md))
+## Boot binding and remote control
 
-## Task 3: Remote control
+- Binding a Profile controls the host's next network boot behavior.
+- WOL supports one-off and scheduled wake; BMC/IPMI supports power actions, virtual media mounting and batch operations.
 
-From the host detail page you can:
+## API summary
 
-- **WOL wake**: send a magic packet to the MAC, waking a powered-off machine (scheduling supported)
-- **BMC/IPMI power control**: once out-of-band info (BMC address/credentials) is registered, power on/off/restart and query status remotely, with batch operations
-
-Details: [Wake-on-LAN](wol.md) and [BMC / IPMI](bmc.md).
-
-## Online Status
-
-Hosts with boot records show "online" on the detail page. The dashboard's "online hosts" stat counts machines with boot activity in the last 10 minutes. The list also shows boot counts and last-seen time — handy for confirming installs/boots succeeded.
-
-## API
-
-Host CRUD, wake, and BMC operations all have REST endpoints; see [REST API Reference](../reference/api-reference.md).
+| Method | Endpoint | Description |
+|---|---|---|
+| GET/POST | `/api/v1/hosts` | List / create hosts |
+| GET/PUT/DELETE | `/api/v1/hosts/{id}` | Host detail / update / delete |
+| POST | `/api/v1/hosts/{id}/wake` | WOL wake |
+| POST | `/api/v1/hosts/{id}/power` | BMC power control |
+| POST | `/api/v1/bmc/{id}/virtual-media` | Create virtual media session |

@@ -1,57 +1,38 @@
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const items = [1, 2, 3, 4];
+const icons = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M15 7.5h3M15 16.5h3"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>',
+];
+---
 
-<!-- ═══ PLATFORM FEATURES ═══ -->
-<section class="section fade-in" id="platform">
+<section class="section" id="platform">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.03</span><span class="fig-dash"></span><span data-i18n="plat_label">Platform</span></div>
-      <h2 data-i18n="plat_title">More than network services.</h2>
-      <p data-i18n="plat_desc">From bare-metal power control to automated OS deployment, PxeLab covers the full PXE workflow.</p>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">07</span>
+        <span data-i18n="plat_label">{tr.plat_label}</span>
+      </div>
+      <h2 data-i18n="plat_title">{tr.plat_title}</h2>
+      <p data-i18n="plat_desc">{tr.plat_desc}</p>
     </div>
 
-    <div class="bento">
-      <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat_host_label">Host & Power</div>
-        <h3 data-i18n="plat_host_title">Manage hosts and power</h3>
-        <p data-i18n="plat_host_desc">Host inventory with MAC/IP grouping, Wake-on-LAN with scheduled tasks, and BMC/IPMI out-of-band power control with CSV bulk import.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">WOL</span>
-          <span class="bento-tag">IPMI</span>
-          <span class="bento-tag">CSV Import</span>
-        </div>
-      </div>
-
-      <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat_os_label">OS Deployment</div>
-        <h3 data-i18n="plat_os_title">Automated installation</h3>
-        <p data-i18n="plat_os_desc">Upload and mount ISOs, manage OS image library, use answer file templates, and track install tasks from start to finish.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">ISO Upload</span>
-          <span class="bento-tag">Answer Files</span>
-          <span class="bento-tag">Tasks</span>
-        </div>
-      </div>
-
-      <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat_profile_label">Profiles</div>
-        <h3 data-i18n="plat_profile_title">Version-controlled boot configs</h3>
-        <p data-i18n="plat_profile_desc">Define boot profiles for direct kernel, chain, WDS, sanboot, or local disk. Review diffs, roll back, and bind profiles to hosts or groups.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">Diff</span>
-          <span class="bento-tag">Rollback</span>
-          <span class="bento-tag">Bindings</span>
-        </div>
-      </div>
-
-      <div class="bento-item span-6">
-        <div class="bento-label" data-i18n="plat_ops_label">Operations</div>
-        <h3 data-i18n="plat_ops_title">Observable and secure</h3>
-        <p data-i18n="plat_ops_desc">Real-time SSE log streams, audit logs for every config change, MAC whitelist/blacklist access control, and Prometheus metrics endpoint.</p>
-        <div class="bento-tags">
-          <span class="bento-tag">SSE Logs</span>
-          <span class="bento-tag">Audit</span>
-          <span class="bento-tag">Prometheus</span>
-        </div>
-      </div>
+    <div class="platform-grid">
+      {items.map(i => (
+        <article class="platform-cell">
+          <div class="platform-top">
+            <span class="platform-icon" aria-hidden="true" set:html={icons[i - 1]}></span>
+            <div class="cell-label" data-i18n={`plat${i}_label`}>{tr[`plat${i}_label`]}</div>
+          </div>
+          <h3 data-i18n={`plat${i}_title`}>{tr[`plat${i}_title`]}</h3>
+          <p data-i18n={`plat${i}_desc`}>{tr[`plat${i}_desc`]}</p>
+          <div class="cell-tags mono" data-i18n={`plat${i}_tags`}>{tr[`plat${i}_tags`]}</div>
+        </article>
+      ))}
     </div>
   </div>
 </section>

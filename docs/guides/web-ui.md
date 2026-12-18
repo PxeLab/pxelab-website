@@ -2,7 +2,7 @@
 
 > PxeLab Web 界面全览：侧边栏结构、每个页面做什么、顶栏功能。详细操作见各功能指南。
 
-**相关文档**: [仪表盘](dashboard.md) | [服务配置](services.md) | [设置](settings.md)
+**相关文档**: [仪表板](dashboard.md) | [安装任务](install-tasks.md) | [服务配置](services.md) | [块传输](block-transport.md) | [会话中心](sessions.md)
 
 ---
 
@@ -10,36 +10,47 @@
 
 ```
 概览
-├─ 仪表板（/）
+└─ 仪表板（/）
 
-基础配置
+Provisioning
+├─ 快速装机（/quick-install）
+├─ 主机管理（/hosts → /hosts/:id）
+├─ 安装任务（/install-tasks）
+├─ 批次（/batches → /batches/:id）
+├─ 应答模板（/answer-templates）
+├─ 引导配置（/profiles）
+└─ Recipe Lab（/recipe-lab）
+
+资源
+├─ 系统镜像（/os-images）
+├─ 文件管理（/files）
+├─ Hub（/store）
+├─ 网络启动目录（/netboot-catalog）
+└─ 基线（/baselines）
+
+Infrastructure
 ├─ 服务配置 ▸（二级子导航）
 │   ├─ DHCP（/services/dhcp）
 │   ├─ DNS（/services/dns）
 │   ├─ NFS（/services/nfs）
+│   ├─ SMB（/services/smb）
 │   ├─ TFTP（/services/tftp）
-│   ├─ 引导选项（/boot-settings）
-│   └─ OS 安装目录（/netboot-catalog）
-├─ 文件管理（/files）
-├─ 引导菜单（/profiles）
-├─ 应答模板（/answer-templates）
-└─ 系统镜像（/os-images）
-
-管理
-├─ 主机管理（/hosts → /hosts/:id）
-├─ 访问控制（/access-control）
-├─ 初始化脚本（/baselines）
-├─ 脚本管理（/scripts）
-├─ 安装任务（/install-tasks）
+│   ├─ 初始化脚本钩子（/services/baseline-hooks）
+│   └─ Webhooks（/services/webhooks）
+├─ 块传输（/services/block）
+├─ 会话中心（/sessions）
 ├─ 带外管理（/bmc）
-├─ 唤醒管理（/wol）
+├─ 网络唤醒（/wol）
 ├─ 网络诊断（/network）
-└─ Hub（模板市场）
+├─ 访问控制（/access-control）
+├─ 引导选项（/boot-settings）
+└─ 迁移（/migrate）
 
 监控
 ├─ 事件日志（/events）
 ├─ 审计日志（/audit-logs）
-└─ 实时日志（/logs）
+├─ 实时日志（/logs）
+└─ 诊断（/diagnostics）
 
 底部
 └─ 设置（设置弹窗）
@@ -53,70 +64,74 @@
 
 | 页面 | 入口 | 做什么 | 详细 |
 |------|------|--------|------|
-| **仪表板** | 概览 → 仪表板 | 全局状态：统计卡片、服务状态、流量图表、最近事件、在线主机 | [仪表盘](dashboard.md) |
+| **仪表板** | 概览 → 仪表板 | 全局状态：工作队列、统计卡片、服务概览、流量图表、最近事件、在线主机 | [仪表板](dashboard.md) |
 
-### 基础配置
-
-| 页面 | 入口 | 做什么 | 详细 |
-|------|------|--------|------|
-| **服务配置** | 基础配置 → 服务配置 | 六个子页统一管理网络服务：DHCP（接口/子网/租约/预留）、DNS、NFS、TFTP、引导选项、OS 安装目录 | [服务配置](services.md) |
-
-![服务配置 DHCP 子页](/screenshots/services-dhcp.png)
-
-![引导选项子页（架构映射）](/screenshots/boot-settings.png)
-| **文件管理** | 基础配置 → 文件管理 | 引导文件的上传、删除与浏览 | [文件管理](files.md) |
-
-![文件管理页面](/screenshots/files.png)
-| **引导菜单** | 基础配置 → 引导菜单 | Profile（引导配置）管理、脚本版本控制、按主机绑定引导 | [引导菜单配置](boot-config.md) |
-
-![引导菜单页面](/screenshots/profiles.png)
-| **应答模板** | 基础配置 → 应答模板 | 自动化安装应答文件：预设/自定义模板、版本管理与验证 | [应答文件模板](answer-templates.md) |
-| **系统镜像** | 基础配置 → 系统镜像 | ISO 上传、导入、挂载、解压与文件浏览 | [OS 镜像管理](os-images.md) |
-
-![OS 安装目录页面](/screenshots/netboot-catalog.png)
-
-### 管理
+### Provisioning
 
 | 页面 | 入口 | 做什么 | 详细 |
 |------|------|--------|------|
-| **主机管理** | 管理 → 主机管理 | 主机 CRUD、MAC 登记、绑定引导菜单、在线状态 | [主机管理](host-management.md) |
+| **快速装机** | 顶栏 Quick Install 或 Provisioning → 快速装机 | 单机与批量安装统一入口：选择镜像与主机、预检、逐台配置、显式确认、批次进度与验收 | [安装任务](install-tasks.md) |
+| **主机管理** | Provisioning → 主机管理 | 主机 CRUD、MAC 登记、磁盘身份（serial / path / WWN / LUN）、绑定引导配置、在线状态 | [主机与磁盘身份](host-management.md) |
+| **安装任务** | Provisioning → 安装任务 | 安装任务列表、逐机配置、预检与确认、任务详情、阶段历史、ESP / 固件启动证据与 Retry | [安装任务](install-tasks.md) |
+| **批次** | Provisioning → 批次 | 批次列表与详情：逐台状态、skipped 记录、确认、暂停 / 恢复、失败重试与批次报告 | [安装任务](install-tasks.md) |
+| **应答模板** | Provisioning → 应答模板 | 预设 / 自定义应答文件模板、版本管理与校验 | [应答文件模板](answer-templates.md) |
+| **引导配置** | Provisioning → 引导配置 | Profile 管理、脚本版本控制、按主机绑定引导行为 | [引导菜单配置](boot-config.md) |
+| **Recipe Lab** | Provisioning → Recipe Lab | 安装配方与内容包实验能力（与内容知识库、诊断配合） | - |
 
-![主机管理页面](/screenshots/hosts.png)
-| **访问控制** | 管理 → 访问控制 | MAC 黑白名单，控制哪些设备可接入 | [访问控制](access-control.md) |
-| **初始化脚本** | 管理 → 初始化脚本 | 引导基线脚本管理（自定义脚本资产） | - |
-| **脚本管理** | 管理 → 脚本管理 | 脚本文件的导入与维护 | - |
-| **安装任务** | 管理 → 安装任务 | 网络安装任务跟踪：创建、进度、结果 | [安装任务](install-tasks.md) |
+### 资源
 
-![安装任务页面](/screenshots/install-tasks.png)
-| **带外管理** | 管理 → 带外管理 | BMC/IPMI 电源控制、批量操作 | [BMC 带外管理](bmc.md) |
-| **唤醒管理** | 管理 → 唤醒管理 | WOL 网络唤醒、定时调度 | [WOL 网络唤醒](wol.md) |
-| **网络诊断** | 管理 → 网络诊断 | Ping / Traceroute，流式输出 | [网络诊断](network-diagnostics.md) |
-| **Hub** | 管理 → Hub | PxeLab Hub 模板市场：社区共享的引导脚本与配置方案，一键导入 | - |
+| 页面 | 入口 | 做什么 | 详细 |
+|------|------|--------|------|
+| **系统镜像** | 资源 → 系统镜像 | ISO 上传、导入、挂载、解压与文件浏览 | [OS 镜像管理](os-images.md) |
+| **文件管理** | 资源 → 文件管理 | 引导文件与共享文件的上传、删除与浏览 | [文件管理](files.md) |
+| **Hub** | 资源 → Hub（/store） | PxeLab Hub：查看来源、所需本地镜像和验证状态后导入内容 | - |
+| **网络启动目录** | 资源 → 网络启动目录 | 内置发行版安装目录、分组、本地文件状态与缓存统计 | [网络启动目录](netboot.md) |
+| **基线** | 资源 → 基线 | 基线脚本与初始化钩子配置 | - |
+
+### Infrastructure
+
+| 页面 | 入口 | 做什么 | 详细 |
+|------|------|--------|------|
+| **服务配置** | Infrastructure → 服务配置 | 二级子导航统一管理 DHCP、DNS、NFS、SMB、TFTP、初始化脚本钩子与 Webhooks | [服务配置](services.md) |
+| **块传输** | Infrastructure → 块传输 | NBD / iSCSI 总开关、监听地址、会话 TTL、最大会话数与会话操作 | [块传输](block-transport.md) |
+| **会话中心** | Infrastructure → 会话中心 | 块会话与虚拟介质统一视图、过滤、关闭会话 / 卸载介质确认 | [会话中心](sessions.md) |
+| **带外管理** | Infrastructure → 带外管理 | BMC/IPMI 电源控制、虚拟介质挂载、批量操作 | [BMC 带外管理](bmc.md) |
+| **网络唤醒** | Infrastructure → 网络唤醒 | WOL 网络唤醒、定时调度 | [WOL 网络唤醒](wol.md) |
+| **网络诊断** | Infrastructure → 网络诊断 | Ping / Traceroute，流式输出 | [网络诊断](network-diagnostics.md) |
+| **访问控制** | Infrastructure → 访问控制 | MAC 黑白名单、未授权设备处理 | [访问控制](access-control.md) |
+| **引导选项** | Infrastructure → 引导选项 | 客户端架构 → 引导文件映射、Secure Boot 状态、NBP 与 iPXE 脚本 | [架构映射与 Secure Boot](../reference/boot-settings.md) |
+| **迁移** | Infrastructure → 迁移 | 从 PXELinux / 现有配置迁移的辅助入口 | [PXELinux 兼容与迁移](pxelinux-migration.md) |
 
 ### 监控
 
 | 页面 | 入口 | 做什么 | 详细 |
 |------|------|--------|------|
-| **事件日志** | 监控 → 事件日志 | 实时事件流（DHCP/引导/唤醒/带外操作） | [监控](monitoring.md) |
-| **审计日志** | 监控 → 审计日志 | 所有配置变更的审计记录 | [监控](monitoring.md) |
+| **事件日志** | 监控 → 事件日志 | 实时事件流（DHCP / 引导 / 唤醒 / 带外操作等） | [监控](monitoring.md) |
+| **审计日志** | 监控 → 审计日志 | 配置与操作变更的审计记录 | [监控](monitoring.md) |
 | **实时日志** | 监控 → 实时日志 | 多面板日志流，按服务过滤 | [监控](monitoring.md) |
+| **诊断** | 监控 → 诊断 | 启动与任务诊断辅助 | [故障排查](../troubleshooting.md) |
 
 ### 设置
 
 | 入口 | 做什么 | 详细 |
 |------|--------|------|
-| **设置**（底部弹窗） | 通用配置、引导菜单、Netboot、服务自启动、日志管理、关于 | [设置](settings.md) |
+| **设置**（底部弹窗） | 通用配置、引导配置、Netboot、服务自启动、日志管理、关于与版本更新 | [设置](settings.md) |
 
 ---
 
 ## 顶栏功能
 
+### 全局 Quick Install
+
+顶栏提供 **Quick Install** 快捷入口，打开统一的快速装机向导。
+
 ### 服务状态下拉
 
 顶栏右侧的服务状态指示器，点击展开：
 
-- 各服务运行状态（运行中 / 已停止 / 错误）与端口
+- 各服务运行状态（运行中 / 已停止 / 错误 / 过渡态）与端口
 - 每个服务可单独启动 / 停止 / 重启，或一键全部操作
+- 停止 / 重启前预览受影响的活跃任务与会话；查询失败时禁用确认并提供 Retry
 - 5 秒自动轮询刷新
 
 ### 通知中心

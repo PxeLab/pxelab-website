@@ -3,33 +3,33 @@ layout: home
 
 hero:
   name: PxeLab
-  text: PXE in minutes, all-in-one binary.
-  tagline: All-in-one PXE network boot server — built-in DHCP, TFTP, HTTP, DNS, NFS with Web UI and REST API management
+  text: "One binary for the full bare-metal provisioning flow."
+  tagline: "Open-source, offline-capable integrated bare-metal provisioning. PXE / HTTP Boot / BMC remote provisioning, unattended Windows & Linux, batch delivery and verification."
   actions:
     - theme: brand
       text: Getting Started
       link: /en/getting-started
     - theme: alt
-      text: 'Tutorial 1: Install Ubuntu via the Native Netboot Boot Menu'
-      link: /en/tutorials/install-ubuntu
+      text: Product Overview
+      link: /en/product
 
 features:
-  - title: Tutorials
-    details: 'Scenario-driven: install Ubuntu via the native Netboot boot menu, layer PXE onto an existing DHCP network, build diskless workstations'
-    link: /en/tutorials/install-ubuntu
-  - title: Guides
-    details: 'Go deep per feature: UI overview, service config, DHCP, boot menu, host management, advanced topics'
-    link: /en/guides/dashboard
-  - title: Development
-    details: REST API quick start, automation & CI integration, custom iPXE builds
-    link: /en/development/api-quickstart
-  - title: Reference
-    details: 'Service and configuration reference: TFTP / DNS / NFS, config file, REST API, environment variables'
-    link: /en/reference/api-reference
-  - title: Glossary
-    details: Stuck on an abbreviation? Explained in one sentence
-    link: /en/glossary
-  - title: Troubleshooting
-    details: Common issue diagnosis, log analysis, and failure-type FAQs
-    link: /en/troubleshooting
+  - title: The full provisioning stack in one binary
+    details: "Built-in DHCP/ProxyDHCP, TFTP, HTTP, DNS, NFS, SMB, NBD/iSCSI, iPXE/PXELinux/GRUB2 multi-architecture mapping, Web UI, REST API, CLI and MCP."
+    link: /en/features
+  - title: Mixed Windows + Linux batches
+    details: "QuickInstall unified wizard: preflight → per-machine settings → explicit confirmation → execution → verification; batch progress, failure reasons and retry."
+    link: /en/guides/install-tasks
+  - title: Accurate RAID logical-disk selection
+    details: "Full disk identity with serial / path / WWN / LUN; missing or conflicting identity fails closed before writes."
+    link: /en/guides/host-management
+  - title: Boot evidence proven on real hardware
+    details: "Separate install progress and boot verification verdicts; checks ESP, firmware boot target and online-return evidence, and marks insufficient evidence as unverified."
+    link: /en/features
+  - title: Block transport, sessions and service safety
+    details: "Read-only and COW NBD/iSCSI sessions, client binding, virtual media management and impact preview before service stop or restart."
+    link: /en/guides/sessions
+  - title: Migrate smoothly from existing tools
+    details: "Import Cobbler exports, Netboot.xyz menus and templates, Preseed/Kickstart/Autounattend and boot templates; preview first, confirm after."
+    link: /en/product
 ---

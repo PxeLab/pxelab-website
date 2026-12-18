@@ -8,9 +8,23 @@
 
 ## 安装与启动
 
-### Q: PxeLab 支持哪些操作系统？
+## 平台与定位
 
-**A:** 支持 Windows 10+ / Linux / macOS 12+，架构 amd64 / arm64。完整系统要求见[快速开始：系统要求](getting-started.md#系统要求)。
+### Q: PxeLab 是什么？
+
+**A:** PxeLab 是开源、可离线运行的一体化裸机装机平台。一个二进制覆盖 PXE / UEFI HTTP Boot / BMC 虚拟介质远程装机、Windows 与 Linux 无人值守安装、批量部署与显式确认、磁盘身份校验、块传输与虚拟介质、安装与启动验证，并提供 Web 控制台、REST API、CLI（`pxelabctl`）与 MCP server（stdio / Streamable HTTP）。
+
+### Q: 如何从 Cobbler、Netboot.xyz 或已有应答文件迁移？
+
+**A:** 通过迁移导入器导入 Cobbler 导出、Netboot.xyz YAML/JSON 菜单与模板、Preseed / Kickstart / Autounattend 应答文件与启动模板为候选内容，先预览、后确认，不会静默修改已有主机、DHCP 预留、Profile 或配方。
+
+### Q: 可以用 CLI 或 AI Agent 操作 PxeLab 吗？
+
+**A:** 可以。CLI（`pxelabctl`）与 MCP server 和 Web UI、REST API 共享同一套能力与权限确认；查询主机、生成计划、执行安装与诊断启动可交给自动化脚本或 AI Agent，破坏性操作仍需要明确确认和授权。
+
+### Q: PxeLab 支持哪些操作系统和客户端架构？
+
+**A:** 服务端 Release 资产覆盖 Linux amd64、Windows amd64、macOS amd64/arm64。客户端引导文件与架构映射覆盖 x86 BIOS/UEFI、ARM32/ARM64、RISC-V 32/64、LoongArch64，UEFI x64 与 ARM64 提供 Secure Boot 引导文件。目前真机验收集中在 x86_64（Dell R430 BIOS/UEFI 与 KVM）；ARM、RISC-V、LoongArch 等属于引导文件与映射已具备、尚待真机验证。具体以仓库 `docs/support-matrix.md` 为准。
 
 ### Q: 需要安装什么依赖？
 

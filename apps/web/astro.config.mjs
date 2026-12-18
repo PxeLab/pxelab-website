@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://pxelab.com',
+  site: 'https://www.pxelab.com',
   base: '/',
   outDir: './dist',
   build: {
@@ -11,5 +11,8 @@ export default defineConfig({
     build: {
       assetsInlineLimit: 0,
     },
+  },
+  devToolbar: {
+    enabled: false,
   },
 });

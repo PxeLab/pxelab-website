@@ -1,63 +1,48 @@
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const columns = [1, 2, 3, 4];
+const rows = [1, 2, 3, 4, 5, 6, 7, 8];
+---
 
-<!-- ═══ ARCH MATRIX ═══ -->
-<section class="section fade-in">
+<section class="section section-sheet" id="matrix">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label" data-i18n="matrix_label">Architecture Support</div>
-      <h2 data-i18n="matrix_title">Every architecture, every firmware.</h2>
-      <p data-i18n="matrix_desc">Client architectures are mapped to the correct boot binary automatically.</p>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">10</span>
+        <span data-i18n="matrix_label">{tr.matrix_label}</span>
+      </div>
+      <h2 data-i18n="matrix_title">{tr.matrix_title}</h2>
+      <p data-i18n="matrix_desc">{tr.matrix_desc}</p>
     </div>
 
-    <div style="border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;">
-      <table class="matrix-table">
+    <div class="table-wrap">
+      <table class="spec-table matrix-table">
         <thead>
           <tr>
-            <th data-i18n="matrix_th_arch">Architecture</th>
-            <th data-i18n="matrix_th_fw">Firmware</th>
-            <th>Binary</th>
-            <th>Secure Boot</th>
+            {columns.map(c => (
+              <th data-i18n={`matrix_col${c}`}>{tr[`matrix_col${c}`]}</th>
+            ))}
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td class="arch-name">BIOS x86</td>
-            <td class="arch-fw">Legacy</td>
-            <td class="arch-binary">undionly.kpxe</td>
-            <td><span class="badge-sb no">—</span></td>
-          </tr>
-          <tr>
-            <td class="arch-name">UEFI IA32</td>
-            <td class="arch-fw">EFI</td>
-            <td class="arch-binary">ipxe32.efi</td>
-            <td><span class="badge-sb no">—</span></td>
-          </tr>
-          <tr>
-            <td class="arch-name">UEFI x64</td>
-            <td class="arch-fw">EFI</td>
-            <td class="arch-binary">ipxe.efi</td>
-            <td><span class="badge-sb yes">✓ Supported</span></td>
-          </tr>
-          <tr>
-            <td class="arch-name">UEFI ARM64</td>
-            <td class="arch-fw">EFI</td>
-            <td class="arch-binary">ipxe-arm64.efi</td>
-            <td><span class="badge-sb yes">✓ Supported</span></td>
-          </tr>
-          <tr>
-            <td class="arch-name">RISC-V 64</td>
-            <td class="arch-fw">EFI</td>
-            <td class="arch-binary">ipxe-riscv64.efi</td>
-            <td><span class="badge-sb no">—</span></td>
-          </tr>
-          <tr>
-            <td class="arch-name">LoongArch64</td>
-            <td class="arch-fw">EFI</td>
-            <td class="arch-binary">ipxe-loongarch64.efi</td>
-            <td><span class="badge-sb no">—</span></td>
-          </tr>
+          {rows.map(r => (
+            <tr>
+              {columns.map(c => {
+                const key = `matrix_row${r}_col${c}`;
+                const value = tr[key];
+                if (c === 4) {
+                  const no = String(value).includes('—');
+                  return <td><span class:list={['badge', no ? 'badge-no' : 'badge-yes']} data-i18n={key}>{value}</span></td>;
+                }
+                return <td class:list={[{ mono: c === 1 || c === 3 }]} data-i18n={key}>{value}</td>;
+              })}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
-    <p data-i18n="matrix_note" style="margin-top: 16px; font-size: 13px; color: var(--text-muted); text-align: center;">Common architectures — see docs for all 11 bootable architectures.</p>
+
+    <p class="matrix-note" data-i18n="matrix_note">{tr.matrix_note}</p>
   </div>
 </section>

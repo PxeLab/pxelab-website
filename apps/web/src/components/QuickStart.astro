@@ -1,37 +1,45 @@
+---
+import versionMeta from '../../public/version.json';
+import { releaseLinks } from '../data/release-meta.js';
+import { productTranslations } from '../data/product-copy.js';
+const rel = releaseLinks(versionMeta);
+const tr = productTranslations.en as Record<string, string>;
+---
 
-<!-- ═══ QUICK START ═══ -->
-<section class="section fade-in" id="quickstart">
+<section class="section section-alt" id="quickstart">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label"><span class="fig-no">FIG.07</span><span class="fig-dash"></span><span data-i18n="qs_label">Get Started</span></div>
-      <h2 data-i18n="qs_title">Up and running in three steps.</h2>
-      <p data-i18n="qs_desc">Single binary. Zero dependencies. Download, run, open browser.</p>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">13</span>
+        <span data-i18n="qs_label">{tr.qs_label}</span>
+      </div>
+      <h2 data-i18n="qs_title">{tr.qs_title}</h2>
+      <p data-i18n="qs_desc">{tr.qs_desc}</p>
     </div>
 
     <div class="qs-grid">
       <div class="qs-step">
-        <div class="qs-num">01</div>
-        <h4 data-i18n="qs_step1_title">Download</h4>
-        <p data-i18n="qs_step1_desc">Grab the binary for your platform from GitHub Releases.</p>
-        <code>curl -L -o pxelab.tar.gz \
-  github.com/PxeLab/pxelab/\
-  releases/latest/download/\
-  pxelab_linux_amd64.tar.gz
-
-tar xzf pxelab.tar.gz</code>
+        <div class="qs-num mono">01</div>
+        <h4 data-i18n="qs_step1_title">{tr.qs_step1_title}</h4>
+        <p data-i18n="qs_step1_desc">{tr.qs_step1_desc}</p>
+        <code>curl -LO "{rel.assets.linux_amd64}"
+curl -LO "{rel.checksumsUrl}"
+sha256sum -c "pxelab_{rel.version}_checksums.txt" --ignore-missing
+tar xzf "pxelab_{rel.version}_linux_amd64.tar.gz"</code>
       </div>
       <div class="qs-step">
-        <div class="qs-num">02</div>
-        <h4 data-i18n="qs_step2_title">Run</h4>
-        <p data-i18n="qs_step2_desc">Make executable and start. Config is auto-generated on first run.</p>
-        <code>chmod +x pxelab
-./pxelab</code>
+        <div class="qs-num mono">02</div>
+        <h4 data-i18n="qs_step2_title">{tr.qs_step2_title}</h4>
+        <p data-i18n="qs_step2_desc">{tr.qs_step2_desc}</p>
+        <code>sudo ./pxelab
+# Windows:
+pxelab.exe --mode server</code>
       </div>
       <div class="qs-step">
-        <div class="qs-num">03</div>
-        <h4 data-i18n="qs_step3_title">Manage</h4>
-        <p data-i18n="qs_step3_desc">Open the web UI and configure everything visually.</p>
-        <code>open http://localhost:8080</code>
+        <div class="qs-num mono">03</div>
+        <h4 data-i18n="qs_step3_title">{tr.qs_step3_title}</h4>
+        <p data-i18n="qs_step3_desc">{tr.qs_step3_desc}</p>
+        <code>http://localhost:8080</code>
       </div>
     </div>
   </div>

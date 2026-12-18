@@ -1,129 +1,92 @@
-# Features
+<!-- GENERATED FILE — edit docs/product/content.json and run scripts/render_product_content.py; snapshot: en/features -->
 
-> Complete feature list of PxeLab.
+# One platform for the full provisioning stack
 
-**Docs**: [Product Overview](/en/product) | [Architecture](/en/guides/architecture)
+From boot and unattended installation to verification, automation and migration, the everyday provisioning stack is built in.
 
----
+## Core capabilities
 
-## Network Services
+### Boot methods
 
-| Service | Port | Description |
-|---------|------|-------------|
-| **DHCP** | 67 | Supports server / proxy / off modes, per-interface config |
-| **ProxyDHCP** | 4011 | Overlays onto existing DHCP, no client config changes |
-| **TFTP** | 69 | Configurable port and timeout, serves NBP files |
-| **HTTP** | 8080 | Serves boot scripts, Web UI, SPA, boot files |
-| **DNS** | 53 | Local resolution + upstream forwarding, A/AAAA/CNAME records |
-| **NFS** | 2049 | Built-in NFSv3, multiple mount points, IP-based access control |
+In-band PXE (BIOS/UEFI; ProxyDHCP when DHCP exists, built-in DHCP when not), UEFI HTTP Boot, out-of-band BMC/IPMI virtual media (no target DHCP required)
 
----
+### Bootloaders and client architectures
 
-## Boot Capabilities
+iPXE (multi-architecture EFI with Secure Boot variants), PXELinux, GRUB2 EFI (with shim/Secure Boot); DHCP NBP and chainloading mapped by architecture; covers x86 BIOS, UEFI IA32/x64, ARM32/ARM64, RISC-V 32/64, LoongArch64
 
-### iPXE Support
+### Network services and protocols
 
-- Custom-compiled iPXE with embedded boot scripts
-- 10 bootable client CPU architectures: x86 BIOS, EFI IA32/x86-64, ARM32/64, RISC-V 32/64, LoongArch32/64
-- Secure Boot support (x86_64 and ARM64)
-- Auto architecture detection via DHCP Option 93
+DHCP / ProxyDHCP, TFTP, HTTP, DNS, NFS, SMB, NBD, iSCSI
 
-### Boot Types
+### Unattended Windows
 
-| Type | Description |
-|------|-------------|
-| **direct** | Directly load kernel + initrd |
-| **chain** | Chain-load to another iPXE script |
-| **wds** | Windows WDS deployment (WIM files) |
-| **sanboot** | iSCSI SAN boot |
-| **local** | Local disk boot |
+Local ISO, WinPE/wimboot, SMB install media, DISM, WIM index, driver delivery, answer templates
 
-### PXELinux Compatibility
+### Unattended Linux
 
-- pxelinux.cfg format parser + AST
-- Auto-generates iPXE scripts
-- Seamless migration to iPXE
+Local images + Preseed, Kickstart, AutoYaST, Autoinstall
 
----
+### Single and batch provisioning
 
-## Management Features
+QuickInstall unified wizard: preflight → per-machine settings → explicit confirmation → execution → verification; batch progress, failure reasons and retry
 
-### Web UI
+### Disk identity checks
 
-- React 19 SPA, light/dark/system themes with adjustable accent color and corner radius
-- Bilingual (Chinese/English)
-- Real-time data refresh (SSE event stream)
-- Responsive design, mobile-friendly
+serial / path / WWN / LUN; accurate multi-logical-disk selection, stops before writes when identity is missing or conflicting
 
-### REST API
+### Block transport and media
 
-- v1 with full CRUD operations
-- JSON request/response format
-- Cookie-based session authentication
-- `/api/v1/metrics` metrics snapshot endpoint (JSON)
+Read-only and COW NBD/iSCSI sessions, client binding, SMB install media, virtual media management
 
-### Host Management
+### Sessions and service safety
 
-- Host CRUD
-- Profile binding (boot menu), MAC address management
-- Online status tracking, WOL wake, BMC/IPMI power control
+Block sessions and virtual media in one view; preview affected tasks and sessions before stopping or restarting a service
 
-### Boot Menu (Profile Management)
+### Automation and AI integration
 
-- Boot configuration (Profile) with script versioning
-- Diff comparison, rollback
-- Supports menu / direct / chain / wds / sanboot / netboot / local / custom boot types
+Web console, REST API, CLI (pxelabctl) and MCP server (stdio / Streamable HTTP) share one capability and permission-confirmation model
 
-### Scripts & Template Marketplace
+### Third-party ecosystem and migration
 
-- **Init Scripts / Script Management**: custom boot script assets
-- **PxeLab Hub**: community-shared baseline scripts, boot templates, and configs with one-click import
+Import Cobbler exports, Netboot.xyz YAML/JSON, answer files (preseed/kickstart/autounattend) and boot templates; Ansible inventory export, downstream handoff, boot diagnostics and PxeLab Hub content
 
-### OS Install Catalog
+## The full provisioning stack in one binary.
 
-- 64+ mainstream distros and tools organized into 10 preset groups: Linux / Live / Tools / BSD / Unix / DOS / Windows, etc.
-- Groups sorted by configured order
-- Custom groups and entries
-- Answer file template integration
+From network boot and unattended installation to block transport, BMC and automation, capabilities work together in one platform.
 
-### Answer File Templates
+### DHCP / TFTP / HTTP / DNS / NFS
 
-- Preset + custom templates
-- Preview and validation
-- Variable substitution
+DHCP server / proxy / off, TFTP, HTTP, DNS and NFS; supports in-band PXE (BIOS/UEFI), ProxyDHCP, UEFI HTTP Boot, iPXE / PXELinux / GRUB2 EFI and multi-architecture mapping.
 
----
+PXE · HTTP Boot · iPXE · GRUB2
 
-## Hardware Management
+### Virtual media and out-of-band control
 
-| Feature | Description |
-|---------|-------------|
-| **WOL** | Wake-on-LAN with scheduled tasks |
-| **BMC/IPMI** | Out-of-band power control (on/off/reboot/status) |
-| **CSV Import** | Batch BMC info import |
-| **OS Images** | ISO upload, mount, distro detection, mount tracking |
+BMC / IPMI power operations, virtual media mounting and association with hosts and install tasks; out-of-band virtual media can boot installation even when the target has no DHCP.
 
----
+BMC · IPMI · Virtual Media · WOL
 
-## Operations Tools
+### One place for sessions and impact preview
 
-| Tool | Description |
-|------|-------------|
-| **Event Log** | Real-time event stream (DHCP / boot / wake / out-of-band), SSE push |
-| **Audit Log** | Track all configuration changes |
-| **Live Log** | Multi-panel SSE log stream, filter by service |
-| **Access Control** | MAC whitelist/blacklist |
-| **Network Diagnostics** | Ping / Traceroute (streaming output) |
-| **Metrics Snapshot** | Full performance and status metrics (JSON) |
-| **Log Rotation** | Auto-rotation by size/days/backups |
-| **System Tray** | Background mode with tray icon |
+Inspect NBD/iSCSI read-only and COW sessions, client binding and virtual media together; preview affected tasks and sessions before stopping or restarting a service.
 
----
+NBD · iSCSI · COW · Impact Preview
 
-## Deployment Modes
+### Web UI, REST API, CLI and MCP
 
-| Mode | Description |
-|------|-------------|
-| **Server** | Standalone server mode, for production |
-| **App** | Application mode, for dev and testing |
-| **systemd** | Linux service mode, auto-start on boot |
+Web console, REST API, CLI (pxelabctl) and MCP server (stdio / Streamable HTTP) share one capability and permission-confirmation model; supports Cobbler / Netboot.xyz / answer-file migration and PxeLab Hub content.
+
+REST API · CLI · MCP · Hub
+
+## Key paths proven on real hardware
+
+We do not rely only on unit tests, and we do not dress “can PXE boot” up as “every system is verified”. Full evidence lives in the hardware acceptance matrix, with verification boundaries stated openly.
+
+- **H3 / H7 Dell PowerEdge R430: full Windows Server 2022 delivery loop**: From preflight, batch creation and explicit confirmation to PXE/WinPE answer retrieval and completed installation, the task records done / bootentry-ok. Both the firmware boot target and the installed target are disk 1, ESP offset 1048576, with an active verdict.
+- **H1 / H2 HPE ProLiant DL360 Gen9: shared-serial RAID logical-disk selection**: Two logical disks reported the same serial; LUN 5:0 selected target disk 1. A wrong LUN, duplicate serial only, changed serial and empty identity were all rejected; the real install script stopped before diskpart / smb / dism. Verification boundary: no full Windows OS installation was performed.
+- **H5 Real NBD/iSCSI initiator: not a port check**: Validated read-only, COW write and read-back, disconnect/reconnect, post-close rejection and wrong-client rejection; source image hashes were identical before and after.
+- **H6 Service impact is not a static warning**: During an active Windows install, the SMB/NBD impact preview listed real tasks and sessions; after stopping SMB, the task running DISM failed as expected with a clear error.
+
+- [Platform / block transport](../guides/block-transport.md)
+- [Sessions](../guides/sessions.md)
+- [Hardware acceptance evidence](https://github.com/PxeLab/pxelab/blob/main/docs/acceptance/2026-12-16-hardware-acceptance-matrix.md)

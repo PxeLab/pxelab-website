@@ -1,0 +1,27 @@
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const items = [1, 2, 3];
+---
+
+<section class="section" id="boundaries">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">11</span>
+        <span data-i18n="bounds_label">{tr.bounds_label}</span>
+      </div>
+      <h2 data-i18n="bounds_title">{tr.bounds_title}</h2>
+      <p data-i18n="bounds_desc">{tr.bounds_desc}</p>
+    </div>
+
+    <div class="bounds-grid">
+      {items.map(i => (
+        <article class="bound-item">
+          <h3 data-i18n={`bound${i}_title`}>{tr[`bound${i}_title`]}</h3>
+          <p data-i18n={`bound${i}_desc`}>{tr[`bound${i}_desc`]}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

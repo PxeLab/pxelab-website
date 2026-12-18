@@ -130,6 +130,8 @@ GET  /api/v1/auth/session   # 检查会话
 | PUT | `/settings/netboot` | 更新 Netboot 设置 |
 | GET | `/settings/logging` | 日志设置 |
 | PUT | `/settings/logging` | 更新日志设置 |
+| GET | `/settings/block` | 块传输设置 |
+| PUT | `/settings/block` | 更新块传输设置 |
 | GET | `/netboot/cache-stats` | Netboot 缓存统计 |
 
 ### 服务
@@ -151,6 +153,28 @@ GET  /api/v1/auth/session   # 检查会话
 | GET | `/services/archmap/defaults` | 默认架构映射 |
 | GET | `/services/ipxe-script` | iPXE 脚本 |
 | PUT | `/services/ipxe-script` | 更新 iPXE 脚本 |
+
+### 批次（Batch）
+
+| 方法 | 端点 | 说明 |
+|------|------|------|
+| POST | `/batches` | 创建装机批次（仅规划，不执行） |
+| GET | `/batches` | 批次列表 |
+| GET | `/batches/{id}` | 批次详情与逐机状态 |
+| POST | `/batches/{id}/confirm` | 显式确认计划 |
+| POST | `/batches/{id}/pause` | 暂停批次 |
+| POST | `/batches/{id}/resume` | 恢复批次 |
+| POST | `/batches/{id}/machines/{mac}/confirm` | 确认单台机器计划 |
+| POST | `/batches/{id}/machines/{mac}/retry` | 重试单台机器 |
+| GET | `/batches/{id}/report` | 批次报告 |
+
+### 块传输与会话
+
+| 方法 | 端点 | 说明 |
+|------|------|------|
+| POST | `/block/sessions` | 创建只读或 COW 块会话 |
+| GET | `/block/sessions` | 列出现有块会话 |
+| DELETE | `/block/sessions/{id}` | 关闭块会话 |
 
 ### 服务生命周期
 
@@ -246,6 +270,20 @@ GET  /api/v1/auth/session   # 检查会话
 | GET/POST | `/dhcp/reservations` | 预留列表/创建 |
 | GET/PUT/DELETE | `/dhcp/reservations/{id}` | 单条操作 |
 
+### 虚拟介质（Virtual Media）
+
+| 方法 | 端点 | 说明 |
+|------|------|------|
+| POST | `/bmc/{id}/virtual-media` | 为 BMC 创建虚拟介质会话 |
+| GET | `/bmc/{id}/virtual-media` | 按 BMC 列出虚拟介质会话 |
+| GET | `/virtual-media` | 全局虚拟介质会话（支持 `bmc_config_id` / `host_id` / `state` / `mode` 过滤） |
+| GET | `/virtual-media/{session_id}` | 获取虚拟介质会话 |
+| POST | `/virtual-media/{session_id}/mount` | 挂载虚拟介质 |
+| POST | `/virtual-media/{session_id}/boot` | 从虚拟介质引导 |
+| POST | `/virtual-media/{session_id}/eject` | 弹出虚拟介质 |
+| PUT | `/virtual-media/{session_id}/answer` | 设置虚拟介质应答文件 |
+| DELETE | `/virtual-media/{session_id}` | 移除虚拟介质 |
+
 ### 网络诊断
 
 | 方法 | 端点 | 说明 |
@@ -321,7 +359,7 @@ GET  /api/v1/auth/session   # 检查会话
 
 | 方法 | 端点 | 说明 |
 |------|------|------|
-| GET | `/store/catalog` | 社区模板/脚本目录 |
+| GET | `/store/catalog` | PxeLab Hub 可导入内容目录 |
 | GET | `/store/items/{type}/{id}` | 获取目录条目详情 |
 | POST | `/store/import` | 导入目录条目 |
 | POST | `/store/import-local` | 导入本地条目 |

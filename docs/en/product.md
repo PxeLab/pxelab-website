@@ -1,96 +1,70 @@
-# Product Overview
+<!-- GENERATED FILE — edit docs/product/content.json and run scripts/render_product_content.py; snapshot: en/product -->
 
-> One binary, every architecture, ready to run. PXE in minutes, all-in-one binary.
+# One binary for the full bare-metal provisioning flow.
 
-**Docs**: [Getting Started](/en/getting-started) | [Features](/en/features) | [Glossary](/en/glossary)
+PXE / HTTP Boot / BMC remote provisioning · Unattended Windows & Linux · Batch delivery · Verifiable
 
----
+Open-source, offline-capable integrated bare-metal provisioning platform: one binary combines PXE / HTTP Boot / BMC remote provisioning, unattended Windows and Linux installation, batch deployment and approval, disk identity checks, block transport and virtual media, and install and boot verification, with a Web console, REST API, CLI and MCP server.
 
-## What is PxeLab
+## Ready out of the box, with provisioning driven by process
 
-**PxeLab** is an all-in-one PXE network boot platform: it packs DHCP, TFTP, HTTP, DNS, and NFS into a single zero-dependency binary, managed from a modern Web UI and REST API — from power-on to a ready OS, no USB sticks, no per-machine toil.
+### Ready out of the box, no complex stack first
 
-Traditional PXE setups mean installing and tuning several daemons by hand (dhcpd / dnsmasq, tftpd-hpa, hand-written iPXE scripts…), with configs scattered everywhere, stale documentation, and debugging that feels like voodoo. PxeLab collapses all of that into one file: **download, run, open your browser, and start provisioning within minutes.**
+One binary is the whole provisioning platform, with DHCP/ProxyDHCP, TFTP, HTTP, DNS, NFS, SMB, NBD/iSCSI, Web console, REST API and CLI built in. Download it, start it, open the browser and begin provisioning.
 
----
+### Everything provisioning needs
 
-## With So Many Tools, Why Build Another?
+PXE, UEFI HTTP Boot, out-of-band BMC virtual media, iPXE/PXELinux/GRUB2 boot chains, full unattended Windows and Linux installation, batch deployment, disk identity checks, block transport and remote BMC operations — the everyday provisioning stack in one platform.
 
-Network boot is not a new field, and tools already exist: **pxesrv**, **netboot.xyz**, **Cobbler**… plus, in China, **CloudBoot** (a promising idea, unfortunately unmaintained for ~10 years), **Ventoy** (focused on USB boot), and **iVentoy** (a newer PXE tool emphasizing native ISO boot). Each has its own niche:
+### Multi-architecture ready
 
-| Tool | Niche |
-|------|-------|
-| **pxesrv / Tiny PXE Server** | Lightweight single-file PXE boot service for Windows |
-| **netboot.xyz** | Cross-distro network boot menu — jump into live environments or installers |
-| **Cobbler / Foreman** | Datacenter-grade provisioning platforms — powerful but dependency-heavy |
-| **CloudBoot** | Early cloud-provisioning tool from China; ahead of its time, unmaintained for ~10 years |
-| **Ventoy** | USB-boot focused: drop an ISO onto a USB drive and boot — not network-oriented |
-| **iVentoy** | Newer PXE tool pushing native ISO boot — the Ventoy experience, over the network |
+One platform serves the matching boot files for each client architecture (x86 BIOS/UEFI, ARM32/ARM64, RISC-V 32/64, LoongArch64); adding an architecture only requires extending the mapping and boot files. See the support matrix for real-hardware verification progress.
 
-Those tools each solve "one piece of the puzzle." PxeLab is doing something different: **packaging the PXE-related components and open-source projects into a single binary.**
+### Complete, controlled workflow
 
-- **One file, full stack**: DHCP, TFTP, HTTP, DNS, NFS, and iPXE all built in, cross-platform (Windows / Linux / macOS) — download and run
-- **Build the whole PXE stack fast**: no more installing and tuning dhcpd, tftpd-hpa, and iPXE scripts one by one — a complete boot chain in minutes
-- **Simplified underneath, DIY on top**: DHCP modes, boot menus, answer-file templates collapse into toggles and forms in the Web UI, while custom iPXE scripts and PXELinux compatibility stay open
-- **Built to extend**: full REST API plus PxeLab Hub community sharing — works out of the box, or slots into your own automation
+From preparing images and preflight to per-machine configuration review, explicit confirmation, execution, batch progress, retry and final verification, single machines and batches follow the same clear workflow.
 
-In one sentence: **others solve "one piece of the chain"; PxeLab delivers "the whole PXE chain"** — cross-platform, out of the box, and never locked away from DIY or extension.
+### Multiple safeguards against wrong installs
 
----
+Disk identity is described completely with serial / path / WWN / LUN (LUN selects accurately when RAID logical disks share a serial), and missing or conflicting identity stops before disk writes. Dangerous actions require explicit confirmation. After installation PxeLab checks ESP, firmware boot target and online-return evidence, and marks insufficient evidence as “unverified”.
 
-## What It Does
+### Built for automation and AI agents
 
-- **Five network services built in**: DHCP (server / proxy / off modes), TFTP, HTTP, DNS, and NFSv3 — one process carries the entire boot flow
-- **Two-stage network boot**: the PXE ROM loads iPXE over TFTP, then iPXE pulls the boot menu over HTTP; iPXE ships as a built-in custom build, zero manual setup (mechanics: [Boot Architecture & Diskless](guides/boot-architecture.md))
-- **Every architecture**: 10 bootable client architectures — x86 BIOS, EFI IA32/x64, ARM32/ARM64, RISC-V 32/64, LoongArch32/64 — with Secure Boot (x86_64 + ARM64)
-- **Automated provisioning**: built-in catalog of 64+ mainstream distros with preseed / kickstart / autounattend / AutoYaST answer-file templates, and end-to-end install task tracking
-- **Modern management UI**: React Web UI with light/dark themes, bilingual (EN/中文), and real-time event monitoring
-- **Full REST API**: every management operation is API-accessible, ready for your automation stack
-- **Out-of-band ops**: BMC/IPMI power control, Wake-on-LAN with scheduling
-- **PxeLab Hub**: community-contributed baselines, boot templates, and configurations, imported in one click ([hub.pxelab.com](https://hub.pxelab.com))
+Web UI, REST API, CLI and MCP share one interface and model; CI scripts, automation platforms and AI agents can query hosts, build plans, run installs and diagnose boot, while writes remain subject to explicit confirmation and permission checks.
 
----
+## Migrate smoothly from existing tools
 
-## Who It's For
+No rip-and-replace: import as candidates, preview and confirm before enabling; existing configuration and scripts are never modified silently.
 
-| User Role | Typical Scenarios | What PxeLab Solves |
-|-----------|-------------------|--------------------|
-| **IT Operations** | Batch OS deployment, remote maintenance | Provisioning becomes a network push instead of a USB-stick walk, with tracked tasks |
-| **IDC Engineers** | Data center bring-up, diskless workstations | One server boots an entire rack; iSCSI sanboot for diskless operation |
-| **System Administrators** | Boot configuration, rescue & maintenance | Memtest86, GParted, and live systems always at hand |
-| **Dev/Test Teams** | Quick environment setup, automated deployment | Full REST API slots straight into CI pipelines |
-| **Education/Training** | Network boot teaching, lab environments | A zero-dependency single file — classroom-ready in minutes |
+- **Cobbler users**: Import a Cobbler export to generate candidate hosts and configuration, then preview and confirm before enabling; existing configuration is not changed directly.
+- **Netboot.xyz users**: Import Netboot.xyz YAML/JSON menus and templates, or connect Netboot.xyz as an external boot source and use it directly from the PxeLab boot menu.
+- **Existing Preseed / Kickstart / Autounattend and boot templates**: Import them as candidate content through the migration importer and switch gradually; existing scripts do not need to be rewritten at once.
+- **Preview first, confirm after**: Imports are previewed and confirmed before activation; existing hosts, DHCP reservations, profiles and recipes are never modified silently.
 
----
+## Seven stages for one provisioning run
 
-## Core Value
+- **Prepare images and hosts**: Prepare images, answer templates, boot assets and host records; confirm offline material is present.
+- **Build the plan and preflight**: Build the install plan and plan hash, run preflight and report blocking reasons.
+- **Review disk, template and overrides per machine**: Review each machine's disk identity, answer template, extra kernel arguments and Windows WIM index.
+- **Explicit operator confirmation**: Dangerous operations require explicit operator confirmation; there is no automatic approval path.
+- **Boot via PXE / HTTP Boot / BMC virtual media**: Boot the target through in-band PXE, UEFI HTTP Boot or out-of-band BMC virtual media as fits the site.
+- **Verify identity and run the unattended install**: Verify the target disk identity, then run the unattended Windows or Linux installation.
+- **Collect ESP, firmware boot and online evidence**: Collect target ESP, firmware boot target and online-return evidence; mark insufficient evidence as unverified.
 
-| Value | Description |
-|-------|-------------|
-| **Deploy in minutes** | Single binary, zero dependencies — PXE in minutes, not hours |
-| **Every architecture** | 10 bootable client architectures including x86 BIOS/EFI, ARM64, RISC-V, LoongArch, with Secure Boot |
-| **Automated provisioning** | 64+ distro catalog plus answer-file templates, with end-to-end task tracking |
-| **Modern management** | Bilingual Web UI plus full REST API — no more split between CLI and config files |
-| **Platform freedom** | Runs on Windows / Linux / macOS; typical deployment uses ≤ 512 MB RAM |
-| **Flexible DHCP** | server / proxy / off modes, independently configured per network interface — slots into existing DHCP environments |
+## What PxeLab does not try to be.
 
----
+- **Single-node product**: Currently focused on single-node delivery; no multi-node HA or cross-site scheduling claim.
+- **Day 0/1 focus**: Handles system delivery and boot evidence, not Day 2 configuration management, CMDB or cluster orchestration.
+- **Downstream handoff**: Slurm, Kubernetes and GPU stacks are handed to tools such as DeepOps and Kubespray.
 
-## Comparison
+## Related documentation
 
-| Feature | PxeLab | Traditional PXE (TFTP-only) | Foreman/Cobbler |
-|---------|--------|---------------------------|-----------------|
-| Setup complexity | Single binary, zero deps | Manual multi-service config | Heavy dependencies |
-| iPXE support | Built-in custom compilation | Self-compile required | Self-integration required |
-| Multi-arch | 10 client archs + Secure Boot | Usually x86 only | Limited |
-| Web management | Built-in, full-featured | None | Yes, but complex |
-| DHCP modes | server / proxy / off | Usually one mode | Limited |
-| NFS | Built-in NFSv3 | External NFS needed | External needed |
-| Platform support | Windows / Linux / macOS | Usually Linux only | Usually Linux only |
-| Resource usage | Typical deployment ≤ 512 MB RAM | Depends on services | High |
+- [From download to the first verifiable delivery.](../getting-started.md)
+- [Core capabilities](../features.md)
+- [Install tasks](../guides/install-tasks.md)
+- [Block transport](../guides/block-transport.md)
+- [Sessions](../guides/sessions.md)
+- [Support matrix](https://github.com/PxeLab/pxelab/blob/main/docs/support-matrix.md)
+- [Release notes](../release-notes.md)
 
----
-
-## Quick Start
-
-Want to try it? See [Getting Started](/en/getting-started): download, launch, and finish your first network install in 15 minutes.
+<!-- release: v0.2.1 @ PxeLab/pxelab -->

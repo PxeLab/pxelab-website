@@ -1,0 +1,30 @@
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const steps = [1, 2, 3, 4, 5, 6, 7];
+---
+
+<section class="section" id="workflow">
+  <div class="container workflow-layout">
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">09</span>
+        <span data-i18n="workflow_label">{tr.workflow_label}</span>
+      </div>
+      <h2 data-i18n="workflow_title">{tr.workflow_title}</h2>
+      <p data-i18n="workflow_desc">{tr.workflow_desc}</p>
+    </div>
+
+    <ol class="procedure-list">
+      {steps.map(i => (
+        <li class="procedure-step">
+          <span class="step-no mono">{String(i).padStart(2, '0')}</span>
+          <div>
+            <h3 data-i18n={`workflow${i}_title`}>{tr[`workflow${i}_title`]}</h3>
+            <p data-i18n={`workflow${i}_desc`}>{tr[`workflow${i}_desc`]}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

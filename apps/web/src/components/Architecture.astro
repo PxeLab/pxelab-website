@@ -1,43 +1,37 @@
+---
+import { productTranslations } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const nodes = [1, 2, 3, 4, 5, 6];
+const protocols = ['PLAN', 'CONFIRM', 'BOOT', 'VERIFY', 'HANDOFF'];
+---
 
-<!-- ═══ ARCHITECTURE DETAIL ═══ -->
-<section class="section fade-in" id="architecture">
+<section class="section section-alt" id="architecture">
   <div class="container">
-    <div class="section-header">
-      <div class="section-label" data-i18n="arch_label">How It Works</div>
-      <h2 data-i18n="arch_title">Two-stage network boot.</h2>
-      <p data-i18n="arch_desc">PXE ROM loads iPXE via TFTP, then iPXE fetches the full boot menu over HTTP.</p>
+    <div class="section-head">
+      <div class="section-meta">
+        <span class="sec-no">08</span>
+        <span data-i18n="arch_label">{tr.arch_label}</span>
+      </div>
+      <h2 data-i18n="arch_title">{tr.arch_title}</h2>
+      <p data-i18n="arch_desc">{tr.arch_desc}</p>
     </div>
 
     <div class="arch-visual">
       <div class="arch-flow">
-        <div class="arch-node">
-          <div class="arch-node-title">PXE ROM</div>
-          <div class="arch-node-sub" data-i18n="arch_pxe_sub">Client firmware</div>
-        </div>
-        <div class="arch-connector">
-          <div class="arch-line"></div>
-          <div class="arch-protocol">TFTP</div>
-        </div>
-        <div class="arch-node primary">
-          <div class="arch-node-title">iPXE</div>
-          <div class="arch-node-sub" data-i18n="arch_ipxe_sub">Custom build</div>
-        </div>
-        <div class="arch-connector">
-          <div class="arch-line"></div>
-          <div class="arch-protocol">HTTP</div>
-        </div>
-        <div class="arch-node">
-          <div class="arch-node-title">Boot Menu</div>
-          <div class="arch-node-sub" data-i18n="arch_boot_sub">Kernel / WIM / Chain</div>
-        </div>
-        <div class="arch-connector">
-          <div class="arch-line"></div>
-          <div class="arch-protocol">NFS</div>
-        </div>
-        <div class="arch-node">
-          <div class="arch-node-title" data-i18n="arch_os_title">OS Image</div>
-          <div class="arch-node-sub" data-i18n="arch_os_sub">Mounted share</div>
-        </div>
+        {nodes.map((n, idx) => (
+          <div class="arch-step">
+            {idx > 0 && (
+              <div class="arch-connector" aria-hidden="true">
+                <span class="arch-protocol mono">{protocols[idx - 1]}</span>
+                <span class="arch-line"></span>
+              </div>
+            )}
+            <div class:list={['arch-node', { primary: n === 4 }]}>
+              <div class="arch-node-title" data-i18n={`arch_node${n}_title`}>{tr[`arch_node${n}_title`]}</div>
+              <div class="arch-node-sub mono" data-i18n={`arch_node${n}_sub`}>{tr[`arch_node${n}_sub`]}</div>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </div>

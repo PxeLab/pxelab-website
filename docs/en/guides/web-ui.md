@@ -2,50 +2,61 @@
 
 > A tour of the PxeLab web UI: sidebar structure, what each page does, and top bar features. Detailed operations live in each feature guide.
 
-**Docs**: [Dashboard](dashboard.md) | [Service Config](services.md) | [Settings](settings.md)
+**Related docs**: [Dashboard](dashboard.md) | [Install Tasks](install-tasks.md) | [Service Config](services.md) | [Block Transport](block-transport.md) | [Sessions](sessions.md)
 
 ---
 
-## Sidebar Structure
+## Sidebar structure
 
 ```
 Overview
-├─ Dashboard (/)
+└─ Dashboard (/)
 
-Basic Config
+Provisioning
+├─ Quick Install (/quick-install)
+├─ Hosts (/hosts → /hosts/:id)
+├─ Install Tasks (/install-tasks)
+├─ Batches (/batches → /batches/:id)
+├─ Answer Templates (/answer-templates)
+├─ Boot Config (/profiles)
+└─ Recipe Lab (/recipe-lab)
+
+Resources
+├─ OS Images (/os-images)
+├─ Files (/files)
+├─ Hub (/store)
+├─ Netboot Catalog (/netboot-catalog)
+└─ Baselines (/baselines)
+
+Infrastructure
 ├─ Service Config ▸ (nested sub-nav)
 │   ├─ DHCP (/services/dhcp)
 │   ├─ DNS (/services/dns)
 │   ├─ NFS (/services/nfs)
+│   ├─ SMB (/services/smb)
 │   ├─ TFTP (/services/tftp)
-│   ├─ Boot Options (/boot-settings)
-│   └─ OS Install Catalog (/netboot-catalog)
-├─ File Manager (/files)
-├─ Boot Menu (/profiles)
-├─ Answer Templates (/answer-templates)
-└─ OS Images (/os-images)
-
-Management
-├─ Host Management (/hosts → /hosts/:id)
-├─ Access Control (/access-control)
-├─ Init Scripts (/baselines)
-├─ Scripts (/scripts)
-├─ Install Tasks (/install-tasks)
+│   ├─ Baseline Hooks (/services/baseline-hooks)
+│   └─ Webhooks (/services/webhooks)
+├─ Block Transport (/services/block)
+├─ Sessions (/sessions)
 ├─ BMC / IPMI (/bmc)
 ├─ Wake-on-LAN (/wol)
 ├─ Network Diagnostics (/network)
-└─ Hub (template marketplace)
+├─ Access Control (/access-control)
+├─ Boot Options (/boot-settings)
+└─ Migrate (/migrate)
 
 Monitoring
-├─ Event Log (/events)
-├─ Audit Log (/audit-logs)
-└─ Live Log (/logs)
+├─ Events (/events)
+├─ Audit Logs (/audit-logs)
+├─ Live Logs (/logs)
+└─ Diagnostics (/diagnostics)
 
 Bottom
 └─ Settings (settings modal)
 ```
 
-## Page-by-Page Tour
+## Page-by-page tour
 
 ### Overview
 
@@ -53,85 +64,74 @@ Bottom
 
 | Page | Entry | What it does | Details |
 |------|-------|--------------|---------|
-| **Dashboard** | Overview → Dashboard | Global state: stat cards, service status, traffic charts, recent events, online hosts | [Dashboard](dashboard.md) |
+| **Dashboard** | Overview → Dashboard | Global state: work queue, stat cards, service overview, traffic charts, recent events, online hosts | [Dashboard](dashboard.md) |
 
-### Basic Config
-
-| Page | Entry | What it does | Details |
-|------|-------|--------------|---------|
-| **Service Config** | Basic Config → Service Config | Six sub-pages managing the network services: DHCP (interfaces/subnets/leases/reservations), DNS, NFS, TFTP, Boot Options, OS Install Catalog | [Service Config](services.md) |
-
-![DHCP sub-page](/screenshots/services-dhcp.png)
-
-![Boot Options sub-page (arch map)](/screenshots/boot-settings.png)
+### Provisioning
 
 | Page | Entry | What it does | Details |
 |------|-------|--------------|---------|
-| **File Manager** | Basic Config → File Manager | Upload, delete, and browse boot files | [Files](files.md) |
+| **Quick Install** | Topbar Quick Install or Provisioning → Quick Install | Shared single/batch entry: select image and hosts, preflight, per-machine settings, explicit approval, batch progress and verification | [Install Tasks](install-tasks.md) |
+| **Hosts** | Provisioning → Hosts | Host CRUD, MAC registration, disk identity (serial / path / WWN / LUN), profile binding, online status | [Hosts & Disk Identity](host-management.md) |
+| **Install Tasks** | Provisioning → Install Tasks | Task list, per-machine config, preflight and confirmation, task detail, stage history, ESP / firmware boot evidence and Retry | [Install Tasks](install-tasks.md) |
+| **Batches** | Provisioning → Batches | Batch list and detail: per-machine state, skipped records, confirmation, pause / resume, retry and batch report | [Install Tasks](install-tasks.md) |
+| **Answer Templates** | Provisioning → Answer Templates | Preset / custom answer file templates, versioning and validation | [Answer Templates](answer-templates.md) |
+| **Boot Config** | Provisioning → Boot Config | Profile management, script versioning, per-host boot binding | [Boot Config](boot-config.md) |
+| **Recipe Lab** | Provisioning → Recipe Lab | Provisioning recipe and content-package lab (paired with content KB and diagnostics) | - |
 
-![File Manager](/screenshots/files.png)
-
-| Page | Entry | What it does | Details |
-|------|-------|--------------|---------|
-| **Boot Menu** | Basic Config → Boot Menu | Profile (boot config) management, script versioning, per-host boot binding | [Boot Menu Config](boot-config.md) |
-
-![Boot Menu page](/screenshots/profiles.png)
-
-| Page | Entry | What it does | Details |
-|------|-------|--------------|---------|
-| **Answer Templates** | Basic Config → Answer Templates | Unattended install answer files: preset/custom templates, versioning, validation | [Answer Templates](answer-templates.md) |
-| **OS Images** | Basic Config → OS Images | ISO upload, import, mount, extract, and file browsing | [OS Images](os-images.md) |
-
-![OS Install Catalog](/screenshots/netboot-catalog.png)
-
-### Management
+### Resources
 
 | Page | Entry | What it does | Details |
 |------|-------|--------------|---------|
-| **Host Management** | Management → Host Management | Host CRUD, MAC registration, boot menu binding, online status | [Host Management](host-management.md) |
+| **OS Images** | Resources → OS Images | ISO upload, import, mount, extract and file browsing | [OS Images](os-images.md) |
+| **Files** | Resources → Files | Upload, delete and browse boot files and shared files | [Files](files.md) |
+| **Hub** | Resources → Hub (`/store`) | PxeLab Hub: review source, local-image requirements and verification status before importing | - |
+| **Netboot Catalog** | Resources → Netboot Catalog | Built-in distro install catalog, groups, local file state and cache stats | [Netboot Catalog](netboot.md) |
+| **Baselines** | Resources → Baselines | Baseline scripts and init hook configuration | - |
 
-![Host Management](/screenshots/hosts.png)
-
-| Page | Entry | What it does | Details |
-|------|-------|--------------|---------|
-| **Access Control** | Management → Access Control | MAC black/whitelist, controlling which devices can join | [Access Control](access-control.md) |
-| **Init Scripts** | Management → Init Scripts | Boot baseline script management (custom script assets) | - |
-| **Scripts** | Management → Scripts | Script file import and maintenance | - |
-| **Install Tasks** | Management → Install Tasks | Network install task tracking: create, progress, result | [Install Tasks](install-tasks.md) |
-
-![Install Tasks](/screenshots/install-tasks.png)
+### Infrastructure
 
 | Page | Entry | What it does | Details |
 |------|-------|--------------|---------|
-| **BMC / IPMI** | Management → BMC / IPMI | Out-of-band power control, batch operations | [BMC / IPMI](bmc.md) |
-| **Wake-on-LAN** | Management → Wake-on-LAN | Remote wake, scheduled wake-ups | [WOL](wol.md) |
-| **Network Diagnostics** | Management → Network Diagnostics | Ping / Traceroute with streaming output | [Network Diagnostics](network-diagnostics.md) |
-| **Hub** | Management → Hub | PxeLab Hub template marketplace: community boot scripts and configs, one-click import | - |
+| **Service Config** | Infrastructure → Service Config | Nested sub-nav for DHCP, DNS, NFS, SMB, TFTP, baseline hooks and webhooks | [Service Config](services.md) |
+| **Block Transport** | Infrastructure → Block Transport | NBD / iSCSI switches, listen addresses, session TTL, max sessions and session actions | [Block Transport](block-transport.md) |
+| **Sessions** | Infrastructure → Sessions | Unified block and virtual-media session view with filters and close/eject confirmation | [Sessions](sessions.md) |
+| **BMC / IPMI** | Infrastructure → BMC / IPMI | Out-of-band power control, virtual media mounting and batch operations | [BMC / IPMI](bmc.md) |
+| **Wake-on-LAN** | Infrastructure → Wake-on-LAN | WOL wake-ups and scheduled wake-ups | [WOL](wol.md) |
+| **Network Diagnostics** | Infrastructure → Network Diagnostics | Ping / Traceroute with streaming output | [Network Diagnostics](network-diagnostics.md) |
+| **Access Control** | Infrastructure → Access Control | MAC black/whitelist and unauthorized device handling | [Access Control](access-control.md) |
+| **Boot Options** | Infrastructure → Boot Options | Client architecture → boot file mapping, Secure Boot status, NBP and iPXE script | [Architecture Mapping & Secure Boot](../reference/boot-settings.md) |
+| **Migrate** | Infrastructure → Migrate | Helper entry for migrating from PXELinux / existing config | [PXELinux Compatibility & Migration](pxelinux-migration.md) |
 
 ### Monitoring
 
 | Page | Entry | What it does | Details |
 |------|-------|--------------|---------|
-| **Event Log** | Monitoring → Event Log | Real-time event stream (DHCP/boot/wake/IPMI operations) | [Monitoring](monitoring.md) |
-| **Audit Log** | Monitoring → Audit Log | Audit trail of every config change | [Monitoring](monitoring.md) |
-| **Live Log** | Monitoring → Live Log | Multi-panel log stream, filterable by service | [Monitoring](monitoring.md) |
+| **Events** | Monitoring → Events | Real-time event stream (DHCP / boot / wake / IPMI operations, etc.) | [Monitoring](monitoring.md) |
+| **Audit Logs** | Monitoring → Audit Logs | Audit trail of config and operation changes | [Monitoring](monitoring.md) |
+| **Live Logs** | Monitoring → Live Logs | Multi-panel log stream filterable by service | [Monitoring](monitoring.md) |
+| **Diagnostics** | Monitoring → Diagnostics | Boot and task diagnostic helpers | [Troubleshooting](../troubleshooting.md) |
 
 ### Settings
 
 | Entry | What it does | Details |
 |-------|--------------|---------|
-| **Settings** (bottom modal) | General config, boot menu, Netboot, service auto-start, log management, about | [Settings](settings.md) |
+| **Settings** (bottom modal) | General config, boot config, Netboot, service auto-start, log management, about and version updates | [Settings](settings.md) |
 
 ---
 
-## Top Bar
+## Top bar
 
-### Service Status Dropdown
+### Global Quick Install
+
+The topbar exposes a **Quick Install** shortcut that opens the shared provisioning wizard.
+
+### Service status dropdown
 
 The service status indicator on the top-right; click to expand:
 
-- Per-service run state (running / stopped / error) and ports
+- Per-service run state (running / stopped / error / transitioning) and ports
 - Start / stop / restart each service individually, or all at once
+- Preview affected active tasks and sessions before stop/restart; confirmation is disabled with Retry on query failure
 - Auto-refreshes every 5 seconds
 
 ### Notification Center

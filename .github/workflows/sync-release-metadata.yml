@@ -1,0 +1,64 @@
+name: Sync PxeLab Release Metadata
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to sync (e.g. v0.2.3); empty = latest release if newer'
+        required: false
+        type: string
+  schedule:
+    # Weekly check; only opens a PR when a newer release exists (never downgrades).
+    - cron: '15 4 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync apps/web/public/version.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "${{ inputs.tag }}" ]; then
+            node scripts/sync-release-metadata.mjs --tag "${{ inputs.tag }}"
+          else
+            node scripts/sync-release-metadata.mjs
+          fi
+
+      - name: Validate generated content
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/check-content.mjs
+          node scripts/test-release-fixture.mjs
+          node scripts/sync-release-metadata.mjs --check
+          node scripts/sync-release-metadata.mjs --verify-remote
+
+      - name: Create metadata PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: 'chore(release): sync version metadata'
+          title: 'chore(release): sync version metadata'
+          body: |
+            Automated update of `apps/web/public/version.json` from the GitHub Release API.
+
+            - Does not deploy or merge
+            - Run `node scripts/sync-release-metadata.mjs --check` locally; review release URLs before merging
+          branch: sync/release-metadata
+          delete-branch: true
+          labels: automated, release

@@ -1,0 +1,51 @@
+---
+import { productTranslations, productConfig } from '../data/product-copy.js';
+const tr = productTranslations.en as Record<string, string>;
+const rows = [1, 2, 3, 4];
+const evidenceUrl = `https://github.com/${productConfig.source_repository}/blob/main/docs/acceptance/2026-12-16-hardware-acceptance-matrix.md`;
+---
+
+<section class="section section-dark" id="proof">
+  <div class="container">
+    <div class="section-head section-head-dark">
+      <div class="section-meta">
+        <span class="sec-no">02</span>
+        <span data-i18n="proof_label">{tr.proof_label}</span>
+      </div>
+      <h2 data-i18n="proof_title">{tr.proof_title}</h2>
+      <p data-i18n="proof_desc">{tr.proof_desc}</p>
+    </div>
+
+    <div class="proof-grid">
+      {rows.map(i => (
+        <article class="proof-item">
+          <div class="proof-metric mono" data-i18n={`proof${i}_metric`}>{tr[`proof${i}_metric`]}</div>
+          <h3 data-i18n={`proof${i}_title`}>{tr[`proof${i}_title`]}</h3>
+          <p data-i18n={`proof${i}_desc`}>{tr[`proof${i}_desc`]}</p>
+        </article>
+      ))}
+    </div>
+
+    <figure class="fig fig-dark proof-figure">
+      <img
+        src="/images/batch-evidence.png"
+        alt="PxeLab batch evidence view showing a verified boot verdict and evidence timeline"
+        data-i18n-alt="proof_shot_alt"
+        width="1440"
+        height="1003"
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption>
+        <span class="fig-code">FIG. 02</span>
+        <span data-i18n="proof_shot_caption">Real PxeLab UI: batch evidence view with Boot verified verdict and evidence timeline (sanitized demo data).</span>
+      </figcaption>
+    </figure>
+
+    <p class="proof-link">
+      <a href={evidenceUrl} target="_blank" rel="noopener noreferrer" data-i18n="proof_evidence_link">
+        View the full hardware acceptance matrix and evidence record ?
+      </a>
+    </p>
+  </div>
+</section>

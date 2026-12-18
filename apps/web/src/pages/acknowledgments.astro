@@ -134,146 +134,111 @@ const resources = [
 <style>
   .ack-page {
     min-height: 100vh;
-    padding-bottom: 80px;
+    padding: 92px 0 76px;
   }
-
   .ack-page .section-header {
-    text-align: center;
-    margin-bottom: 64px;
+    margin-bottom: 52px;
+    border-bottom: 1px solid var(--rule-strong);
+    padding-bottom: 28px;
   }
-
-  .ack-page h1 {
-    font-size: clamp(36px, 5vw, 56px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    margin: 16px 0 20px;
-    background: linear-gradient(135deg, var(--white) 0%, var(--accent) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .ack-page .section-header p {
-    color: var(--text-secondary);
-    font-size: 17px;
-    max-width: 640px;
-    margin: 0 auto;
-    line-height: 1.7;
-  }
-
-  .ack-group {
-    margin-bottom: 64px;
-  }
-
-  .ack-group h2 {
-    font-size: 24px;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 8px;
-  }
-
-  .ack-group-desc {
-    color: var(--text-secondary);
-    font-size: 15px;
-    margin-bottom: 24px;
-    line-height: 1.6;
-  }
-
-  .ack-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
-  }
-
-  .ack-card {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    transition: border-color 0.2s ease, background 0.2s ease;
-  }
-
-  .ack-card:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.12);
-  }
-
-  .ack-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
-  }
-
-  .ack-card-name {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--white);
-    text-decoration: none;
-  }
-
-  .ack-card-name:hover {
-    color: var(--accent);
-  }
-
-  .ack-card-license {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-    padding: 4px 8px;
-    background: rgba(255, 255, 255, 0.06);
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-
-  .ack-card-use {
-    font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  .ack-license-note {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 32px;
-  }
-
-  .ack-license-note h2 {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 16px;
-  }
-
-  .ack-license-note p {
-    color: var(--text-secondary);
-    font-size: 15px;
-    line-height: 1.7;
+  .ack-page .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-text);
     margin-bottom: 12px;
   }
-
-  .ack-license-note a {
-    color: var(--accent);
-    text-decoration: none;
+  .ack-page h1 {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 6vw, 78px);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
   }
-
-  .ack-license-note a:hover {
-    text-decoration: underline;
+  .ack-page .section-header p {
+    color: var(--ink-2);
+    font-size: 14px;
+    max-width: 680px;
+    line-height: 1.7;
   }
-
-  .ack-license-note code {
-    background: rgba(255, 255, 255, 0.08);
-    padding: 2px 6px;
-    border-radius: 4px;
+  .ack-group { margin-bottom: 52px; }
+  .ack-group h2 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+  .ack-group-desc {
+    color: var(--ink-2);
     font-size: 13px;
+    margin-bottom: 18px;
+    line-height: 1.65;
   }
-
-  @media (max-width: 768px) {
-    .ack-cards {
-      grid-template-columns: 1fr;
-    }
+  .ack-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0 28px;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .ack-card {
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 0;
+    background: transparent;
+  }
+  .ack-card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .ack-card-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .ack-card-name:hover { color: var(--accent-text); }
+  .ack-card-license {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .ack-card-use {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .ack-license-note {
+    border: 1px solid var(--rule-strong);
+    background: var(--sheet);
+    padding: 24px;
+  }
+  .ack-license-note h2 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .ack-license-note p {
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+  .ack-license-note a {
+    color: var(--accent-text);
+    border-bottom: 1px solid var(--accent);
+  }
+  .ack-license-note code {
+    background: var(--sheet-alt);
+    border: 1px solid var(--rule);
+    padding: 1px 5px;
+    font-size: 11px;
+  }
+  @media (max-width: 720px) {
+    .ack-page { padding-top: 56px; }
+    .ack-cards { grid-template-columns: 1fr; }
   }
 </style>

@@ -1,129 +1,92 @@
-# 功能特性
+<!-- GENERATED FILE — edit docs/product/content.json and run scripts/render_product_content.py; snapshot: zh-CN/features -->
 
-> PxeLab 的完整功能清单。
+# 一个平台，覆盖整条装机栈
 
-**相关文档**: [产品定位](product.md) | [架构概述](guides/architecture.md)
+从引导、无人值守安装到验证、自动化和迁移，日常装机的技术栈在一个平台里配齐。
 
----
+## 核心能力
 
-## 网络服务
+### 引导方式
 
-| 服务 | 端口 | 说明 |
-|------|------|------|
-| **DHCP** | 67 | 支持 server / proxy / off 三种模式，每个接口独立配置 |
-| **ProxyDHCP** | 4011 | 叠加到现有 DHCP 环境，不影响客户端配置 |
-| **TFTP** | 69 | 可配置端口和超时，提供 NBP 文件下载 |
-| **HTTP** | 8080 | 提供引导脚本、Web UI、SPA、引导文件 |
-| **DNS** | 53 | 本地 DNS 解析 + 上游转发，支持 A/AAAA/CNAME 记录 |
-| **NFS** | 2049 | 内置 NFSv3，多挂载点，基于 IP 的访问控制 |
+带内 PXE（BIOS/UEFI；有 DHCP 用 ProxyDHCP，无 DHCP 由内置 DHCP 提供地址）、UEFI HTTP Boot、带外 BMC/IPMI 虚拟介质（不依赖目标机 DHCP）
 
----
+### 引导器与客户端架构
 
-## 引导能力
+iPXE（多架构 EFI，含 Secure Boot 变体）、PXELinux、GRUB2 EFI（含 shim/Secure Boot）；按架构映射 DHCP NBP 与链式加载；覆盖 x86 BIOS、UEFI IA32/x64、ARM32/ARM64、RISC-V 32/64、LoongArch64
 
-### iPXE 支持
+### 网络服务与协议
 
-- 自定义编译 iPXE，嵌入式引导脚本
-- 10 种可引导客户端 CPU 架构：x86 BIOS、EFI IA32/x86-64、ARM32/64、RISC-V 32/64、LoongArch32/64
-- Secure Boot 支持（x86_64 和 ARM64）
-- 架构自动检测：根据 DHCP Option 93 客户端架构自动选择引导文件
+DHCP / ProxyDHCP、TFTP、HTTP、DNS、NFS、SMB、NBD、iSCSI
 
-### 引导类型
+### Windows 无人值守
 
-| 类型 | 说明 |
-|------|------|
-| **direct** | 直接加载内核 + initrd |
-| **chain** | 链式加载到另一个 iPXE 脚本 |
-| **wds** | Windows WDS 部署（WIM 文件） |
-| **sanboot** | iSCSI SAN 引导 |
-| **local** | 本地硬盘引导 |
+本地 ISO、WinPE/wimboot、SMB 安装介质、DISM、WIM 索引、驱动交付、应答模板
 
-### PXELinux 兼容
+### Linux 无人值守
 
-- pxelinux.cfg 格式解析器 + AST
-- 自动生成 iPXE 脚本
-- 无缝迁移到 iPXE
+本地镜像 + Preseed、Kickstart、AutoYaST、Autoinstall
 
----
+### 单机与批量装机
 
-## 管理功能
+QuickInstall 统一向导：预检 → 逐台配置 → 显式确认 → 执行 → 验证；批次进度、失败原因与重试
 
-### Web UI
+### 磁盘身份校验
 
-- React 19 SPA，亮色/暗色/跟随系统三态主题，主色与圆角可调
-- 中英双语界面
-- 实时数据刷新（SSE 事件流）
-- 响应式设计，支持移动端
+serial / path / WWN / LUN；多逻辑盘准确选盘，身份缺失或冲突在写盘前停止
 
-### REST API
+### 块传输与介质
 
-- v1 版本，完整的 CRUD 操作
-- JSON 请求/响应格式
-- Cookie 会话认证
-- `/api/v1/metrics` 指标快照端点（JSON）
+NBD/iSCSI 只读与 COW 会话、客户端绑定、SMB 安装介质、虚拟介质管理
 
-### 主机管理
+### 服务与会话安全
 
-- 主机增删改查
-- 绑定 Profile（引导菜单），MAC 地址管理
-- 在线状态跟踪、WOL 唤醒、BMC/IPMI 电源控制
+块会话和虚拟介质集中查看；停止或重启服务前预览受影响的任务与会话
 
-### 引导菜单（Profile 管理）
+### 自动化与 AI 集成
 
-- 引导配置（Profile），支持脚本版本管理
-- 差异对比、回滚
-- 支持 menu / direct / chain / wds / sanboot / netboot / local / custom 八种引导类型
+Web 控制台、REST API、CLI（pxelabctl）、MCP server（stdio / Streamable HTTP），共享同一套能力与权限确认
 
-### 脚本与模板市场
+### 三方生态与迁移
 
-- **初始化脚本 / 脚本管理**：自定义引导脚本资产
-- **PxeLab Hub**：社区共享的基线脚本、启动模板与配置方案，一键导入
+导入 Cobbler 导出、Netboot.xyz YAML/JSON、应答文件（preseed/kickstart/autounattend）与启动模板；Ansible inventory 导出、下游 handoff、启动诊断、PxeLab Hub 可导入内容
 
-### OS 安装目录
+## 整条装机栈，一个二进制配齐。
 
-- 内置 64+ 主流发行版与工具，按 Linux / Live / 工具 / BSD / Unix / DOS / Windows 等 10 个预置分组组织
-- 分组按配置顺序排序
-- 自定义分组和条目
-- 应答文件模板集成
+从网络引导、无人值守安装到块传输、BMC 和自动化，能力在同一平台内协同工作。
 
-### 应答文件模板
+### DHCP / TFTP / HTTP / DNS / NFS
 
-- 预设模板 + 自定义模板
-- 支持预览和验证
-- 变量替换
+DHCP server / proxy / off、TFTP、HTTP、DNS 与 NFS；支持带内 PXE（BIOS/UEFI）、ProxyDHCP、UEFI HTTP Boot、iPXE / PXELinux / GRUB2 EFI 与多架构映射。
 
----
+PXE · HTTP Boot · iPXE · GRUB2
 
-## 硬件管理
+### 虚拟介质与带外操作
 
-| 功能 | 说明 |
-|------|------|
-| **WOL** | 网络唤醒，支持定时调度 |
-| **BMC/IPMI** | 带外电源控制（开机/关机/重启/状态查询） |
-| **CSV 批量导入** | 批量导入 BMC 信息 |
-| **OS 镜像** | ISO 上传、挂载、发行版检测、挂载点追踪 |
+BMC / IPMI 电源操作、虚拟介质挂载，以及与主机和安装任务的关联；目标机无 DHCP 时也可通过带外虚拟介质启动安装。
 
----
+BMC · IPMI · Virtual Media · WOL
 
-## 运维工具
+### 集中查看会话与影响预览
 
-| 工具 | 说明 |
-|------|------|
-| **事件日志** | 实时事件流（DHCP / 引导 / 唤醒 / 带外操作），SSE 推送 |
-| **审计日志** | 跟踪所有配置变更 |
-| **实时日志** | 多面板 SSE 日志流，按服务过滤 |
-| **访问控制** | MAC 黑白名单 |
-| **网络诊断** | Ping / Traceroute（支持流式输出） |
-| **指标快照** | 完整的性能和状态指标（JSON） |
-| **日志轮转** | 按大小/天数/备份数自动轮转 |
-| **系统托盘** | 后台运行，系统托盘图标 |
+NBD/iSCSI 只读及 COW 会话、客户端绑定与虚拟介质集中查看；停止或重启服务前预览受影响任务与会话。
 
----
+NBD · iSCSI · COW · Impact Preview
 
-## 部署模式
+### Web UI、REST API、CLI 与 MCP
 
-| 模式 | 说明 |
-|------|------|
-| **Server** | 独立服务器模式，适合生产环境 |
-| **App** | 应用模式，适合开发和测试 |
-| **systemd** | Linux 服务模式，开机自启 |
+Web 控制台、REST API、CLI（pxelabctl）和 MCP server（stdio / Streamable HTTP）共享同一套能力与权限确认；支持 Cobbler / Netboot.xyz / 应答文件迁移导入与 PxeLab Hub 内容。
+
+REST API · CLI · MCP · Hub
+
+## 关键路径，上过真机
+
+不只依赖单元测试，也不把“能 PXE 启动”包装成“所有系统都已验证”。完整证据见真实硬件验收矩阵，验证边界同样公开。
+
+- **H3 / H7 Dell PowerEdge R430：完整 Windows Server 2022 交付闭环**：从预检、创建批次、显式确认，到 PXE/WinPE 获取答案文件、安装完成，最终记录 done / bootentry-ok。固件启动目标与安装写入目标均为 disk 1、ESP offset 1048576，结论为 active。
+- **H1 / H2 HPE ProLiant DL360 Gen9：共享 serial 的 RAID 多逻辑盘选盘**：两块逻辑盘报告相同 serial，使用 LUN 5:0 选中目标 disk 1。错误 LUN、仅提供重复 serial、变更 serial 和空身份均被拒绝；真实安装脚本在 diskpart / smb / dism 之前停止。验证边界：未执行完整 Windows OS 安装。
+- **H5 真实 NBD/iSCSI initiator：不是只检查端口**：已验证只读、COW 写入与读回、断连重连、关闭后拒绝和错误客户端拒绝；源镜像前后哈希一致。
+- **H6 服务影响不是静态提示**：活跃 Windows 安装期间，SMB/NBD 影响预览能列出真实任务和会话；停止 SMB 后，正在执行 DISM 的任务按预期失败并留下明确错误。
+
+- [平台能力 / 块传输](guides/block-transport.md)
+- [会话中心](guides/sessions.md)
+- [硬件验收证据](https://github.com/PxeLab/pxelab/blob/main/docs/acceptance/2026-12-16-hardware-acceptance-matrix.md)

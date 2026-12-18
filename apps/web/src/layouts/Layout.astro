@@ -7,17 +7,17 @@ interface Props {
 }
 
 const {
-  title = 'PxeLab — PXE in Minutes, All-in-One Binary',
-  description = 'PXE in minutes, all-in-one binary. DHCP, TFTP, HTTP, DNS, NFS — one download, managed from a modern web UI.',
+  title = 'PxeLab — 一个二进制，跑通裸机装机全流程',
+  description = '开源、可离线运行的一体化裸机装机平台：一个二进制整合 PXE / HTTP Boot / BMC 远程装机、Windows 与 Linux 无人值守安装、批量部署与审批、磁盘身份校验、块传输与虚拟介质、安装与启动验证，并提供 Web 控制台、REST API、CLI 和 MCP server。',
 } = Astro.props;
 
-const siteUrl = 'https://pxelab.com/';
+const siteUrl = 'https://www.pxelab.com/';
 const ogImage = new URL('/og.png', Astro.site ?? siteUrl).href;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteUrl).href;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,6 +26,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteUrl).href;
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PxeLab" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={siteUrl} />
@@ -36,6 +37,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? siteUrl).href;
     <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to content</a>
     <slot />
     <script>
       import '../scripts/i18n.js';

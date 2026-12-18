@@ -1,55 +1,52 @@
-# 主机管理
+# 主机与磁盘身份
 
-> 登记网络里的设备（按 MAC 识别），给每台机器分配独立的引导行为，并跟踪其在线状态。
+> 登记主机并按 serial、path、WWN、LUN 统一描述目标磁盘；身份不明确时在写盘前停止。
 
-**相关文档**: [引导菜单配置](boot-config.md) | [访问控制](access-control.md) | [WOL 网络唤醒](wol.md) | [BMC 带外管理](bmc.md)
+**相关文档**：[安装任务](install-tasks.md) | [引导菜单配置](boot-config.md) | [块传输](block-transport.md) | [REST API](../reference/api-reference.md)
 
 ---
 
-## 什么时候用
+## 主机记录
 
-- 某台机器要**固定装某个系统** → 登记主机 + 绑定 Profile
-- 机房批量上线 → 通过 [自动化 API](../development/automation.md) 循环创建
-- 想**远程唤醒 / 带外开关机** → 登记主机后操作
-- 想看到**哪些机器最近引导过** → 在线状态与引导次数
-
-入口：**管理 → 主机管理**（`/hosts`），详情页 `/hosts/:id`。
-
-## 任务 1：新建主机
-
-点击「**新建主机**」：
+入口：**Provisioning / Hosts**（`/hosts`）。
 
 | 字段 | 说明 |
-|------|------|
-| 名称 | 必填，如 `server-01` |
-| MAC 地址 | 必填，小写十六进制，冒号或短横线分隔（如 `aa:bb:cc:dd:ee:01`） |
-| IP | 可选（已知 IP 可填） |
-| 关联配置（Profile） | 绑定引导菜单，决定该机器如何引导 |
+|---|---|
+| 名称 | 必填，便于在批次和任务中识别 |
+| MAC 地址 | 必填，统一为小写冒号格式 |
+| IP | 可选；可来自 DHCP 租约、BMC 或手工登记 |
+| 关联 Profile | 可选，绑定引导配置 |
+| 磁盘身份 | `disk_serial`、`disk_path`、`disk_wwn`、`disk_lun` |
 
-> MAC 与名称均唯一：重复创建会报冲突。
+## 磁盘身份字段
 
-批量登记多台主机没有内置 CSV 导入；可通过 [自动化与 CI 集成](../development/automation.md) 的 REST API 循环创建。
+| 字段 | 含义 |
+|---|---|
+| `disk_serial` | 磁盘 / RAID 逻辑盘报告的序列号 |
+| `disk_path` | 安装目标路径或磁盘编号（如 `/dev/sda` 或 Windows 磁盘号） |
+| `disk_wwn` | NAA / WWN 标识（部分 RAID 控制器可区分共享 serial 的盘） |
+| `disk_lun` | SCSI `target:lun`（如 `0:0`、`5:0`）；多逻辑盘共享 serial 时的关键区分字段 |
 
-## 任务 2：绑定引导行为
+QuickInstall、Hosts、批次向导、BatchDetail、InstallTaskDetail 与预检使用同一组字段与展示。
 
-两种方式：
+### 失败关闭
 
-- **详情页绑定**：打开主机 → 关联 Profile → 保存。之后该机器引导时直接走该 Profile
-- 批量场景可配合 [自动化与 CI 集成](../development/automation.md) 用 API 完成
+- 记录了 `disk_serial` 但本机没有盘报告该序列号 → 分区前失败，不退回裸盘号。
+- 只有数值盘号时，探针必须确认该盘号对应固定安装盘且无歧义；多盘或无法确认时拒绝。
+- 修改 serial 时旧 WWN/LUN 不会继续提交；需要时同时更新。
+- 真实 HPE 共享 serial 双逻辑盘案例中，LUN `5:0` 选中目标盘，错误 LUN、重复 serial、变更身份与空身份均被拒绝。
 
-## 任务 3：远程控制
+## 绑定引导与远程控制
 
-主机详情页可发起：
+- 绑定 Profile 决定该主机下一次网络引导行为。
+- WOL 支持单机与定时唤醒；BMC/IPMI 支持电源操作、虚拟介质挂载与批量操作。
 
-- **WOL 网络唤醒**：向该 MAC 发送魔术包，唤醒关机状态的机器（支持定时调度）
-- **BMC/IPMI 电源控制**：登记带外信息（BMC 地址/账号）后，可远程开机、关机、重启、查电源状态，支持批量操作
+## API 摘要
 
-详细说明见 [WOL 网络唤醒](wol.md) 与 [BMC 带外管理](bmc.md)。
-
-## 在线状态
-
-有引导记录的主机在详情页显示「在线」。仪表盘的「在线主机」统计则取最近 10 分钟内有引导记录的机器。列表还显示引导次数与最近在线时间，用于确认装机/引导是否成功。
-
-## API
-
-主机 CRUD、唤醒、BMC 操作均有对应 REST API，端点清单见 [REST API 参考](../reference/api-reference.md)。
+| 方法 | 端点 | 说明 |
+|---|---|---|
+| GET/POST | `/api/v1/hosts` | 列出 / 创建主机 |
+| GET/PUT/DELETE | `/api/v1/hosts/{id}` | 主机详情 / 更新 / 删除 |
+| POST | `/api/v1/hosts/{id}/wake` | WOL 唤醒 |
+| POST | `/api/v1/hosts/{id}/power` | BMC 电源控制 |
+| POST | `/api/v1/bmc/{id}/virtual-media` | 创建虚拟介质会话 |

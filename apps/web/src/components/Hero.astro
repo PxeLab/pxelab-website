@@ -1,31 +1,73 @@
-<!-- ═══ HERO ═══ -->
-<section class="hero">
-  <div class="hero-bg"></div>
+---
+import versionMeta from '../../public/version.json';
+import { releaseLinks } from '../data/release-meta.js';
+import { productTranslations } from '../data/product-copy.js';
+const release = releaseLinks(versionMeta);
+const tr = productTranslations.en as Record<string, string>;
+const specs = [1, 2, 3, 4, 5];
+---
 
-  <!-- corner registration crosses -->
-  <span class="hero-cross tl" aria-hidden="true"></span>
-  <span class="hero-cross tr" aria-hidden="true"></span>
-  <span class="hero-cross bl" aria-hidden="true"></span>
-  <span class="hero-cross br" aria-hidden="true"></span>
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-badge-line">
+        <span class="hero-pill">
+          <span class="tick" aria-hidden="true"></span>
+          <span data-i18n="hero_badge">{tr.hero_badge}</span>
+        </span>
+      </p>
+      <h1 data-i18n="hero_title" set:html={tr.hero_title}></h1>
+      <p class="hero-sub" data-i18n="hero_subtitle" set:html={tr.hero_subtitle}></p>
+      <p class="hero-intro" data-i18n="hero_intro">{tr.hero_intro}</p>
+      <div class="hero-ctas">
+        <a href="#quickstart" class="btn btn-primary">
+          <span data-i18n="hero_cta_primary">{tr.hero_cta_primary}</span>
+          <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href={release.releaseUrl} class="btn btn-secondary" data-release-version={release.version}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+          <span data-i18n="hero_cta_download">{tr.hero_cta_download}</span>
+          <span class="btn-version">v{release.version}</span>
+        </a>
+        <a href="/docs/" class="btn-link" data-i18n="nav_docs">Docs</a>
+      </div>
+    </div>
 
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      <span data-i18n="hero_badge">Open Source · AGPL-3.0</span>
+    <figure class="hero-window">
+      <div class="window-bar" aria-hidden="true">
+        <span class="window-dots"><span></span><span></span><span></span></span>
+        <span class="window-url mono">http://localhost:8080</span>
+        <span class="window-badge mono">PXELAB v{release.version}</span>
+      </div>
+      <img
+        src="/images/install-wizard.png"
+        alt="PxeLab Quick Install wizard showing per-machine preflight, disk identity fields and explicit confirmation"
+        data-i18n-alt="hero_shot_alt"
+        width="1440"
+        height="1165"
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption class="hero-window-caption">
+        <span class="fig-code">FIG. 01</span>
+        <span data-i18n="hero_shot_caption">Real PxeLab UI: QuickInstall per-machine preflight, disk identity and explicit confirmation (sanitized demo data).</span>
+      </figcaption>
+    </figure>
+
+    <div class="hero-specs-grid">
+      <dl class="hero-specs">
+        {specs.map(i => (
+          <div class="hero-spec">
+            <dt data-i18n={`hero_spec${i}_label`}>{tr[`hero_spec${i}_label`]}</dt>
+            <dd data-i18n={`hero_spec${i}_value`}>{tr[`hero_spec${i}_value`]}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
-    <h1><span class="gradient">PxeLab</span></h1>
-    <p class="hero-subtitle" data-i18n="hero_subtitle">PXE in minutes, all-in-one binary.<br>DHCP · TFTP · HTTP · DNS · NFS — managed from a modern web UI.</p>
-    <div class="hero-term">
-      <span class="hero-term-cmd"><span class="p">$</span> pxelab --mode server</span>
-      <span class="hero-term-out" data-i18n="hero_term_out">→ dhcp :67 · tftp :69 · http :80 · dns :53 · nfs :2049 — listening</span>
-    </div>
-    <div class="hero-ctas">
-      <a href="https://github.com/PxeLab/pxelab" class="btn btn-primary">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        <span data-i18n="hero_cta_github">Star on GitHub</span>
-      </a>
-      <a href="#quickstart" class="btn btn-secondary"><span data-i18n="hero_cta_quickstart">Quick Start</span> →</a>
-      <a href="/docs/" class="btn btn-secondary" data-i18n="hero_cta_docs">Documentation</a>
-    </div>
+
+    <p class="protocol-strip mono">
+      <span>DHCP</span><span>ProxyDHCP</span><span>TFTP</span><span>HTTP</span><span>DNS</span><span>NFS</span><span>SMB</span><span>NBD</span><span>iSCSI</span>
+    </p>
   </div>
 </section>
