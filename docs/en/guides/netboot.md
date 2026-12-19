@@ -13,7 +13,7 @@
 - A distro needs **custom kernel parameters** → overlays
 - Repeat boots are slow → enable local caching
 
-Entry: **Basic Config → Service Config → OS Install Catalog**; or **Settings → Netboot** (global switch) at the bottom of the sidebar.
+Entry: **Resources → Netboot Catalog**; or **Settings → Netboot** (global switch) at the bottom of the sidebar.
 
 ## Task 1: Make sure the catalog is enabled
 

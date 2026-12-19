@@ -35,7 +35,7 @@ PxeLab 内置 PXELinux 配置文件解析器（支持 `default`、`label`、`ker
 
 ### 快速迁移：开启「链式加载到 iPXE」
 
-在 **基础配置 → 服务配置 → DHCP → 子网配置** 中开启「**链式加载到 iPXE**」。
+在 **基础设施 → 服务配置 → 核心服务 → DHCP → 子网配置** 中开启「**链式加载到 iPXE**」。
 
 此后 PXELinux/GRUB2 客户端请求配置时，会收到一段跳转配置（PXELinux 返回 `KERNEL http://server/boot/ipxe.efi`），自动加载 iPXE 并进入 PxeLab 的引导菜单。
 
@@ -43,7 +43,7 @@ PxeLab 内置 PXELinux 配置文件解析器（支持 `default`、`label`、`ker
 
 ### 逐步迁移：pxelinux.cfg → Profile 菜单
 
-把关键引导项翻译成 PxeLab 的 Profile（**基础配置 → 引导菜单**），语法对照：
+把关键引导项翻译成 PxeLab 的 Profile（**装机 → 引导菜单**），语法对照：
 
 | pxelinux.cfg | PxeLab Profile 菜单 |
 |--------------|---------------------|

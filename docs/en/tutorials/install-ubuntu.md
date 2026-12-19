@@ -24,7 +24,7 @@ This tutorial walks you through the whole flow: **create the network → network
 
 ## Step 1: Create an interface and subnet
 
-Go to **Basic Config → Service Config → DHCP**, click **Add Interface** in the top-right corner, and fill in:
+Go to **Infrastructure → Service Config → Core services → DHCP**, click **Add Interface** in the top-right corner, and fill in:
 
 | Field | Example value |
 |-------|---------------|
@@ -42,7 +42,7 @@ Save, then check the **service status bar** at the top: the DHCP service should 
 
 ## Step 2: Make sure the OS Install Catalog is enabled
 
-Go to **Basic Config → Service Config → OS Install Catalog** and turn the "enabled" toggle on (**off by default** — must be enabled manually).
+Go to **Resources → Netboot Catalog** and turn the "enabled" toggle on (**off by default** — must be enabled manually).
 
 PxeLab ships the **netboot.xyz** boot menu, covering 64+ mainstream distributions (Ubuntu, Debian, CentOS, Windows, and more). Once enabled, the client sees the **[OS] Netboot OS Install Catalog** entry in its boot menu — inside, the client automatically downloads the boot files **over the internet** from each distribution's official sources and starts the installer. No ISO images or manual boot-file uploads required.
 
@@ -62,7 +62,7 @@ If everything is normal, the PxeLab boot menu appears within a few seconds.
 ## Step 5: Verify
 
 - **Dashboard**: the new host appears in the "Online hosts" list
-- **Install tasks**: Management → Install Tasks shows the install record for this machine
+- **Install tasks**: Provisioning → Install Tasks shows the install record for this machine
 - Once the installation finishes, reboot the client — it boots Ubuntu normally from the local disk
 
 ---

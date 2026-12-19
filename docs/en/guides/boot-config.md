@@ -37,7 +37,7 @@ When a client requests a boot script, PxeLab answers in this order:
 
 ## Task 1: Create a Profile
 
-Entry: **Basic Config → Boot Menu (Profiles)** → New. A Profile is one boot entry:
+Entry: **Provisioning → Boot Menu (Profiles)** → New. A Profile is one boot entry:
 
 | Field | Meaning |
 |-------|---------|
@@ -52,11 +52,11 @@ For **custom script** Profiles, every edit saves a **version snapshot** automati
 
 ## Task 2: Bind to a host
 
-**Management → Host Management** → open the host → associate the Profile. Once bound, that machine skips the default flow and boots straight into its Profile.
+**Provisioning → Hosts** → open the host → associate the Profile. Once bound, that machine skips the default flow and boots straight into its Profile.
 
 ## Task 3: Configure the default menu
 
-The default menu's entries come from the **default Profile**: **Basic Config → Boot Menu (Profiles)** → open the default Profile → edit its boot entries (local, Profiles, etc.).
+The default menu's entries come from the **default Profile**: **Provisioning → Boot Menu (Profiles)** → open the default Profile → edit its boot entries (local, Profiles, etc.).
 
 **Settings** (bottom of the sidebar) → **Boot Menu** adjusts:
 

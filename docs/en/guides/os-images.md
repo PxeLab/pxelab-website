@@ -12,7 +12,7 @@
 - Want to boot image content **directly without extraction** → mount the ISO
 - Inspect image content → file browsing
 
-Entry: **Basic Config → OS Images** (`/os-images`).
+Entry: **Resources → OS Images** (`/os-images`).
 
 ## Task 1: Upload / import
 

@@ -12,7 +12,7 @@
 - Block **specific devices** (decommissioned, suspicious) → blacklist
 - First observe **what's on the network** → unauthorized device list
 
-Entry: **Management → Access Control** (`/access-control`).
+Entry: **Infrastructure → Access Control** (`/access-control`).
 
 ## Rule Logic
 

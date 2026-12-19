@@ -13,7 +13,7 @@
 - A specific device needs a **fixed IP** → IP reservation
 - Debugging "clients can't get an IP" → check the lease tab
 
-Entry: **Basic Config → Service Config → DHCP**.
+Entry: **Infrastructure → Service Config → Core services → DHCP**.
 
 ## Task 1: Create an interface and subnet (server mode)
 

@@ -35,7 +35,7 @@ So **even without migrating, old configs and mixed environments work** — PXELi
 
 ### Quick migration: enable "Chain to iPXE"
 
-In **Basic Config → Service Config → DHCP → subnet config**, enable "**Chain to iPXE**".
+In **Infrastructure → Service Config → Core services → DHCP → subnet config**, enable "**Chain to iPXE**".
 
 From then on, PXELinux/GRUB2 clients requesting config get a redirect snippet (PXELinux receives `KERNEL http://server/boot/ipxe.efi`) that loads iPXE automatically and lands in the PxeLab boot menu.
 
@@ -43,7 +43,7 @@ Good for: environments that want to unify on iPXE immediately without translatin
 
 ### Gradual migration: pxelinux.cfg → Profile menu
 
-Translate key boot entries into PxeLab Profiles (**Basic Config → Boot Menu**). Syntax mapping:
+Translate key boot entries into PxeLab Profiles (**Provisioning → Boot Menu**). Syntax mapping:
 
 | pxelinux.cfg | PxeLab Profile menu |
 |--------------|---------------------|

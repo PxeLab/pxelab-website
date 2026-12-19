@@ -11,7 +11,7 @@
 - Clients **can't get an IP / can't boot** → check DHCP, TFTP, Boot Options and boot files
 - Tuning **DNS, file sharing, SMB install media or the install catalog** → configure the matching service
 - Enabling **NBD / iSCSI block transport** or inspecting **Sessions** → open Block Transport settings and Sessions
-- Entry: **Infrastructure → Service Config / Block Transport / Sessions**
+- Entry: **Infrastructure → Service Config (Core services / Boot & Startup / Automation & Notifications), Sessions**
 
 ## Service Config sub-pages
 

@@ -12,49 +12,53 @@
 概览
 └─ 仪表板（/）
 
-Provisioning
+装机（Provisioning）
 ├─ 快速装机（/quick-install）
 ├─ 主机管理（/hosts → /hosts/:id）
-├─ 安装任务（/install-tasks）
-├─ 批次（/batches → /batches/:id）
+├─ 安装任务（/install-tasks；批次调度为页内 Tab：/install-tasks?view=batches）
 ├─ 应答模板（/answer-templates）
-├─ 引导配置（/profiles）
-└─ Recipe Lab（/recipe-lab）
+└─ 引导菜单（/profiles）
 
 资源
 ├─ 系统镜像（/os-images）
 ├─ 文件管理（/files）
-├─ Hub（/store）
-├─ 网络启动目录（/netboot-catalog）
-└─ 基线（/baselines）
+├─ 资源中心（/store）
+├─ 网络引导目录（/netboot-catalog）
+├─ 基线脚本（/baselines）
+└─ 脚本库（/scripts → /scripts/:id）
 
-Infrastructure
-├─ 服务配置 ▸（二级子导航）
-│   ├─ DHCP（/services/dhcp）
-│   ├─ DNS（/services/dns）
-│   ├─ NFS（/services/nfs）
-│   ├─ SMB（/services/smb）
-│   ├─ TFTP（/services/tftp）
-│   ├─ 初始化脚本钩子（/services/baseline-hooks）
-│   └─ Webhooks（/services/webhooks）
-├─ 块传输（/services/block）
-├─ 会话中心（/sessions）
+基础设施
+├─ 服务配置 ▸（单一侧栏入口，进入后显示三级分组子导航）
+│   ├─ 核心服务
+│   │   ├─ DHCP（/services/dhcp）
+│   │   ├─ TFTP（/services/tftp）
+│   │   ├─ DNS（/services/dns）
+│   │   ├─ NFS（/services/nfs）
+│   │   ├─ SMB（/services/smb）
+│   │   └─ 块传输（/services/block）
+│   ├─ 引导与启动
+│   │   └─ 引导选项（/boot-settings）
+│   └─ 自动化与通知
+│       ├─ 基线钩子（/services/baseline-hooks）
+│       └─ 通知（/services/webhooks）
+├─ 会话中心（/sessions；页内“新建块会话”进入 /block-sessions）
 ├─ 带外管理（/bmc）
-├─ 网络唤醒（/wol）
+├─ 唤醒管理（/wol）
 ├─ 网络诊断（/network）
 ├─ 访问控制（/access-control）
-├─ 引导选项（/boot-settings）
-└─ 迁移（/migrate）
+└─ 生态迁移（/migrate）
 
 监控
 ├─ 事件日志（/events）
 ├─ 审计日志（/audit-logs）
-├─ 实时日志（/logs）
-└─ 诊断（/diagnostics）
+└─ 实时日志（/logs）
 
 底部
+├─ 主题 / 语言切换
 └─ 设置（设置弹窗）
 ```
+
+> 说明：批次调度已并入「安装任务」页的 **批次调度** Tab，侧栏不再有独立“批次”入口；访问 `/batches` 会重定向到 `/install-tasks?view=batches`，批次详情 `/batches/:id` 仍可使用。`/boot-settings` 与 `/services/block` 也不再是独立侧栏项，而是「服务配置」分组子导航中的页面。
 
 ## 逐页介绍
 
@@ -66,17 +70,15 @@ Infrastructure
 |------|------|--------|------|
 | **仪表板** | 概览 → 仪表板 | 全局状态：工作队列、统计卡片、服务概览、流量图表、最近事件、在线主机 | [仪表板](dashboard.md) |
 
-### Provisioning
+### 装机（Provisioning）
 
 | 页面 | 入口 | 做什么 | 详细 |
 |------|------|--------|------|
-| **快速装机** | 顶栏 Quick Install 或 Provisioning → 快速装机 | 单机与批量安装统一入口：选择镜像与主机、预检、逐台配置、显式确认、批次进度与验收 | [安装任务](install-tasks.md) |
-| **主机管理** | Provisioning → 主机管理 | 主机 CRUD、MAC 登记、磁盘身份（serial / path / WWN / LUN）、绑定引导配置、在线状态 | [主机与磁盘身份](host-management.md) |
-| **安装任务** | Provisioning → 安装任务 | 安装任务列表、逐机配置、预检与确认、任务详情、阶段历史、ESP / 固件启动证据与 Retry | [安装任务](install-tasks.md) |
-| **批次** | Provisioning → 批次 | 批次列表与详情：逐台状态、skipped 记录、确认、暂停 / 恢复、失败重试与批次报告 | [安装任务](install-tasks.md) |
-| **应答模板** | Provisioning → 应答模板 | 预设 / 自定义应答文件模板、版本管理与校验 | [应答文件模板](answer-templates.md) |
-| **引导配置** | Provisioning → 引导配置 | Profile 管理、脚本版本控制、按主机绑定引导行为 | [引导菜单配置](boot-config.md) |
-| **Recipe Lab** | Provisioning → Recipe Lab | 安装配方与内容包实验能力（与内容知识库、诊断配合） | - |
+| **快速装机** | 顶栏 Quick Install 或 装机 → 快速装机 | 单机与批量安装统一入口：选择镜像与主机、预检、逐台配置、显式确认、批次进度与验收 | [安装任务](install-tasks.md) |
+| **主机管理** | 装机 → 主机管理 | 主机 CRUD、MAC 登记、磁盘身份（serial / path / WWN / LUN）、绑定引导菜单、在线状态 | [主机与磁盘身份](host-management.md) |
+| **安装任务** | 装机 → 安装任务 | 统一任务中心，含「安装任务 / 批次调度」两个 Tab：任务列表、逐机配置、预检与确认、任务详情（阶段历史、磁盘目标、引导验证证据、Retry、内嵌启动诊断）、批次计划/跳过记录/确认/暂停恢复/重试/报告 | [安装任务](install-tasks.md) |
+| **应答模板** | 装机 → 应答模板 | 预设 / 自定义应答文件模板、版本管理与校验 | [应答文件模板](answer-templates.md) |
+| **引导菜单** | 装机 → 引导菜单 | Profile（引导菜单）管理、脚本版本控制、按主机绑定引导行为 | [引导菜单配置](boot-config.md) |
 
 ### 资源
 
@@ -84,23 +86,22 @@ Infrastructure
 |------|------|--------|------|
 | **系统镜像** | 资源 → 系统镜像 | ISO 上传、导入、挂载、解压与文件浏览 | [OS 镜像管理](os-images.md) |
 | **文件管理** | 资源 → 文件管理 | 引导文件与共享文件的上传、删除与浏览 | [文件管理](files.md) |
-| **Hub** | 资源 → Hub（/store） | PxeLab Hub：查看来源、所需本地镜像和验证状态后导入内容 | - |
-| **网络启动目录** | 资源 → 网络启动目录 | 内置发行版安装目录、分组、本地文件状态与缓存统计 | [网络启动目录](netboot.md) |
-| **基线** | 资源 → 基线 | 基线脚本与初始化钩子配置 | - |
+| **资源中心** | 资源 → 资源中心（`/store`） | PxeLab Hub：查看来源、所需本地镜像和验证状态后导入内容 | - |
+| **网络引导目录** | 资源 → 网络引导目录 | 内置发行版安装目录、分组、本地文件状态与缓存统计 | [网络启动目录](netboot.md) |
+| **基线脚本** | 资源 → 基线脚本 | 基线脚本与初始化钩子配置 | - |
+| **脚本库** | 资源 → 脚本库（`/scripts` → `/scripts/:id`） | 脚本的列表、新建、查看内容、编辑与删除；可从侧栏或命令面板直接进入 | - |
 
-### Infrastructure
+### 基础设施
 
 | 页面 | 入口 | 做什么 | 详细 |
 |------|------|--------|------|
-| **服务配置** | Infrastructure → 服务配置 | 二级子导航统一管理 DHCP、DNS、NFS、SMB、TFTP、初始化脚本钩子与 Webhooks | [服务配置](services.md) |
-| **块传输** | Infrastructure → 块传输 | NBD / iSCSI 总开关、监听地址、会话 TTL、最大会话数与会话操作 | [块传输](block-transport.md) |
-| **会话中心** | Infrastructure → 会话中心 | 块会话与虚拟介质统一视图、过滤、关闭会话 / 卸载介质确认 | [会话中心](sessions.md) |
-| **带外管理** | Infrastructure → 带外管理 | BMC/IPMI 电源控制、虚拟介质挂载、批量操作 | [BMC 带外管理](bmc.md) |
-| **网络唤醒** | Infrastructure → 网络唤醒 | WOL 网络唤醒、定时调度 | [WOL 网络唤醒](wol.md) |
-| **网络诊断** | Infrastructure → 网络诊断 | Ping / Traceroute，流式输出 | [网络诊断](network-diagnostics.md) |
-| **访问控制** | Infrastructure → 访问控制 | MAC 黑白名单、未授权设备处理 | [访问控制](access-control.md) |
-| **引导选项** | Infrastructure → 引导选项 | 客户端架构 → 引导文件映射、Secure Boot 状态、NBP 与 iPXE 脚本 | [架构映射与 Secure Boot](../reference/boot-settings.md) |
-| **迁移** | Infrastructure → 迁移 | 从 PXELinux / 现有配置迁移的辅助入口 | [PXELinux 兼容与迁移](pxelinux-migration.md) |
+| **服务配置** | 基础设施 → 服务配置 | 单一侧栏入口 + 三级分组子导航：核心服务（DHCP、TFTP、DNS、NFS、SMB、块传输）、引导与启动（引导选项）、自动化与通知（基线钩子、通知）；移动端为横向滚动子导航条 | [服务配置](services.md) |
+| **会话中心** | 基础设施 → 会话中心（`/sessions`） | 块会话与虚拟介质统一视图、过滤、分页、关闭会话 / 卸载或删除介质确认；页头始终提供“新建块会话”按钮，进入 `/block-sessions` 创建 NBD / iSCSI 会话 | [会话中心](sessions.md) |
+| **带外管理** | 基础设施 → 带外管理 | BMC/IPMI 电源控制、虚拟介质挂载、批量操作 | [BMC 带外管理](bmc.md) |
+| **唤醒管理** | 基础设施 → 唤醒管理 | WOL 网络唤醒、定时调度 | [WOL 网络唤醒](wol.md) |
+| **网络诊断** | 基础设施 → 网络诊断 | Ping / Traceroute，流式输出 | [网络诊断](network-diagnostics.md) |
+| **访问控制** | 基础设施 → 访问控制 | MAC 黑白名单、未授权设备处理 | [访问控制](access-control.md) |
+| **生态迁移** | 基础设施 → 生态迁移 | 从 PXELinux / Cobbler / Netboot.xyz / 现有配置迁移的辅助入口 | [PXELinux 兼容与迁移](pxelinux-migration.md) |
 
 ### 监控
 
@@ -109,13 +110,17 @@ Infrastructure
 | **事件日志** | 监控 → 事件日志 | 实时事件流（DHCP / 引导 / 唤醒 / 带外操作等） | [监控](monitoring.md) |
 | **审计日志** | 监控 → 审计日志 | 配置与操作变更的审计记录 | [监控](monitoring.md) |
 | **实时日志** | 监控 → 实时日志 | 多面板日志流，按服务过滤 | [监控](monitoring.md) |
-| **诊断** | 监控 → 诊断 | 启动与任务诊断辅助 | [故障排查](../troubleshooting.md) |
 
 ### 设置
 
 | 入口 | 做什么 | 详细 |
 |------|--------|------|
 | **设置**（底部弹窗） | 通用配置、引导配置、Netboot、服务自启动、日志管理、关于与版本更新 | [设置](settings.md) |
+
+### 任务内启动诊断与已退役页面
+
+- **启动诊断**不再作为独立“诊断台”菜单，而是嵌入在 **安装任务详情** 中：调用只读接口 `GET /api/v1/diagnostics/boot/{task_id}`，显示结论摘要、原因（引用证据 event id）、证据列表、下一步检查、修复建议与缺失证据，支持加载/空/证据不足/错误状态与手动刷新。
+- **Recipe Lab（`/recipe-lab`）与诊断台（`/diagnostics`）已从 Web 菜单和路由退役**（旧地址重定向到仪表板）；认证内容包、知识库与诊断准确率等后端 API 保留为 API-only 能力，CLI/MCP 的启动诊断能力保持不变。
 
 ---
 
@@ -129,6 +134,7 @@ Infrastructure
 
 顶栏右侧的服务状态指示器，点击展开：
 
+- 常驻显示运行 / 已停止 / 错误计数，过渡态（启动中 / 停止中）单独显示
 - 各服务运行状态（运行中 / 已停止 / 错误 / 过渡态）与端口
 - 每个服务可单独启动 / 停止 / 重启，或一键全部操作
 - 停止 / 重启前预览受影响的活跃任务与会话；查询失败时禁用确认并提供 Retry
@@ -140,9 +146,10 @@ Infrastructure
 
 ### 搜索 / 命令面板（⌘K / Ctrl+K）
 
-- 快速跳转到任意页面
-- 显示最近访问页面
-- 搜索功能与设置项
+- 快速跳转到任意侧栏页面与「服务配置」子页
+- 可搜索统一任务中心的「批次调度」Tab（`/install-tasks?view=batches`）与块会话创建页（`/block-sessions`）
+- 显示最近访问页面（旧的 `/recipe-lab`、`/diagnostics`、`/batches` 最近记录会被过滤或迁移）
+- 输入 2 个字符以上可搜索主机并跳转主机详情
 
 ### 语言与主题
 

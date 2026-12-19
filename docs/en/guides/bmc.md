@@ -12,7 +12,7 @@
 - **Batch power on/off** in a server room (dozens of machines) → batch operations
 - Make a server **boot from PXE next time** → boot device setting
 
-Entry: **Management → BMC / IPMI** (`/bmc`).
+Entry: **Infrastructure → OOB Control** (`/bmc`).
 
 ## Task 1: Register BMC configs
 

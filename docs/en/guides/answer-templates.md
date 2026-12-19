@@ -11,7 +11,7 @@
 - Mass installation without clicking through wizards → answer file + install task
 - Install parameters (partitioning, timezone, repos, preseeded users) must be **standardized** → templates + variables
 
-Entry: **Basic Config → Answer Templates** (`/answer-templates`).
+Entry: **Provisioning → Answer Templates** (`/answer-templates`).
 
 ## Answer File Types
 

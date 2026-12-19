@@ -42,7 +42,7 @@ Authorize clients on the PxeLab subnet to access this LUN.
 
 ## Step 2: Create a sanboot boot entry
 
-Go to **Basic Config → Boot Menu (Profiles)** and create a new boot entry:
+Go to **Provisioning → Boot Menu (Profiles)** and create a new boot entry:
 
 | Field | Example value |
 |-------|---------------|

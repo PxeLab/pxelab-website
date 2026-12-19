@@ -148,4 +148,4 @@ interfaces:
 
 ## Web UI Configuration
 
-In the PxeLab interface, DHCP mode is set per subnet: **Basic Config → Service Config → DHCP**, edit an interface, and pick the "DHCP Mode" in each subnet row. Different subnets under the same interface can have different modes.
+In the PxeLab interface, DHCP mode is set per subnet: **Infrastructure → Service Config → Core services → DHCP**, edit an interface, and pick the "DHCP Mode" in each subnet row. Different subnets under the same interface can have different modes.

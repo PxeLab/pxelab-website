@@ -11,7 +11,7 @@
 - Wake a **batch of machines** before the shift starts → batch wake / scheduled wake
 - Wake a batch at a **fixed weekly time** → scheduling
 
-Entry: **Management → Wake-on-LAN** (`/wol`).
+Entry: **Infrastructure → Wake-on-LAN** (`/wol`).
 
 ## Task 1: Single wake
 

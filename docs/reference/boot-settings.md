@@ -33,7 +33,7 @@ x86-64 和 ARM64 架构支持 UEFI Secure Boot，启动链为：
 UEFI 固件 → shim-x86_64.efi（微软签名）→ ipxe-x86_64-sb.efi（PxeLab 签名）→ 引导菜单
 ```
 
-在 **基础配置 → 服务配置 → Boot Settings** 中可查看各架构的 Secure Boot 支持状态。
+在 **基础设施 → 服务配置 → 引导选项** 中可查看各架构的 Secure Boot 支持状态。
 
 ---
 

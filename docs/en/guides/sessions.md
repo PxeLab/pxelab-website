@@ -10,7 +10,7 @@
 
 ## Unified session view
 
-Entry: **Infrastructure → Sessions** (`/sessions`).
+Entry: **Infrastructure → Sessions** (`/sessions`); the header "New Block Session" button opens `/block-sessions` to create NBD / iSCSI sessions.
 
 - **Block sessions**: NBD / iSCSI with target, protocol, client, read-only/writable state, traffic and TTL.
 - **Virtual media**: BMC, host, image file, mode (direct / capsule / winpe) and lifecycle state.

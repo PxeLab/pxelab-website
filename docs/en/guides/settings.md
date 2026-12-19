@@ -25,7 +25,7 @@ Default boot menu config (shown when a host has no Profile and the catalog redir
 - **Timeout** (0 = no auto-select)
 - **List all Profiles**: the default menu shows every Profile (otherwise only the default Profile's entry)
 
-> The menu entries themselves are managed in the default Profile (**Basic Config → Boot Menu**); the title is fixed at `PxeLab Boot Menu`.
+> The menu entries themselves are managed in the default Profile (**Provisioning → Boot Menu**); the title is fixed at `PxeLab Boot Menu`.
 
 ## Netboot
 

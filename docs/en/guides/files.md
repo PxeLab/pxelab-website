@@ -12,7 +12,7 @@
 - Want a **custom NBP** (self-compiled iPXE, etc.) → upload to the boot directory
 - Check file integrity → look at MD5 and size
 
-Entry: **Basic Config → File Manager** (`/files`).
+Entry: **Resources → Files** (`/files`).
 
 ## Task 1: Upload files
 

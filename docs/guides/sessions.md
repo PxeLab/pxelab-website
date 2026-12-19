@@ -10,7 +10,7 @@
 
 ## 统一会话视图
 
-入口：**Infrastructure → Sessions**（`/sessions`）。
+入口：**基础设施 → 会话中心**（`/sessions`）；页头“新建块会话”按钮进入 `/block-sessions` 创建 NBD / iSCSI 会话。
 
 - **块会话**：NBD / iSCSI，显示目标、协议、客户端、只读/可写状态、流量与 TTL。
 - **虚拟介质**：显示 BMC、主机、镜像文件、模式（direct / capsule / winpe）与生命周期状态。

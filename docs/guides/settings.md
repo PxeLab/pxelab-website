@@ -25,7 +25,7 @@
 - **超时时间**（0 = 不自动选择）
 - **列出全部 Profiles**：默认菜单展示所有 Profile（否则仅展示默认 Profile 的引导项）
 
-> 菜单项本身在默认 Profile 中管理（**基础配置 → 引导菜单**），标题固定为 `PxeLab Boot Menu`。
+> 菜单项本身在默认 Profile 中管理（**装机 → 引导菜单**），标题固定为 `PxeLab Boot Menu`。
 
 ## Netboot
 

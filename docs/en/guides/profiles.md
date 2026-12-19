@@ -12,7 +12,7 @@
 - Want a Profile **used by a specific machine** → bind it to a host
 - Broke a boot entry → roll back a version
 
-Entry: **Basic Config → Boot Menu (Profiles)** (`/profiles`). The list shows name, architecture, default flag, and boot type.
+Entry: **Provisioning → Boot Menu (Profiles)** (`/profiles`). The list shows name, architecture, default flag, and boot type.
 
 ## Task 1: Create a Profile
 

@@ -29,7 +29,7 @@ Existing DHCP (192.168.1.1)          PxeLab (192.168.1.100)
 
 ## Step 1: Add an interface and choose proxy mode
 
-Go to **Basic Config → Service Config → DHCP**, click **Add Interface** in the top-right corner, and fill in:
+Go to **Infrastructure → Service Config → Core services → DHCP**, click **Add Interface** in the top-right corner, and fill in:
 
 | Field | Example value |
 |-------|---------------|

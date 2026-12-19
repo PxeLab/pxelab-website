@@ -11,7 +11,7 @@
 - Client **boot failing**, suspect the network → Ping the target and watch packet loss
 - Multi-subnet routing trouble → Traceroute to see which hop breaks
 
-Entry: **Management → Network Diagnostics** (`/network`), two tabs.
+Entry: **Infrastructure → Network Diagnostics** (`/network`), two tabs.
 
 ## Ping
 
