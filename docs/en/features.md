@@ -82,8 +82,8 @@ REST API · CLI · MCP · Hub
 
 We do not rely only on unit tests, and we do not dress “can PXE boot” up as “every system is verified”. Full evidence lives in the hardware acceptance matrix, with verification boundaries stated openly.
 
-- **H3 / H7 Dell PowerEdge R430: full Windows Server 2022 delivery loop**: From preflight, batch creation and explicit confirmation to PXE/WinPE answer retrieval and completed installation, the task records done / bootentry-ok. Both the firmware boot target and the installed target are disk 1, ESP offset 1048576, with an active verdict.
-- **H1 / H2 HPE ProLiant DL360 Gen9: shared-serial RAID logical-disk selection**: Two logical disks reported the same serial; LUN 5:0 selected target disk 1. A wrong LUN, duplicate serial only, changed serial and empty identity were all rejected; the real install script stopped before diskpart / smb / dism. Verification boundary: no full Windows OS installation was performed.
+- **Real-hardware verified: full Windows Server 2022 delivery loop**: From preflight, batch creation and explicit confirmation to PXE/WinPE answer retrieval and completed installation, the task records done / bootentry-ok. Both the firmware boot target and the installed target are disk 1, ESP offset 1048576, with an active verdict.
+- **Real-hardware verified: shared-serial RAID logical-disk selection**: Two logical disks reported the same serial; LUN 5:0 selected target disk 1. A wrong LUN, duplicate serial only, changed serial and empty identity were all rejected; the real install script stopped before diskpart / smb / dism. Verification boundary: no full Windows OS installation was performed.
 - **H5 Real NBD/iSCSI initiator: not a port check**: Validated read-only, COW write and read-back, disconnect/reconnect, post-close rejection and wrong-client rejection; source image hashes were identical before and after.
 - **H6 Service impact is not a static warning**: During an active Windows install, the SMB/NBD impact preview listed real tasks and sessions; after stopping SMB, the task running DISM failed as expected with a clear error.
 

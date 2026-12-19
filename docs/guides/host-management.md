@@ -34,7 +34,7 @@ QuickInstall、Hosts、批次向导、BatchDetail、InstallTaskDetail 与预检�
 - 记录了 `disk_serial` 但本机没有盘报告该序列号 → 分区前失败，不退回裸盘号。
 - 只有数值盘号时，探针必须确认该盘号对应固定安装盘且无歧义；多盘或无法确认时拒绝。
 - 修改 serial 时旧 WWN/LUN 不会继续提交；需要时同时更新。
-- 真实 HPE 共享 serial 双逻辑盘案例中，LUN `5:0` 选中目标盘，错误 LUN、重复 serial、变更身份与空身份均被拒绝。
+- 真实共享 serial 双逻辑盘案例中，LUN `5:0` 选中目标盘，错误 LUN、重复 serial、变更身份与空身份均被拒绝。
 
 ## 绑定引导与远程控制
 

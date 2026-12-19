@@ -82,8 +82,8 @@ REST API · CLI · MCP · Hub
 
 不只依赖单元测试，也不把“能 PXE 启动”包装成“所有系统都已验证”。完整证据见真实硬件验收矩阵，验证边界同样公开。
 
-- **H3 / H7 Dell PowerEdge R430：完整 Windows Server 2022 交付闭环**：从预检、创建批次、显式确认，到 PXE/WinPE 获取答案文件、安装完成，最终记录 done / bootentry-ok。固件启动目标与安装写入目标均为 disk 1、ESP offset 1048576，结论为 active。
-- **H1 / H2 HPE ProLiant DL360 Gen9：共享 serial 的 RAID 多逻辑盘选盘**：两块逻辑盘报告相同 serial，使用 LUN 5:0 选中目标 disk 1。错误 LUN、仅提供重复 serial、变更 serial 和空身份均被拒绝；真实安装脚本在 diskpart / smb / dism 之前停止。验证边界：未执行完整 Windows OS 安装。
+- **真机验证：完整 Windows Server 2022 交付闭环**：从预检、创建批次、显式确认，到 PXE/WinPE 获取答案文件、安装完成，最终记录 done / bootentry-ok。固件启动目标与安装写入目标均为 disk 1、ESP offset 1048576，结论为 active。
+- **真机验证：共享 serial 的 RAID 多逻辑盘选盘**：两块逻辑盘报告相同 serial，使用 LUN 5:0 选中目标 disk 1。错误 LUN、仅提供重复 serial、变更 serial 和空身份均被拒绝；真实安装脚本在 diskpart / smb / dism 之前停止。验证边界：未执行完整 Windows OS 安装。
 - **H5 真实 NBD/iSCSI initiator：不是只检查端口**：已验证只读、COW 写入与读回、断连重连、关闭后拒绝和错误客户端拒绝；源镜像前后哈希一致。
 - **H6 服务影响不是静态提示**：活跃 Windows 安装期间，SMB/NBD 影响预览能列出真实任务和会话；停止 SMB 后，正在执行 DISM 的任务按预期失败并留下明确错误。
 

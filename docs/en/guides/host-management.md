@@ -34,7 +34,7 @@ QuickInstall, Hosts, the batch wizard, BatchDetail, InstallTaskDetail and prefli
 - A recorded `disk_serial` that no disk reports fails before partitioning; it never falls back to a bare disk number.
 - A numeric disk number alone must be confirmed as an unambiguous fixed install target; multiple or ambiguous disks are refused.
 - Changing serial does not carry over old WWN/LUN values; update them explicitly when needed.
-- In real HPE dual-logical-disk testing with shared serial, LUN `5:0` selected the target while a wrong LUN, duplicate serial, changed identity and empty identity all failed closed.
+- In real dual-logical-disk testing with shared serial, LUN `5:0` selected the target while a wrong LUN, duplicate serial, changed identity and empty identity all failed closed.
 
 ## Boot binding and remote control
 

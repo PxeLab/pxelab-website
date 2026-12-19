@@ -24,7 +24,7 @@
 
 ### Q: PxeLab 支持哪些操作系统和客户端架构？
 
-**A:** 服务端 Release 资产覆盖 Linux amd64、Windows amd64、macOS amd64/arm64。客户端引导文件与架构映射覆盖 x86 BIOS/UEFI、ARM32/ARM64、RISC-V 32/64、LoongArch64，UEFI x64 与 ARM64 提供 Secure Boot 引导文件。目前真机验收集中在 x86_64（Dell R430 BIOS/UEFI 与 KVM）；ARM、RISC-V、LoongArch 等属于引导文件与映射已具备、尚待真机验证。具体以仓库 `docs/support-matrix.md` 为准。
+**A:** 服务端 Release 资产覆盖 Linux amd64、Windows amd64、macOS amd64/arm64。客户端引导文件与架构映射覆盖 x86 BIOS/UEFI、ARM32/ARM64、RISC-V 32/64、LoongArch64，UEFI x64 与 ARM64 提供 Secure Boot 引导文件。目前真机验收集中在 x86_64 真机（BIOS/UEFI）与 KVM；ARM、RISC-V、LoongArch 等属于引导文件与映射已具备、尚待真机验证。具体以仓库 `docs/support-matrix.md` 为准。
 
 ### Q: 需要安装什么依赖？
 

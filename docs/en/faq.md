@@ -24,7 +24,7 @@
 
 ### Q: Which operating systems and client architectures are supported?
 
-**A:** Server release assets cover Linux amd64, Windows amd64 and macOS amd64/arm64. Client boot files and architecture mapping cover x86 BIOS/UEFI, ARM32/ARM64, RISC-V 32/64 and LoongArch64; UEFI x64 and ARM64 provide Secure Boot boot files. Real-hardware acceptance is currently concentrated on x86_64 (Dell R430 BIOS/UEFI and KVM); ARM, RISC-V and LoongArch boot files and mappings exist but still await real-hardware verification. See `docs/support-matrix.md` in the repository for details.
+**A:** Server release assets cover Linux amd64, Windows amd64 and macOS amd64/arm64. Client boot files and architecture mapping cover x86 BIOS/UEFI, ARM32/ARM64, RISC-V 32/64 and LoongArch64; UEFI x64 and ARM64 provide Secure Boot boot files. Real-hardware acceptance is currently concentrated on x86_64 real hardware (BIOS/UEFI) and KVM; ARM, RISC-V and LoongArch boot files and mappings exist but still await real-hardware verification. See `docs/support-matrix.md` in the repository for details.
 
 ### Q: What dependencies do I need to install?
 
