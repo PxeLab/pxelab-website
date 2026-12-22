@@ -86,7 +86,7 @@ The site is designed to be deployed as a single Cloudflare Pages project. The ma
 > missing or incomplete GitHub Release, even if the GitHub Actions deploy workflow did not
 > run or failed. The GitHub Actions workflow runs the same verification explicitly.
 4. Add the required environment variables in the Pages project settings:
-   - `NODE_VERSION`: `20`
+   - `NODE_VERSION`: `22`
    - `PNPM_VERSION`: `9`
 
 ### GitHub Actions automated deployment
